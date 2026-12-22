@@ -1,0 +1,454 @@
+\documentclass{UoNMCHA}
+\usepackage[authoryear]{natbib}
+\usepackage{array,booktabs} % For nice tables
+\usepackage{amsmath,amsfonts,amssymb} % For nice maths
+\usepackage{color}
+\usepackage{enumerate}
+\usepackage{listings}
+\usepackage{subfig}
+\usepackage{hyperref}
+% \usepackage[parfill]{parskip}   % For replacing paragraph indenting with a newline instead
+\KOMAoptions{parskip=half}
+\usepackage{acronym}
+\usepackage{url}  % Add this to your preamble for \url command
+
+% Number equations per section
+\numberwithin{equation}{section}
+
+\hypersetup{
+%    bookmarks=true,         % show bookmarks bar?
+%    unicode=false,          % non-Latin characters in AcrobatÕs bookmarks
+%    pdftoolbar=true,        % show AcrobatÕs toolbar?
+%    pdfmenubar=true,        % show AcrobatÕs menu?
+%    pdffitwindow=false,     % window fit to page when opened
+%    pdfstartview={FitH},    % fits the width of the page to the window
+%    pdftitle={My title},    % title
+%    pdfauthor={Author},     % author
+%    pdfsubject={Subject},   % subject of the document
+%    pdfcreator={Creator},   % creator of the document
+%    pdfproducer={Producer}, % producer of the document
+%    pdfkeywords={keyword1} {key2} {key3}, % list of keywords
+%    pdfnewwindow=true,      % links in new window
+    colorlinks=true,       % false: boxed links; true: colored links
+    linkcolor=blue,          % color of internal links
+    citecolor=blue,        % color of links to bibliography
+%    filecolor=magenta,      % color of file links
+    urlcolor=blue           % color of external links
+}
+
+\definecolor{MATLABKeyword}{rgb}{0,0,1}
+\definecolor{MATLABComment}{rgb}{0.1328125,0.54296875,0.1328125}
+\definecolor{MATLABString}{rgb}{0.625,0.125,0.9375}
+\lstset{language=Matlab,
+    basicstyle=\small\ttfamily,
+    keywordstyle=\color{MATLABKeyword},
+    %identifierstyle=,
+    commentstyle=\color{MATLABComment},
+    stringstyle=\color{MATLABString},
+    numberstyle=\tiny,
+    %numbers=left,
+    basewidth=0.5em}
+    
+\definecolor{mGreen}{rgb}{0,0.6,0}
+\definecolor{mGray}{rgb}{0.5,0.5,0.5}
+\definecolor{mPurple}{rgb}{0.58,0,0.82}
+\definecolor{backgroundColour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{CStyle}{
+    backgroundcolor=\color{backgroundColour},   
+    commentstyle=\color{mGreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{mGray},
+    stringstyle=\color{mPurple},
+    % basicstyle=\footnotesize,
+    basicstyle=\scriptsize\ttfamily,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    language=C
+}
+
+\firstpage{1}    % Set page number for first page
+\UoNMCHAreportNo{MCHA3500} %Report number
+\UoNMCHAyear{2025}   % Year
+\shorttitle{MCHA3500 Final Report} %For odd pages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\title{MCHA3500 project report template \\
+{\small November 2025}}
+\author[UoNMCHA]{Benjamin Ewin}
+\address[UoNMCHA]{
+Student of Mechatronics Engineering,\\
+The University of Newcastle, Callaghan, NSW 2308, AUSTRALIA \\
+Student Number: 3429469 \\
+E-mail: \href{mailto:Benjamin.Ewin@uon.edu.au}{\textsf{Benjamin.Ewin@uon.edu.au}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\maketitle
+\onecolumn
+
+\vspace{-5mm}
+\section*{Abstract}
+\vspace{-3mm}
+This report presents the design, construction, and implementation of a self-balancing two-wheeled 
+robot. The project involved developing the mechanical structure, electronic systems, and control 
+algorithms required to achieve a dynamically balancing robot. Despite challenges associated with 
+sensor noise, encoder faults, and controller tuning, a fully assembled and operational prototype was 
+produced. The chassis was constructed from 3D-printed \ac{PLA} and laser-cut \ac{MDF} components, 
+providing structural integrity and modularity. System parameters were experimentally 
+identified using swing-rig testing and voltage-based motor response measurements. The robot was 
+actuated using \ac{DC} motors with encoders, controlled through an \ac{STM32} powered by an 11.1 V 
+\ac{LiPo} battery. Real-time orientation data from an IMU was processed using a steady-state Kalman 
+filter to provide feedback to a velocity-based \ac{LQR} controller. Although the prototype did not 
+achieve full balancing functionality, most subsystems operated as intended. With more time allocated 
+to controller tuning and revisiting system identification, a future iteration of the project could 
+very well achieve dynamic balancing.
+
+%%%%%%%%%%%%%%
+\vspace{-5mm}
+\section*{Acknowledgements}
+\vspace{-3mm}
+Thank you to all of the MCHA3500 tutors and staff for their assistance with coursework 
+labs and direction during development of the project.
+
+\vspace{-5mm}
+\section*{Acronyms}
+\vspace{-2mm}
+\begin{acronym}[STM32]
+    \acro{ADC}{analogue to digital converter}
+    \acro{COM}{centre of mass}
+    \acro{DC}{direct current}
+    \acro{IMU}{inertial measurement unit}
+    \acro{JST}{Japan solderless terminal}
+    \acro{L298N}{L298N dual H-bridge motor driver}
+    \acro{LiPo}{lithium polymer}
+    % \acro{LLM}{large language model}
+    \acro{LQR}{linear quadratic regulator}
+    \acro{MDF}{medium density fibreboard}
+    \acro{PCB}{printed circuit board}
+    \acro{PICO}{Raspberry Pi Pico microcontroller}
+    \acro{PIL}{processor in the loop}
+    \acro{PLA}{polylactic acid}
+    \acro{PWM}{pulse width modulation}
+    \acro{STM32}{STM32f446 Nucleo Board microcontroller}
+    \acro{UART}{universal asynchronous receiver-transmitter}
+\end{acronym}
+
+\newpage
+\tableofcontents
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+The control of sensitive and inherently unstable systems, such as a self-balancing robot, is a fundamental 
+challenge across numerous engineering applications. Without appropriate control strategies, 
+aircraft would be unable to manipulate actuators for stable flight, manoeuvring, or landing, and large-scale 
+facilities such as power generation or water treatment plants would be incapable of maintaining 
+reliable regulation of energy and fluid flow. Effective control systems are therefore essential to the 
+operation of many modern technologies and services.
+
+This project aimed to design and implement a two-wheeled self-balancing robot capable of maintaining 
+an upright position. To achieve this, sensors including an \ac{IMU}, rotary encoders, and current sensors 
+were employed alongside \ac{DC} motors to measure system states and provide corrective actuation. A custom 
+chassis was designed and fabricated to house the mechanical components, while a separate \ac{PCB} 
+was developed and manufactured to integrate the electronic components.
+
+System identification techniques were applied to the sensors, actuators, and mechanical structure 
+to characterise the system’s dynamic response. Using the collected data, mathematical analysis in 
+MATLAB was conducted to estimate system parameters and develop a representative model. Based 
+on this model, a Kalman filter and an \ac{LQR} controller were designed in MATLAB and subsequently 
+implemented on an \ac{STM32}.
+
+While most subsystems performed as intended, hardware issues with one motor encoder and limited 
+controller tuning due to time constraints prevented the robot from achieving stable upright 
+equilibrium. Nevertheless, the results demonstrated the feasibility of the control design, and with 
+further troubleshooting and parameter refinement, the system has strong potential to achieve full 
+self-balancing operation.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Hardware}
+The mechanical design of the balancing robot consisted of a chassis constructed from laser-cut 
+\ac{MDF} panels and curved frames fabricated from 3D-printed \ac{PLA} as seen in figure~\ref{fig:robot_angled}. 
+The \ac{PLA} components were designed to absorb impacts and allow the robot to rock 
+when it lost balance, thereby reducing the likelihood of structural damage. The \ac{MDF} panels were 
+arranged with a horizontal base used to mount the motors and a vertical panel that supported the 
+electronics and battery. These components were secured using nuts, bolts, and cable ties to ensure 
+structural integrity and ease of assembly. The horizontal panel incorporated slotted holes for the 
+motor mounts, enabling fine adjustment of the motor position to align the drive system with the 
+robot’s \ac{COM}.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=.5\linewidth, angle=270]{Figures/robot_angled.jpg}
+        \includegraphics[width=.5\linewidth, angle=270]{Figures/robot_front.jpg}
+        \caption{Robot final mechanical design}
+        \label{fig:robot_angled}
+    \end{center}
+\end{figure}
+
+The electrical system was comprised of an 11.1 V \ac{LiPo} battery, an \ac{STM32}, 
+a custom \ac{PCB}, an \ac{L298N}, and a pair of JGA25-370B 12 V \ac{DC} motors. Electrical safety 
+and reliability were prioritised through the use of short, direct wiring routes to minimise clutter and 
+reduce potential points of failure. While the wiring layout proved effective, several terminal positions 
+could be optimised in future iterations to further shorten connection lengths which would reduce clutter, cost and noise. 
+To mitigate the risk of electrical shorts, insulated header pin cables were used where possible. The encoder wires from the 
+motors were crimped and consolidated into \ac{JST} connectors to maintain secure and organised electrical connections.
+
+\subsection{Printed Circuit Board}
+The custom \ac{PCB} served as both the primary power distribution hub and the central communication 
+interface for the robot’s electrical subsystems. Electrical safety features were incorporated through 
+the inclusion of an isolating switch, fuse, and reverse polarity protection circuit. The \ac{PCB} utilised 
+female header pins to function as a shield for the \ac{STM32}, which streamlined the wiring, 
+reduced the overall footprint of the electronics, and supported a modular design approach. Connectors 
+were provided for the motor encoders, \ac{L298N}, current sensors, 
+\ac{IMU}, and battery. Additionally, space was allocated for a \ac{PICO} which would 
+handle Bluetooth communication in future iterations of the system.
+
+\subsection{Component Justification}
+The drive motors selected were JGA25-370B 12 V \ac{DC} units with a gear reduction ratio of 46:1 
+and an encoder resolution of 1974 counts per revolution. These motors were chosen because their 
+nominal load torque of approximately 1 kg·cm provided sufficient output to propel and stabilise a 
+robot with a total mass of 1–2 kg. To supply power, an Ovonic 11.1 V 2200 mAh \ac{LiPo} battery 
+pack was selected. This battery met the voltage and current requirements necessary for consistent 
+motor operation while providing adequate capacity to support extended troubleshooting, testing, and 
+demonstration sessions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Software}
+\subsection{Git}
+Git functioned as the version control system for managing the software development process throughout 
+the project. It was employed extensively to organise, document, and track modifications to the 
+main codebase. Development was conducted on feature branches derived from the original branch, 
+allowing for the implementation and testing of new functionalities before reintegration. Once verified, 
+these branches were merged back into the master branch. Each major modification was committed 
+to an external repository to ensure proper version tracking and maintain a detailed development history.
+
+\subsection{Command Parser}
+A command parser was implemented to facilitate real-time data acquisition from the \ac{STM32}. 
+It was primarily utilised for debugging measurement processing, testing peripheral 
+functionality through state and control input adjustments, and collecting sensor data during MATLAB 
+\ac{PIL} simulations. This tool provided a reliable interface for observing and validating 
+system behaviour under various operating conditions. The commands used can be seen in figure~\ref{fig:cmd_parser}.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/cmd_parser.png}
+        \caption{Command Parser Commands}
+        \label{fig:cmd_parser}
+    \end{center}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Hardware Integration}
+The control system implemented on the robot was designed using a velocity control model and required 
+the constant update of the three states below.
+
+\begin{equation}\label{velocity_states}
+    x = [\phi;\theta;P_\theta]
+\end{equation}
+
+\subsection{Motor Data}
+The motor encoders, which had a resolution of 1974 were used to measure both the wheel rotation (state $\phi$) 
+and velocity ($\dot{\phi}$). The wheel rotation in radians can be calculated using equation \ref{wheel_rotation}
+
+\begin{equation}\label{wheel_rotation}
+    \phi = \frac{2\pi \cdot encoderCount}{resolution}
+\end{equation}
+
+The wheel velocity in radians per second can then be calculated using the change in the wheel rotation 
+according to equation \ref{wheel_velocity}
+
+\begin{equation}\label{wheel_velocity}
+    \dot{\phi} = \frac{\phi_t - \phi_{(t-1)}}{T_t - T_{(t-1)}}
+\end{equation}
+
+\subsection{IMU Data}
+Data from the \ac{IMU} was used to find state $\theta$ and $\dot{\theta}$ by using the gyroscope and accelerometer functions 
+provided in lab 7.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{System Identification}
+
+\begin{table}[h!]
+    \begin{center}\label{tab:Sys_ID_params_table}
+        \caption{System Identification Parameters}\label{tab:Sys_ID_params_notation}
+        {\footnotesize
+            \begin{tabular}{c l l}
+            Parameter Symbol & {Description}                                                 & {Method Used To Determine} \\ \hline 
+            $m_c$            & Mass of chassis                                               & Weighed using scales \\
+            $m_{\omega}$     & Mass of wheels                                                & Weighed using scales \\
+            $r$              & Wheel radius                                                  & Measured using callipers \\
+            $b_{\theta}$     & Damping coefficient in $\theta$ coordinate                    & Approximated to be zero \\
+            $l$              & Length from wheels' \acs{COM} to chassis' effective \acs{COM} & Swing test \\
+            $J_{\omega}$     & Moment of inertia of wheels                                   & Not required for velocity control \\
+            $J_c$            & Moment of inertia of chassis                                  & Assumed to be zero \\
+            $g$              & Acceleration due to gravity                                   & Set to 9.81 (value at sea level) \\
+            $b_{\phi}$       & Damping coefficient in $\phi$ coordinate                      & Approximated to be zero \\ \hline
+            \end{tabular}
+        }
+    \end{center}
+\end{table}
+
+\subsection{DC Motor Electrical Parameters}
+Voltage, current, and velocity data were collected using a MATLAB \ac{PIL} 
+script. The collected data were processed through a least-squares regression model to determine the 
+motor electrical parameters $R_a$ and $K_w$. The regression model plots are presented in Figures~\ref{fig:motor1} and~\ref{fig:motor2}. From 
+the analysis, the armature resistance $R_a$ and the motor constant $K_w$ were determined to be 5.153 and 
+5.057, respectively.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/motor_sys_id_1.png}
+        \caption{Motor Parameter Identification}
+        \label{fig:motor1}
+    \end{center}
+\end{figure}
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/motor_sys_id_2.png}
+        \caption{Motor Parameter Validation}
+        \label{fig:motor2}
+    \end{center}
+\end{figure}
+
+\subsection{Chassis Parameters}
+The system model represented the chassis as a rectangular box with no moment of inertia and a point 
+mass located at its centre of mass. To determine the chassis parameters, the chassis moment of inertia 
+$J_c$ was assumed to be zero and the distance from the wheel axis to the centre of mass, denoted as $l$, was 
+determined using a swing test. The data gathered from this test is displayed in figure~\ref{fig:swing_test}.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/swing_test.png}
+        \caption{Swing test data}
+        \label{fig:swing_test}
+    \end{center}
+\end{figure}
+
+During this test, the robot was inverted, and the wheels were removed. The chassis was mounted 
+on low-friction pivot points connected to the motor shafts, allowing it to oscillate freely. The robot 
+was displaced and released, enabling the chassis to swing back and forth. The angular motion of the 
+chassis was recorded over time using a MATLAB \ac{PIL} script running on a separate \ac{STM32}. 
+Angular position data was obtained from a YUMO E6B2-CWZ3E rotary encoder, featuring a 
+resolution of 1024 pulses per revolution, which was integrated into the swing rig.
+
+Following data collection, the recorded swing motion was analysed in MATLAB using a cost function 
+in conjunction with the \texttt{fminsearch()} optimisation function to estimate the value of $l$. The resulting 
+value of $l$ was determined to be 0.1089 m. Independent validation data were not collected; instead, 
+validation was performed using a subsection of the original dataset with varied initial conditions to 
+verify model consistency.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Estimation and Control}
+\subsection{Kalman Filter}
+Test data for the \ac{IMU}’s angular velocity and acceleration along the Y-axis was obtained by clamping 
+the robot’s wheels in place and manually oscillating the chassis back and forth. Two datasets were 
+collected at different oscillation frequencies to compute and validate the covariance values of the 
+gyroscope and accelerometer measurements. Using these covariances and the matrices derived from 
+the linearised system, a Kalman filter was implemented in MATLAB based on the first \ac{IMU} dataset as seen in figure~\ref{fig:kalman_filter}.
+
+From this simulation, the Kalman filter gains to which the simulation converged were used to construct 
+a steady-state Kalman filter in MATLAB. Once verified through simulation, the steady-state Kalman 
+filter was implemented on the \ac{STM32} and validated using a MATLAB \ac{PIL} simulation.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/KalmanFilter.png}
+        \caption{Kalman filter simulation}
+        \label{fig:kalman_filter}
+    \end{center}
+\end{figure}
+
+\vspace{-5mm}
+\subsection{Reference Velocity}
+Mapping the controller output, or reference velocity, to \ac{PWM} signals was essential to ensure the \ac{DC} 
+motors responded appropriately to the control inputs. To determine the voltage required to achieve 
+the desired motor angular velocity, equation \ref{reference_velocity} was implemented. To apply this voltage linearly, the 
+enable pins of the \ac{L298N} were set to high, and two \ac{PWM} signals with complementary 
+duty cycles were applied to the \ac{L298N} IN pins of each \ac{DC} motor. This configuration allowed the 
+motors to overcome their initial static friction at lower voltages and to exhibit more linear behaviour 
+during low-voltage operation.
+
+\begin{equation}\label{reference_velocity}
+    V_{in} = R_a I_a + K_{\omega} \omega
+\end{equation}
+
+\subsection{Controller}
+An \ac{LQR} velocity-based model was selected as the control strategy for the robot at the outset of 
+the project. The controller was designed and simulated in MATLAB before being implemented on 
+the \ac{STM32} and validated using a \ac{PIL} simulation. The output plots of this validation 
+are presented in figure~\ref{fig:lqr_pil}. Although the model demonstrated stable behaviour in simulation, time 
+constraints toward the end of the project prevented adequate tuning of the control matrices on the \ac{STM32}.
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Figures/lqr_pil.png}
+        \caption{\ac{LQR} controller \ac{PIL} simulation}
+        \label{fig:lqr_pil}
+    \end{center}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Advanced Capabilities}
+Provision was made on the \ac{PCB} for integration with a \ac{PICO} to enable 
+Bluetooth connectivity as an advanced feature. However, due to difficulties in establishing \ac{UART} 
+communication between the \ac{PICO} and the \ac{STM32} microcontroller, this functionality was 
+not fully implemented.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Discussion}
+\subsection{What Went Well}
+Although the robot did not achieve stable balancing, several key components and subsystems performed 
+as intended. The mechanical design and fabrication of the chassis were completed successfully, 
+resulting in a structurally sound, modular assembly. Following minor revisions to the initial \ac{PCB} design, 
+the electrical system and most connected peripherals functioned correctly. This included successful 
+acquisition of data from the \ac{IMU} and current sensors, as well as control of motor voltage and direction. 
+Experimental testing produced sufficient data to determine essential system parameters, which were 
+validated through MATLAB analysis. A steady-state Kalman filter was successfully implemented and 
+verified on the \ac{STM32} via \ac{PIL} simulation. Furthermore, an \ac{LQR} controller 
+was correctly deployed on the \ac{STM32}, generating real-time control signals based on \ac{IMU}-derived state 
+estimates to modulate motor voltages.
+
+\subsection{What Could Have Been Done Better}
+While current sensor readings were successfully acquired by the \ac{STM32}, the data exhibited significant 
+noise that could have been mitigated through the use of a digital low-pass filter. One of the encoder 
+pins on Motor B was faulty, preventing accurate measurement of rotational speed and position. As a 
+result, the system parameters for Motor B were approximated using those of Motor A, which led to 
+unequal motor behaviour. Although the \ac{LQR} controller was implemented correctly, time constraints 
+prevented adequate tuning, limiting its ability to respond effectively to state estimate variations.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Conclusion}
+The project resulted in a mechanically and electrically complete prototype of a self-balancing two-wheeled 
+robot. Key subsystems—including \ac{IMU}, encoder, and current sensing; motor actuation; 
+Kalman filtering; and \ac{LQR}-based control—were successfully implemented and tested. However, full 
+balancing performance was not achieved due to hardware faults and limited controller tuning. Future 
+development should focus on replacing the faulty motor to restore encoder functionality, re-identifying 
+motor parameters, scaling \ac{ADC} readings for accurate battery voltage estimation, and integrating both 
+encoder signals for improved state estimation. Additional enhancements should include implementing 
+digital low-pass filtering for current and \ac{IMU} measurements and refining \ac{LQR} controller tuning to 
+achieve stable, responsive balance control.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\nocite{*}  % Forces all bibliography entries to appear
+\bibliographystyle{plainnat}
+\bibliography{egBibtex}
+
+\end{document}

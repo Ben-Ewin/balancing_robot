@@ -1,0 +1,29 @@
+* 2f8fede get integrator function added to comntroller
+* 47cc1aa wheel rotation measurement added
+* ae81201 Jc included in control matrices
+* 0ef7227 Set motor velocity function and demo functionality fixed/added
+* 1d1c1ac Master branch updated to include peripheral connections, kalman filter and controller
+* 9ba19dd Controller implemented but not fully working
+* f807e74 Kalman filter implemented and running
+* 654afd4 sys_ID script now working with observer task having been slowed down. Need to change observer task to implement callback and timers
+* 4f27c7b Current sensors and battery voltage divider ADC inputs added. Low pass filter recommended to reduce the noise on these pins
+* 73c11bc Motors and motor encoders implemented successfully (hardware issue with encoder B)
+* 7c9363a IMU extended to include measurements of all 3 axes. Axis Y altered to centre 0 at upright position
+* c0543be Lab 8 controller with integral action implemented
+* f254d9c IMU data logging complete
+*   9b5178f Completed up to end of page 12 of lab 7
+|\  
+| * b2ea2f7 Corrected MPU6050 path in makefile
+| * e462ef0 Add MPU6050 driver library
+* | 2448a12 data logging pointer added
+* | dc597eb adjusted callback function to be log_pendulum
+* | b3297fb Serial command for getPot added to cmd_parser
+* | 05e695f added PWM and encoder to motor
+* | 87484ca added PWM init to motors
+* | bd67bfb Add ADC read for pendulum
+|/  
+* d710154 Updated directory to 2023 toolchain
+* f1bbe7d Updated instructions for 2021 toolchain
+* 3a0c321 Change folder name from `robot` to `mcha3500labs`
+* 383f785 Fix makefile not generating 'bin' directory
+* d0ebd79 Initial Commit.
