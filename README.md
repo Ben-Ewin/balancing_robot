@@ -593,20 +593,78 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `motor.c` | `K_w, V_FRICTION, KP_V, KI_V, VEL_LOOP_ENABLE` | feed-forward 1.38 V·s/rad, friction 2.9 V, PI loop |
 | `observer_task.c` | `LOG_START_TH, ARM_RATE_TH, ARM_HOLD_N, LOG_N, LOG_RING` | arming gate / log length / ring mode |
 
-### 8.9 What's left
+### 8.9 What's left (to-do list, as of 2026-12-22)
 
-1. **Limit cycle.** It sways steadily with a period of about 0.65 s: θ from −0.007 to
-   +0.026 rad, φ ±0.2 rad, and u between −2.7 and +1.7 rad/s. In 17% of samples wheel A is
-   stopped, so the likely cause is the 2.9 V friction feed-forward together with stiction
-   at speed reversal. Things to try:
-   - reduce `V_FRICTION`, or fade it in with speed;
-   - lower `KA_THD`;
-   - raise R in the design for a gentler controller.
-2. **Mean lean** of about +0.005 rad. Check `IMU_THETA_OFFSET`, or let the ∫φ term take it.
-3. **Write up the design in MATLAB.** `design_accel_input_LQR.m` has not been run (MATLAB
-   is not on the bring-up machine; the gains were computed in numpy). Run it, then update
-   `run_balancingRobot_sim.m` to simulate this controller.
-4. **Model.** Either correct Jc (use the centre-of-mass inertia) and re-identify l and the
-   mass, or keep the measured λ and c as the design basis.
-5. Optional: yaw control (the two wheels share one command), and a speed or position
-   reference for driving around.
+The robot balances, so what remains is refinement. The list is in priority order, and
+each group's items are roughly in order too. Change one thing per run and keep each
+trace in [`logs/`](logs/). Every firmware change means a flash and a hardware run, so
+follow the protocol in §8.6.
+
+#### 1. Calm the limit cycle (highest value)
+
+- **Symptom:** a steady sway with a period of about 0.65 s:
+  - θ from −0.007 to +0.026 rad;
+  - φ ±0.2 rad (about ±1.4 cm of wheel travel);
+  - commanded speed u between −2.7 and +1.7 rad/s.
+- **Likely cause:** wheel A is stopped in 17% of samples. That points at the 2.9 V friction
+  feed-forward (`V_FRICTION`), which switches fully on and off with the sign of the
+  command, together with stiction when the wheels reverse.
+- **Things to try:**
+  - fade `V_FRICTION` in with the commanded speed (e.g. full value only above about 0.5 rad/s);
+  - lower `V_FRICTION`;
+  - make the design gentler: raise R in
+    [`matlab/design_accel_input_LQR.m`](matlab/design_accel_input_LQR.m), or lower `KA_THD`.
+- **Measure:** compare the amplitude and period against the baseline
+  `logs/2026-12-22_1655_accelLQR-v2_ring_250s.txt`.
+- **Mean lean** of about +0.005 rad: trim `IMU_THETA_OFFSET` (re-run `DIAG_TEST 1`), or
+  leave it to the ∫φ term.
+
+#### 2. Robustness checks (not yet done)
+
+- **Surfaces:** all tests so far were on one surface. Try a hard floor, carpet and a
+  slight slope.
+- **Pushes:** increasing pushes, to find where it falls. `U_MAX` = 6 rad/s is about
+  0.4 m/s at the wheel, so large pushes will saturate it.
+- **Battery:** test at low battery. The duty cycle compensates for battery voltage, but
+  `K_w` and `V_FRICTION` were measured at a single voltage.
+- **Add a low-battery cutoff.** At the moment there is none.
+
+#### 3. Firmware housekeeping
+
+- **RAM is at 88.7%**, mostly the 10-column, 1000-sample log. Before adding features,
+  shrink the log: store values as 16-bit, or drop the `theta_kf` column.
+- **Inactive code:** the velocity-input and angle-only laws, the steady-state KF (still
+  runs every tick, logged only), and four test modes are all compiled in. Either remove
+  them or keep them behind their switches and say so here.
+- **Small known bugs:**
+  - the `getRotation` serial command prints `int32_t` counts with `%f`, so its output is
+    garbage;
+  - `wmeasB` is mirror-signed. It is only logged now, but it matters once wheel B is used
+    (e.g. for yaw).
+
+#### 4. MATLAB and the model
+
+- **Run `design_accel_input_LQR.m`** and check that it reproduces the firmware gains. It
+  has only been checked in numpy, because MATLAB is not on the bring-up machine.
+- **Update `run_balancingRobot_sim.m` and `run_balancingRobot_sim_PIL.m`.** They still
+  simulate the original velocity-input LQR and the KF. Change them to the
+  acceleration-input LQR and the complementary filter, so the simulation matches the robot.
+- **Reconcile the model with the hardware.** The model's λ and c are about 30% off.
+  Either correct Jc (it is counted twice, §8.2) and re-identify the centre-of-mass height
+  and mass, or adopt the measured λ ≈ 6.5 /s and c ≈ 0.18 as the design basis.
+
+#### 5. Features (optional)
+
+- **Yaw control.** Both wheels get the same command now. Add a differential term from
+  the two encoders (sign-correct `wmeasB`) or from the gyro's z axis.
+- **Driving.** Add a speed or position reference, e.g. set over serial, so it can drive
+  while balancing.
+
+#### 6. Documentation and repo
+
+- **Fold §8 into §3–§4.** §3–§4 still describe the submitted design and firmware, so the
+  README currently reads as "original plus amendments".
+- **CI build (optional):** a GitHub Actions job running `make` with xPack GCC 11.2.1 on
+  each push.
+- **Videos are not in git** (`.gitignore`). Store them somewhere stable with the same
+  timestamps as the `logs/` files, so traces and videos can still be paired.
