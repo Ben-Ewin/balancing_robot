@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# Balancing robot: what NOT to track
+# ---------------------------------------------------------------------------
+
+# --- Firmware build output (regenerate with `make`) ---
+MCHA3500_project_3429469_BenjaminEwin/stm32code_3429469/build/
+MCHA3500_project_3429469_BenjaminEwin/stm32code_3429469/bin/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# --- Duplicate of the submission folder (same content as
+#     MCHA3500_project_3429469_BenjaminEwin/, which is tracked) ---
+MCHA3500_project_3429469_BenjaminEwin.zip
+
+# --- Vendored libraries: tracked, because the course toolchain bundle is gone
+#     and the re-fetch is version-pinned and fiddly (libraries/RESTORE.md).
+#     Only their bundled documentation is skipped.
+#     To stop tracking them entirely, uncomment the next line and rely on RESTORE.md.
+# libraries/
+libraries/**/*.pdf
+
+# --- MATLAB autosaves and caches ---
+*.asv
+*.m~
+slprj/
+*.slxc
+*.mexa64
+*.mexw64
+*.mexmaci64
+
+# --- LaTeX intermediates (the .tex/.cls/.bib/.pdf are kept) ---
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# --- Test videos: too large for git; keep them elsewhere (or use Git LFS).
+#     Text trace logs (logs/*.txt) ARE tracked. ---
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+
+# --- Editor / OS / local tool state ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.claude/settings.local.json
+
+# --- Python helpers (trace analysis scripts) ---
+__pycache__/
+*.pyc

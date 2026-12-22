@@ -1,0 +1,38 @@
+# Line endings. Text files are stored in the repo with LF. The rules below set the
+# endings in the working folder. Later rules override earlier ones.
+
+# Default: let git detect text vs binary
+* text=auto
+
+# Project sources and scripts: CRLF in the working folder (the original Windows convention)
+*.c        text eol=crlf
+*.h        text eol=crlf
+*.s        text eol=crlf
+*.S        text eol=crlf
+*.ld       text eol=crlf
+makefile   text eol=crlf
+Makefile   text eol=crlf
+*.m        text eol=crlf
+
+# Docs, logs, config: LF
+*.md             text eol=lf
+*.txt            text eol=lf
+.gitignore       text eol=lf
+.gitattributes   text eol=lf
+
+# Binary: never convert or diff as text
+*.mat   binary
+*.pdf   binary
+*.docx  binary
+*.png   binary
+*.jpg   binary
+*.eps   binary
+*.zip   binary
+*.gz    binary
+*.a     binary
+
+# Third-party code: TM_MPU6050 keeps its upstream LF, and libraries/ is kept byte-for-byte
+# as downloaded (see libraries/RESTORE.md). `-eol` matters: CMSIS_5 and Unity ship their own
+# .gitattributes marking *.c/*.h as text, which overrides -text but not eol.
+MCHA3500_project_3429469_BenjaminEwin/stm32code_3429469/TM_MPU6050/** text eol=lf
+libraries/** -text -eol

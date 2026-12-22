@@ -4,6 +4,8 @@
 
 void ctrl_init(void);
 
+void ctrl_reset(void);
+
 void ctrl_set_x1(float x1);
 
 void ctrl_set_x2(float x2);
@@ -11,6 +13,8 @@ void ctrl_set_x2(float x2);
 void ctrl_set_x3(float x3);
 
 void ctrl_set_z(float z);
+
+void ctrl_set_omega(float w);   /* measured wheel speed (rad/s) */
 
 float getControl(void);
 

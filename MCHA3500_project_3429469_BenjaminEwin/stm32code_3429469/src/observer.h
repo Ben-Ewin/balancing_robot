@@ -9,9 +9,16 @@
 // void    observer_task_stop(void);
 // uint8_t observer_task_is_running(void);
 void update_speed(void);
+void observer_speed_reset(void);
 void get_xhat_vel(float* xhat_);
 void update_SSKF(float yi[2]);
+void gyro_bias_update(float gyro, uint8_t allow);
+extern volatile float theta_dot_kf;
+extern volatile float theta_kf;
+extern volatile float gyro_bias;
+extern volatile uint8_t gyro_bias_valid;
 extern volatile float observer_speed;
+extern volatile float observer_speed_B;
 extern volatile float xhat[3];
 extern volatile float phi;
 extern volatile float theta;

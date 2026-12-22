@@ -12,11 +12,11 @@ static void observer_task_update(void *arg);
 void observer_timer_callback(void *arg);
 
 static osThreadId_t _observerTaskThreadID;
-static osThreadAttr_t _observerTaskThreadAttr = 
+static osThreadAttr_t _observerTaskThreadAttr =
 {
     .name = "observer",
     .priority = osPriorityIdle,
-    .stack_size = 128
+    .stack_size = 2048          /* enough for the post-run log dump's printf */
 };
 
 osTimerId_t _observerTimerID;
@@ -25,6 +25,93 @@ static uint8_t _is_running = 0;
 static uint8_t _is_init = 0;
 static uint8_t _ctrl_running = 0;
 static uint8_t ctrl_active = 1;
+static volatile uint8_t ctrl_armed = 0;   /* motors stay off until the observer settles */
+extern volatile uint32_t TM_MPU6050_ReadErrors;  /* IMU I2C read failures */
+extern volatile uint32_t IMU_reinit_count;        /* IMU auto-recovery count */
+static uint32_t _ka_div = 0;                      /* keepalive divider */
+extern volatile float observer_speed;             /* measured wheel A speed (rad/s) */
+extern volatile float observer_speed_B;           /* measured wheel B speed (rad/s) */
+
+/* Open-loop motor characterization. Set to 1, build, flash, and hold the robot
+ * with the WHEELS OFF THE GROUND (free to spin). The balance loop is bypassed;
+ * instead a voltage staircase is applied and phi (wheel angle) is logged so we
+ * can measure the real wheel velocity vs voltage. Leave 0 for normal balancing. */
+#define MOTOR_CHAR_TEST 0
+
+/* Inner velocity-loop bench test (Test A): command a wheel-speed staircase
+   through motor_apply_speed() so the inner PI loop (motor.c) runs closed-loop,
+   with the WHEELS OFF THE GROUND. See the VEL_STEP_TEST block in the timer
+   callback below. Mutually exclusive with MOTOR_CHAR_TEST; set back to 0 for
+   normal balancing. */
+#define VEL_STEP_TEST 0
+
+/* Model/estimator diagnostic tests (2026-12-22). Both reuse the RAM log and
+ * dump below; both are ONE-SHOT per boot (send `reset` or power-cycle to rerun).
+ * The balance controller is computed but NEVER applied in these modes.
+ *
+ *   DIAG_TEST 1 -- STATIONARY: motors off. Prop the robot still (any angle).
+ *     Once theta_dot has been still for 0.3 s it records 10 s at 100 Hz
+ *     (every 2nd tick). Shows gyro bias, the KF's theta_dot bias and the
+ *     noise floor of theta / theta_dot / accel angle.
+ *
+ *   DIAG_TEST 2 -- REACTION: wheels on the ground. Steady it upright with
+ *     fingertips; when upright+still for 0.3 s the motors BUZZ (0.1 s,
+ *     zero-mean, no motion) = RELEASE NOW. Then:
+ *       0.10-0.25 s  hold wheel speed 0 (inner loop)
+ *       0.25-0.40 s  open-loop wheel-speed ramp up   at +20 rad/s^2 (0.14 g)
+ *       0.40-0.55 s  ramp back down to 0             at -20 rad/s^2
+ *       0.55 s+      motors off (wheels braked) -> free fall: gives the
+ *                    pendulum growth rate sqrt(G/M22); logs until it falls
+ *     Model prediction: the body's reaction is dtheta_dot = -(M21/M22)*dw
+ *     = -0.234 * (wheel speed change), i.e. about -0.7 rad/s at the 3 rad/s
+ *     peak. The raw accel angle vs the gyro shows whether wheel acceleration
+ *     is misread as tilt.
+ *   ucmd column = commanded wheel speed of the profile (0 when off). */
+#define DIAG_TEST 0
+
+/* --- Post-run RAM logging -------------------------------------------------
+ * A balance attempt is recorded into RAM at the full loop rate, then dumped
+ * over UART only AFTER the robot falls (motors off -> no PWM noise), so the
+ * trace is clean (live telemetry garbles under motor drive). State machine:
+ *   LOG_IDLE : wait until armed and held near upright (|theta| < LOG_START_TH)
+ *   LOG_RUN  : record every loop until it falls (|theta| > LOG_FALL_TH) or full
+ *   LOG_DUMP : the observer thread prints the buffer, then returns to LOG_IDLE
+ * So each time you stand it up and release, one attempt is captured and dumped. */
+#define LOG_N          1000      /* samples (~5 s at 200 Hz) */
+/* Balance mode (DIAG_TEST 0): the log is a RING buffer -- the drive keeps
+   running past 5 s and, on the fall, the LAST 5 s are dumped (sample index =
+   ticks since arming, so time = i/200 s is absolute). Diagnostic modes keep the
+   one-shot linear buffer. The drive only stops on a fall (|theta| > 0.6 rad):
+   to end a long run, tip it past ~35 deg or pick it up. */
+#define LOG_RING       (DIAG_TEST == 0)
+#define LOG_START_TH   0.05f     /* rad: |theta| below this counts as "upright"  */
+#define ARM_RATE_TH    0.30f     /* rad/s: |theta_dot| below this counts as "still" */
+#define ARM_HOLD_N     60U       /* ticks (0.3 s @ 200 Hz) held upright + still
+                                    before drive engages. Motors are OFF until
+                                    then, so the controller cannot run the wheels
+                                    against the operator's grip and wind up
+                                    phi / z / the M21*omega term (test 2026-12-22:
+                                    1.9 s of held flat-out drive -> saturated at
+                                    release). Release as soon as the wheels engage. */
+#define LOG_FALL_TH    0.60f     /* rad: fell -> stop + dump (matches FALL_LIMIT) */
+enum { LOG_IDLE = 0, LOG_RUN, LOG_DUMP };
+static volatile uint8_t _log_state = LOG_IDLE;
+static uint32_t _log_n = 0;
+static uint32_t _arm_count = 0;  /* consecutive upright+still ticks while idle */
+static float _log_theta[LOG_N];
+static float _log_thetadot[LOG_N];
+static float _log_u[LOG_N];        /* u = commanded wheel speed omega_cmd (rad/s) */
+static float _log_phi[LOG_N];
+static float _log_wmeasA[LOG_N];   /* measured wheel A speed (rad/s) */
+static float _log_wmeasB[LOG_N];   /* measured wheel B speed (rad/s) */
+static float _log_acc[LOG_N];      /* raw accelerometer tilt angle (rad), KF input */
+static float _log_gyro[LOG_N];     /* raw gyro rate (rad/s), KF input              */
+static float _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)       */
+static uint32_t _log_tick = 0;     /* ticks since recording started (200 Hz)       */
+static uint8_t  _log_rate = 200;   /* samples/s actually recorded (for the header) */
+#if DIAG_TEST
+static uint8_t  _diag_done = 0;    /* one-shot per boot */
+#endif
 
 static float HAL_tick;
 
@@ -71,17 +158,44 @@ void observer_task_update(void *arg)
 
     HAL_tick = HAL_GetTick();
 
-    /* Run Update Step at 50hz */
-    osTimerStart(_observerTimerID, 20U);
+    /* Run update step at 200 Hz (5 ms) -- matches the MATLAB KF/LQR design. */
+    osTimerStart(_observerTimerID, 5U);
 
     /* Delay Controller Starting so Observer has time to stabilize */
     osDelay(500);
+    ctrl_armed = 1;   /* Kalman filter has converged: allow motor drive */
 
+    uint8_t bias_reported = 0;
     while(1)
     {
-        /* Add other observer functions that occur less frequently */
-
-        osDelay(1000);
+        if (gyro_bias_valid && !bias_reported)
+        {
+            printf("GYRO_BIAS %.5f rad/s (ready to arm)\n", (double)gyro_bias);
+            bias_reported = 1;
+        }
+        /* After a recorded attempt has ended, dump the RAM log over UART.
+           Runs here (not in the timer callback) so the long printf does not
+           stall the 200 Hz loop; the robot has fallen so motors are off. */
+        if (_log_state == LOG_DUMP)
+        {
+            uint32_t cnt   = (_log_n < LOG_N) ? _log_n : LOG_N;   /* samples held  */
+            uint32_t first = _log_n - cnt;                        /* oldest sample */
+            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf gbias=%.5f\n",
+                   (unsigned)_log_rate, (unsigned long)cnt, (unsigned long)_log_n,
+                   (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias);
+            for (uint32_t k = first; k < _log_n; k++)
+            {
+                uint32_t i = k % LOG_N;
+                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
+                       (double)_log_theta[i], (double)_log_thetadot[i],
+                       (double)_log_u[i], (double)_log_phi[i],
+                       (double)_log_wmeasA[i], (double)_log_wmeasB[i],
+                       (double)_log_acc[i], (double)_log_gyro[i], (double)_log_thkf[i]);
+            }
+            printf("LOG_END\n");
+            _log_state = LOG_IDLE;   /* ready to capture the next attempt */
+        }
+        osDelay(50);
     }
 }
 
@@ -91,6 +205,23 @@ void observer_task_deinit(void)
     _is_running = 0;
 }
 
+#if DIAG_TEST == 2
+#define DIAG_BUZZ_END   20U    /* 0.10 s */
+#define DIAG_RAMP_START 50U    /* 0.25 s (was 0.50: robot had tipped / hand still on) */
+#define DIAG_RAMP_PEAK  80U    /* 0.40 s */
+#define DIAG_RAMP_END   110U   /* 0.55 s */
+#define DIAG_OFF_TICK   110U
+#define DIAG_ACCEL      20.0f  /* rad/s^2 wheel accel (r*a = 1.37 m/s^2 = 0.14 g) */
+/* Commanded wheel speed for the reaction test at tick k since recording start. */
+static float diag_reaction_profile(uint32_t k)
+{
+    if (k <= DIAG_RAMP_START) return 0.0f;
+    if (k <= DIAG_RAMP_PEAK)  return DIAG_ACCEL * 0.005f * (float)(k - DIAG_RAMP_START);
+    if (k <= DIAG_RAMP_END)   return DIAG_ACCEL * 0.005f * (float)(DIAG_RAMP_END - k);
+    return 0.0f;
+}
+#endif
+
 void observer_timer_callback(void *arg)
 {
     UNUSED(arg);
@@ -98,15 +229,75 @@ void observer_timer_callback(void *arg)
     uint32_t HAL_tick_new = HAL_GetTick();
     uint32_t Ts_ms = HAL_tick_new-HAL_tick;
 
+    /* Periodically make sure the IMU is awake (recovers from brownout/reset).
+       At 200 Hz, every 40 loops ~= 5 Hz. */
+    if (++_ka_div >= 40) { _ka_div = 0; IMU_keepalive(); }
+
     update_speed();
 
     int32_t enc_count_A = motor_encoder_getValue_A();
     get_phi((float)enc_count_A, &phi);
 
+#if MOTOR_CHAR_TEST
+    {
+        /* Voltage staircase, stepped on sample count n at the 200 Hz loop rate
+           (dwell = n/200 s). Thresholds are scaled for 200 Hz so each voltage
+           level holds ~1 s -- long enough to read a clean steady-state wheel
+           speed and the rise (tau) for the inner-loop PI tuning. Wheels must be
+           free to spin. */
+        static uint32_t n = 0;
+        float V;
+        if      (n <  100) V =  0.0f;  /* 0.0-0.5 s  settle                 */
+        else if (n <  300) V =  4.0f;  /* 0.5-1.5 s                         */
+        else if (n <  400) V =  0.0f;  /* 1.5-2.0 s  coast down             */
+        else if (n <  600) V =  8.0f;  /* 2.0-3.0 s                         */
+        else if (n <  700) V =  0.0f;  /* 3.0-3.5 s                         */
+        else if (n <  940) V = 12.0f;  /* 3.5-4.7 s  full voltage           */
+        else               V =  0.0f;  /* stop                              */
+        motor_A_apply_voltage(V);
+        motor_B_apply_voltage(V);
+        if ((n & 1) == 0)
+            printf("n:%lu V:%.1f phi:%f ospeed:%f\n",
+                   (unsigned long)n, (double)V, (double)phi, (double)observer_speed);
+        n++;
+        HAL_tick = HAL_tick_new;
+        return;
+    }
+#endif
+
+#if VEL_STEP_TEST
+    {
+        /* Inner velocity-loop bench test (Test A). Hold the robot with the
+           WHEELS OFF THE GROUND (free to spin). Bypasses the balance controller
+           and instead commands a wheel-speed staircase through
+           motor_apply_speed() EVERY tick, so the inner PI loop (motor.c,
+           VEL_LOOP_ENABLE) is exercised closed-loop. Prints commanded speed wc
+           vs measured speeds wA/wB so you can see tracking (wc vs wA) and any
+           wheel mismatch (wA vs wB). Set back to 0 for normal balancing. */
+        static uint32_t n = 0;
+        float wc;
+        if      (n < 100) wc =  0.0f;   /* 0.0-0.5 s  settle                 */
+        else if (n < 300) wc =  1.0f;   /* 0.5-1.5 s  small step             */
+        else if (n < 500) wc =  3.0f;   /* 1.5-2.5 s                         */
+        else if (n < 700) wc =  5.0f;   /* 2.5-3.5 s  near top speed         */
+        else if (n < 900) wc = -3.0f;   /* 3.5-4.5 s  reverse                */
+        else              wc =  0.0f;   /* stop                              */
+        motor_apply_speed(wc);
+        if ((n % 4) == 0)               /* print at 50 Hz (keep UART load low) */
+            printf("n:%lu wc:%.2f wA:%.3f wB:%.3f\n",
+                   (unsigned long)n, (double)wc,
+                   (double)observer_speed, (double)observer_speed_B);
+        n++;
+        HAL_tick = HAL_tick_new;
+        return;
+    }
+#endif
+
     float yi[2];
     IMU_read();
     yi[0] = get_acc_angleY();
     yi[1] = get_gyroY();
+    gyro_bias_update(yi[1], _log_state != LOG_RUN);   /* only re-estimated when truly still */
     update_SSKF(yi);
 
     float state[3];
@@ -115,16 +306,127 @@ void observer_timer_callback(void *arg)
     ctrl_set_x1(state[0]);
     ctrl_set_x2(state[1]);
     ctrl_set_x3(state[2]);
+    ctrl_set_omega(observer_speed);   /* p_theta needs M21*omega (controller.c) */
     // ctrl_set_z(z);
     ctrl_update();
     float u;
     u = getControl();
 
-    printf("u: %f\n", u);
+    /* Record one sample into the RAM log (dumped later, see thread above). */
+    switch (_log_state)
+    {
+    case LOG_IDLE:
+        /* Begin a new recording once armed and held near upright. Zero the
+           wheel-position reference HERE so the full-LQR position term and its
+           integrator hold station about the release point (not the boot point),
+           and so no free-spin wind-up carries into the attempt. */
+#if DIAG_TEST == 1
+        /* stationary test: any angle, just still */
+        if (ctrl_armed && gyro_bias_valid && !_diag_done &&
+            state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
+#elif DIAG_TEST == 2
+        if (ctrl_armed && gyro_bias_valid && !_diag_done &&
+            state[1] > -LOG_START_TH && state[1] < LOG_START_TH &&
+            state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
+#else
+        if (ctrl_armed && gyro_bias_valid &&
+            state[1] > -LOG_START_TH && state[1] < LOG_START_TH &&
+            state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
+#endif
+        {
+            if (_arm_count < ARM_HOLD_N) _arm_count++;
+        }
+        else
+        {
+            _arm_count = 0;
+        }
+        if (_arm_count >= ARM_HOLD_N)
+        {
+            _arm_count = 0;
+            motor_encoder_reset();   /* phi -> 0 */
+            observer_speed_reset();  /* else next speed sample spikes (count jump) */
+            ctrl_reset();            /* clear integrator + speed command */
+            motor_vel_loop_reset();  /* clear inner velocity-PI integrator */
+            /* u above was computed from the pre-reset phi/z/omega: redo it
+               from the cleared state so the first driven tick is clean. */
+            phi = 0.0f;
+            ctrl_set_x1(0.0f);
+            ctrl_set_omega(0.0f);
+            ctrl_update();
+            u = getControl();
+            _log_n = 0;
+            _log_tick = 0;
+            _log_rate = (DIAG_TEST == 1) ? 100 : 200;
+#if DIAG_TEST
+            _diag_done = 1;
+#endif
+            _log_state = LOG_RUN;
+        }
+        break;
+    case LOG_RUN:
+#if DIAG_TEST == 2
+        u = diag_reaction_profile(_log_tick);  /* log the profile as ucmd */
+#endif
+        if ((LOG_RING || _log_n < LOG_N) && (DIAG_TEST != 1 || (_log_tick & 1U) == 0U))
+        {
+            uint32_t j = _log_n % LOG_N;   /* == _log_n in the linear modes */
+            _log_acc[j]      = yi[0];
+            _log_gyro[j]     = yi[1];
+            _log_thkf[j]     = theta_kf;
+            _log_theta[j]    = state[1];
+            _log_thetadot[j] = state[2];
+            _log_u[j]        = u;                 /* omega_cmd */
+            _log_phi[j]      = phi;
+            _log_wmeasA[j]   = observer_speed;    /* omega_meas, wheel A */
+            _log_wmeasB[j]   = observer_speed_B;  /* omega_meas, wheel B */
+            _log_n++;
+        }
+        _log_tick++;
+        if ((!LOG_RING && _log_n >= LOG_N) ||
+            (DIAG_TEST != 1 &&   /* stationary test may be propped at any angle */
+             (state[1] > LOG_FALL_TH || state[1] < -LOG_FALL_TH)))
+        {
+            _log_state = LOG_DUMP;   /* thread prints it, then -> LOG_IDLE */
+        }
+        break;
+    default:                         /* LOG_DUMP: leave the buffer for the dump */
+        break;
+    }
 
-    if (ctrl_active)
+    /* Drive ONLY during a recorded attempt (LOG_RUN). Idle (being picked up /
+       held) and after a fall: motors off, inner-loop integrator cleared. */
+#if DIAG_TEST == 1
+    if (0)   /* stationary test: never drive */
+    {
+    }
+#elif DIAG_TEST == 2
+    if (ctrl_active && ctrl_armed && _log_state == LOG_RUN &&
+        _log_tick <= DIAG_OFF_TICK)
+    {
+        if (_log_tick <= DIAG_BUZZ_END)
+        {
+            /* release cue: zero-mean +/-1.5 V square at 100 Hz -> audible, no motion */
+            float vb = (_log_tick & 1U) ? 1.5f : -1.5f;
+            motor_A_apply_voltage(vb);
+            motor_B_apply_voltage(vb);
+        }
+        else
+        {
+            motor_apply_speed(u);   /* profile through the inner PI loop */
+        }
+    }
+#else
+    if (ctrl_active && ctrl_armed && _log_state == LOG_RUN)
     {
         motor_apply_speed(u);
+    }
+#endif
+    else
+    {
+        motor_vel_loop_reset();
+        ctrl_reset();            /* drive off: no controller memory carries over */
+        motor_A_apply_voltage(0.0f);
+        motor_B_apply_voltage(0.0f);
     }
 
     HAL_tick = HAL_tick_new;

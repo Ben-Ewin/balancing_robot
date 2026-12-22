@@ -6,7 +6,10 @@
 #include "observer.h"
 #include "motor.h"
 
-#define OBSERVER_PERIOD 100.0f
+/* Must equal the actual observer loop period in ms (see observer_task.c timer).
+ * Was 100.0 while the loop ran at 20 ms -> observer_speed read 5x low, which
+ * corrupted the motor sysID. Loop is now 5 ms (200 Hz). */
+#define OBSERVER_PERIOD 5.0f
 #define REV_COUNT 1974.0f
 #define OBS_N_STATE 3
 #define OBS_N_OUTPUT 2
@@ -30,8 +33,10 @@ static uint8_t _is_init = 0;
 
 int32_t last_enc_count = 0;
 int32_t curr_enc_count = 0;
+static int32_t last_enc_count_B = 0;
 
-volatile float observer_speed = 0.0f;
+volatile float observer_speed   = 0.0f;   /* wheel A speed (rad/s) */
+volatile float observer_speed_B = 0.0f;   /* wheel B speed (rad/s) */
 
 static float Ak[OBS_N_STATE*OBS_N_STATE] = {0.566796282450687f,  -0.015440427462562f,  -0.433126515412000f,
                                             0.004681614532783f,   0.822584385187810f,   0.000568692606844f,
@@ -47,7 +52,62 @@ static float xtemp[OBS_N_STATE] = {0.0f, 0.0f, 0.0f};
 
 volatile float phi = 0.0f;
 volatile float theta = 0.0f;
-volatile float theta_dot = 0.0f;
+volatile float theta_dot = 0.0f;      /* used by the controller: gyro - gyro_bias */
+volatile float theta_dot_kf = 0.0f;   /* old KF estimate xhat[0]*2, logged only   */
+volatile float theta_kf = 0.0f;       /* old KF tilt xhat[1], logged only          */
+
+/* --- Tilt: complementary filter (2026-12-22) ------------------------------
+ * The SSKF corrects toward the accelerometer angle with a ~26 ms time
+ * constant, but the accelerometer also senses the robot's own acceleration
+ * (rolling, wheel drive): in the reaction test it read ~0 while the robot was
+ * truly at -0.17 rad, and the KF tilt lagged the true tilt by up to 0.4 rad
+ * while falling (fall cutoff tripped at a true 45 deg). The controller's tilt
+ * is now
+ *     theta = a*(theta + (gyro - gyro_bias)*T) + (1-a)*acc_angle,
+ *     a = CF_TAU/(CF_TAU+T)
+ * i.e. gyro-integrated, pulled slowly (CF_TAU) to the accelerometer to remove
+ * drift. Offline on the logged test data, tau = 1 s tracked the gyro-
+ * integrated truth to ~0.07 rad through the fall (KF: 0.4 rad). With the bias
+ * frozen, the steady-state error is <= CF_TAU*bias_error ~ 0.005 rad. */
+#define CF_TAU  1.0f
+#define CF_T    0.005f
+static uint8_t _cf_init = 0;
+
+/* --- Gyro bias, frozen while handled (2026-12-22) --------------------------
+ * The SSKF's bias state has a 10.7 s time constant and absorbs handling
+ * transients: after the robot is picked up and stood upright its theta_dot was
+ * off by ~0.1-0.25 rad/s for many seconds (x K_thetadot = several rad/s of
+ * spurious wheel command). Its rate state also reads ~half the true rate, which
+ * GYRO_SCALING_FACTOR = 2 was patching. So the controller now uses
+ *     theta_dot = gyro - gyro_bias
+ * with gyro_bias re-estimated only over 1 s windows in which the robot is
+ * truly still (gyro peak-to-peak < GB_STILL_PP; sensor noise p-p ~0.004),
+ * e.g. lying on the floor at boot or between runs. A hand-held robot does not
+ * pass that test, so handling cannot corrupt it. Bias moves only ~0.005 rad/s
+ * between boots, so a frozen value is plenty. */
+#define GB_WIN       200U     /* 1 s at 200 Hz */
+#define GB_STILL_PP  0.010f   /* rad/s */
+volatile float   gyro_bias = 0.0f;
+volatile uint8_t gyro_bias_valid = 0;
+static float    _gb_sum = 0.0f, _gb_min = 1e9f, _gb_max = -1e9f;
+static uint32_t _gb_n = 0;
+
+void gyro_bias_update(float gyro, uint8_t allow)
+{
+    if (!allow) { _gb_n = 0; _gb_sum = 0.0f; _gb_min = 1e9f; _gb_max = -1e9f; return; }
+    _gb_sum += gyro;
+    if (gyro < _gb_min) _gb_min = gyro;
+    if (gyro > _gb_max) _gb_max = gyro;
+    if (++_gb_n >= GB_WIN)
+    {
+        if ((_gb_max - _gb_min) < GB_STILL_PP)
+        {
+            gyro_bias = _gb_sum / (float)_gb_n;
+            gyro_bias_valid = 1;
+        }
+        _gb_n = 0; _gb_sum = 0.0f; _gb_min = 1e9f; _gb_max = -1e9f;
+    }
+}
 
 void update_speed(void)
 {
@@ -56,6 +116,23 @@ void update_speed(void)
     observer_speed = (enc_counts_per_sec/REV_COUNT) * 2 * M_PI;
     last_enc_count = curr_enc_count;
     // 1974 counts per rev
+
+    /* Wheel B speed, same conversion. Used to compare the two wheels (does each
+       need its own inner velocity loop?) and logged alongside wheel A. */
+    int32_t curr_enc_count_B = motor_encoder_getValue_B();
+    float enc_counts_per_sec_B = ((float)curr_enc_count_B - (float)last_enc_count_B)/(0.001f*(float)OBSERVER_PERIOD);
+    observer_speed_B = (enc_counts_per_sec_B/REV_COUNT) * 2 * M_PI;
+    last_enc_count_B = curr_enc_count_B;
+}
+
+/* Call right after motor_encoder_reset(): re-baselines the speed differencer
+   so the count jump to 0 is not read as a huge one-sample wheel speed. */
+void observer_speed_reset(void)
+{
+    last_enc_count   = motor_encoder_getValue_A();
+    last_enc_count_B = motor_encoder_getValue_B();
+    observer_speed   = 0.0f;
+    observer_speed_B = 0.0f;
 }
 
 void get_xhat_vel(float* xhat_)
@@ -80,6 +157,15 @@ void update_SSKF(float yi[2])
     // state_out[1] = xhat[1];
     // state_out[2] = xhat[2];
 
-    theta = xhat[1];
-    theta_dot = xhat[0]*GYRO_SCALING_FACTOR;
+    theta_kf     = xhat[1];                       /* old estimates, logged only */
+    theta_dot_kf = xhat[0]*GYRO_SCALING_FACTOR;
+    theta_dot = yi[1] - gyro_bias;                /* controller's tilt rate    */
+
+    /* complementary filter -> controller's tilt */
+    if (!_cf_init) { theta = yi[0]; _cf_init = 1; }
+    else
+    {
+        const float a = CF_TAU / (CF_TAU + CF_T);
+        theta = a * (theta + theta_dot * CF_T) + (1.0f - a) * yi[0];
+    }
 }

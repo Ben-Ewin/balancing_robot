@@ -5,6 +5,7 @@
 #include "cmsis_os2.h"
 #include "uart.h"
 #include "motor.h"
+#include "observer.h"   /* observer_speed: measured wheel speed (rad/s) */
 #include <stdio.h>
 
 #ifndef M_PI
@@ -13,9 +14,69 @@
 
 #define REV_COUNT 1974.0f
 #define R_a 5.153716161787512f
-#define K_w 5.057453392693721f
+/* Back-EMF / velocity constant: volts per rad/s of wheel speed.
+ * The MATLAB electrical sysID fit K_w = 5.0575, but that fit used a 5x-low
+ * reported velocity (observer_speed bug), so it over-drives ~3.7x. Direct
+ * open-loop measurement (apply V, measure wheel speed from the encoder) gives
+ * V ~= 1.38*omega + 2.9: real Ke ~= 1.38 V.s/rad, max ~6.6 rad/s at 12 V. */
+#define K_w 1.38f
+/* Coulomb friction / stiction: the wheels do not move until the terminal
+ * voltage clears ~2.9 V. Added as a sign-dependent feed-forward so even small
+ * velocity commands produce motion (removes the dead zone around upright). */
+#define V_FRICTION 2.9f
+#define BATTERY_V_NOMINAL 12.0f   /* fallback if the battery ADC reads invalid */
 #define Vsen 0.3577f
 #define Voffset 1.6337f
+
+/* ===========================================================================
+ * Inner wheel-velocity PI loop
+ * ---------------------------------------------------------------------------
+ * The velocity-input LQR is designed on the assumption that the commanded wheel
+ * speed omega is actually achieved. motor_apply_speed() was pure open-loop
+ * feed-forward (Vin = K_w*omega + friction), so load torque from the pendulum,
+ * battery sag and any K_w error make the REAL wheel speed deviate from the
+ * command -- i.e. the plant the LQR sees no longer matches the one it was
+ * designed for. This closes a PI loop around the measured wheel speed
+ * (observer_speed, rad/s, refreshed every loop by update_speed() in
+ * observer.c, which runs just before this function each 200 Hz tick) on top of
+ * the back-EMF feed-forward:
+ *
+ *     e   = omega_cmd - omega_meas
+ *     Vin = K_w*omega_cmd                (feed-forward: nominal V for omega)
+ *         + KP_V*e + KI_V*integral(e)    (PI trim -> drives tracking error ->0)
+ *         + sign(omega_cmd)*V_FRICTION   (Coulomb friction feed-forward)
+ *
+ * With the loop closed the board delivers the omega the LQR asked for, so the
+ * as-designed LQR gains become valid. Set VEL_LOOP_ENABLE 0 to fall back to the
+ * previous pure feed-forward behaviour for an A/B comparison.
+ *
+ * TUNING the PI gains. The voltage->wheel-speed plant is ~first order,
+ *     P(s) = G / (tau*s + 1),   G = 1/K_w ~= 0.72 (rad/s)/V,  tau ~= 20-60 ms
+ *            (the "~60 ms to speed" open-loop measurement -- re-measure with the
+ *             MOTOR_CHAR_TEST staircase in observer_task.c if you want tau exact).
+ * IMC tuning for a target closed-loop time constant lambda (pick lambda a few x
+ * smaller than the pendulum's ~100 ms, e.g. 20-30 ms, so the inner loop is well
+ * inside the balance loop but not so fast it amplifies encoder quantisation):
+ *     KP_V = tau / (G*lambda) = tau*K_w/lambda
+ *     KI_V = 1   / (G*lambda) = K_w/lambda
+ * The defaults below are a deliberately conservative starting point
+ * (tau~=0.03, lambda~=0.03). Bench-test wheels-off first (command a step omega,
+ * confirm omega_meas tracks it) before trusting them under balance. */
+#define VEL_LOOP_ENABLE  1
+#define KP_V    1.5f     /* P gain  [V per (rad/s) of speed error]            */
+#define KI_V    15.0f    /* I gain  [V per (rad/s * s)]                       */
+#define VEL_LOOP_DT  0.005f  /* inner-loop period (s) = 200 Hz observer tick  */
+#define VI_MAX  12.0f    /* integral-term clamp (V): anti-windup              */
+#define VIN_MAX 12.0f    /* terminal-voltage clamp (V) ~ battery              */
+
+static float vel_integ = 0.0f;   /* PI integrator state (volts) */
+
+/* Clear the inner-loop integrator. Call at the start of each balance attempt
+ * (see observer_task.c) so wind-up from one attempt cannot carry into the next. */
+void motor_vel_loop_reset(void)
+{
+    vel_integ = 0.0f;
+}
 
 static TIM_HandleTypeDef _htim3;
 static TIM_OC_InitTypeDef _sConfigPWM;
@@ -89,10 +150,14 @@ void motor_PWM_init(void)
         - Timer period to generate a 10kHz signal
         - Clock division of 0 */
     _htim3.Instance = TIM3;
-    _htim3.Init.Prescaler = 1;
+    /* TIM3 clock = 100 MHz. Prescaler 38 (/39) + period 255 (/256) -> ~10 kHz
+       PWM. The old 1/99 gave ~500 kHz, far above the L298's switching limit, so
+       the bridge could not follow and drive was not proportional. Period 255
+       also makes the 127-centre / 255-range duty convention correct (127 = 50%
+       = motor stopped for the locked-antiphase IN1/IN2 drive). */
+    _htim3.Init.Prescaler = 38;
     _htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-    // _htim3.Init.Period = TIMERPERIOD;
-    _htim3.Init.Period = 99;
+    _htim3.Init.Period = 255;
     _htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
 
     /* Configure timer 3, channel 1 with:
@@ -133,32 +198,85 @@ void motor_B_run(int speed)
     __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_4, 127 - speed);
 }
 
+/* Locked-antiphase drive on an L298 (period 255, centre 127):
+ *   compare = 127 +/- duty,  duty in [-127, +127]
+ * Average motor voltage = (2*duty/255)*Vbatt, so full Vbatt needs duty ~127.5.
+ * (The old scale 255/Vbatt was 2x too large and saturated at half voltage.) */
+static float motor_duty_from_voltage(float voltage)
+{
+    float vbat;
+    { float c1,c2,torq; motor_poll_ADC(&c1,&c2,&vbat,&torq); }
+    if (vbat < 1.0f) vbat = BATTERY_V_NOMINAL;   /* guard bad battery reading */
+    float duty = voltage * (127.5f / vbat);
+    if (duty >  127.0f) duty =  127.0f;
+    if (duty < -127.0f) duty = -127.0f;
+    return duty;
+}
+
 void motor_A_apply_voltage(float voltage)
 {
-    float CURR_1, CURR_2, BATTERY_V, TORQUE;
-    motor_poll_ADC(&CURR_1, &CURR_2, &BATTERY_V, &TORQUE);
-    float duty = voltage*(255.0f/BATTERY_V);
-    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_1, 127 + duty);
-    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_2, 127 - duty);
+    float duty = motor_duty_from_voltage(voltage);
+    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_1, (uint32_t)(127.0f + duty));
+    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_2, (uint32_t)(127.0f - duty));
 }
 
 void motor_B_apply_voltage(float voltage)
 {
-    float CURR_1, CURR_2, BATTERY_V, TORQUE;
-    motor_poll_ADC(&CURR_1, &CURR_2, &BATTERY_V, &TORQUE);
-    float duty = voltage*(255.0f/BATTERY_V);
-    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_3, 127 + duty);
-    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_4, 127 - duty);
+    float duty = motor_duty_from_voltage(voltage);
+    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_3, (uint32_t)(127.0f + duty));
+    __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_4, (uint32_t)(127.0f - duty));
 }
 
 void motor_apply_speed(float omega)
 {
-    // Vin = Ra*Ia + Kw*omega
-    float CURR_1, CURR_2, BATTERY_V, TORQUE;
-    motor_poll_ADC(&CURR_1, &CURR_2, &BATTERY_V, &TORQUE);
-    float I_a = (CURR_1 + CURR_2);
-    float Vin = R_a * I_a + K_w * omega;
-    printf("Vin calculated: %f V\n",Vin);
+    /* Commanded wheel angular velocity -> motor terminal voltage.
+     *
+     * Back-EMF feed-forward:  Vff = K_w * omega.
+     *
+     * The measured-current IR term (R_a * I_a) was removed. The current sensor
+     * reads a small, noisy offset at zero current (its conversion sits just
+     * below the 2.5 V zero-current bias), so R_a * I_a injected a phantom
+     * terminal voltage of up to ~1.8 V even when omega = 0 -- the source of the
+     * random motor jitter observed at rest. Pure back-EMF feed-forward gives
+     * Vff = 0 at omega = 0. Re-introduce R_a * I_a only after the current
+     * sensor's zero offset has been calibrated out. */
+    float Vin = K_w * omega;
+
+#if VEL_LOOP_ENABLE
+    /* --- PI trim on the wheel-speed tracking error -----------------------
+     * observer_speed is the measured wheel speed (rad/s) from encoder A,
+     * refreshed by update_speed() at the top of the same 200 Hz tick, so it is
+     * the speed produced by last tick's voltage -- a clean one-sample-delayed
+     * discrete feedback measurement. */
+    float err = omega - observer_speed;
+
+    float Vp     = KP_V * err;
+    float integ_next = vel_integ + KI_V * err * VEL_LOOP_DT;
+    if (integ_next >  VI_MAX) integ_next =  VI_MAX;   /* clamp integral term */
+    if (integ_next < -VI_MAX) integ_next = -VI_MAX;
+
+    Vin += Vp + integ_next;
+#endif
+
+    /* Coulomb friction feed-forward: push past stiction in the command's
+     * direction so small omega still moves the wheels. Dead band near zero
+     * (|omega| < 0.02 rad/s) gets no kick, to avoid chatter at rest. */
+    if (omega >  0.02f) Vin += V_FRICTION;
+    else if (omega < -0.02f) Vin -= V_FRICTION;
+
+#if VEL_LOOP_ENABLE
+    /* Conditional integration (anti-windup): only commit the new integrator
+     * value when the terminal voltage is not saturated, or when integrating
+     * would pull Vin back out of saturation. Stops the integrator winding up
+     * while the drive is pinned at the rail. */
+    if (Vin > VIN_MAX)       { if (err < 0.0f) vel_integ = integ_next; }
+    else if (Vin < -VIN_MAX) { if (err > 0.0f) vel_integ = integ_next; }
+    else                     { vel_integ = integ_next; }
+
+    if (Vin >  VIN_MAX) Vin =  VIN_MAX;
+    if (Vin < -VIN_MAX) Vin = -VIN_MAX;
+#endif
+
     motor_A_apply_voltage(Vin);
     motor_B_apply_voltage(Vin);
 }
@@ -178,7 +296,12 @@ void motor_encoder_init(void)
     GPIO_InitTypeDef  GPIO_InitStructure;
     GPIO_InitStructure.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3;
     GPIO_InitStructure.Mode = GPIO_MODE_IT_RISING_FALLING;
-    GPIO_InitStructure.Pull = GPIO_NOPULL;
+    /* Internal pull-ups on the encoder lines. Diagnostic/mitigation for a
+       floating PC3 (encoder B ch-B) that chattered (~3x spurious edges) after
+       its connection was fixed -- a missing/weak external pull-up rings an
+       open-collector output. The internal ~40k pull-up is weak but may quiet
+       it; wheel A (clean external pull-ups) is unaffected. */
+    GPIO_InitStructure.Pull = GPIO_PULLUP;
     GPIO_InitStructure.Speed = GPIO_SPEED_FREQ_HIGH;
     HAL_GPIO_Init(GPIOC, &GPIO_InitStructure);
 
@@ -400,6 +523,13 @@ void EXTI3_IRQHandler(void)
 int32_t motor_encoder_getValue_A(void)
 {
     return enc_A_count;
+}
+
+/* Zero both wheel-angle counts (resets the phi = 0 position reference). */
+void motor_encoder_reset(void)
+{
+    enc_A_count = 0;
+    enc_B_count = 0;
 }
 
 int32_t motor_encoder_getValue_B(void)
