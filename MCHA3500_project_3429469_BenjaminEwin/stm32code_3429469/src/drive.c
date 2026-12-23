@@ -109,9 +109,13 @@ void drive_update(uint8_t balancing)
 
 int drive_status(char *buf, int n)
 {
+    float mt[5];
+    ctrl_get_target(mt);
     return snprintf(buf, (size_t)n,
-                    "status bal=%d drv=%d v=%.3f turn=%.2f src=%d x=%.3f psi=%.3f batt=%.2f\n",
+                    "status bal=%d drv=%d v=%.3f turn=%.2f src=%d x=%.3f psi=%.3f batt=%.2f"
+                    " phi=%.2f pref=%.2f wref=%.2f z=%.2f busy=%.2f wc=%.2f\n",
                     (int)st_balancing, (int)st_driving, (double)cmd_v, (double)cmd_turn,
                     (int)cmd_src, (double)(phi * WHEEL_R), (double)motor_heading_psi(),
-                    (double)motor_battery_voltage());
+                    (double)motor_battery_voltage(), (double)phi, (double)mt[0],
+                    (double)mt[1], (double)mt[2], (double)mt[3], (double)mt[4]);
 }

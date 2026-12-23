@@ -467,6 +467,9 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 4-8 | 12-23 23:40 | + gyro heading hold | 16 s; 34° twist undone in 2 s; tipped by hand | gyro heading works |
 | 4-9 | 12-23 23:55 | + backlash inversion `BL_B` 0.015 | 41 s, tipped by hand; sway doubled | backlash is not the main cause; turned off |
 | 4-10 | 12-24 00:10 | `BL_B` 0, `CF_TAU` 1 → 3 s | 35 s, tipped by hand; sway not smaller | the accelerometer leak is not the cause; back to 1 s |
+| 5-1 | 12-24 00:57 | drive layer, serial drive script | spin about the centre (ψ 1.53); straight moves ~2 cm and 0 | φ was wheel A only; now the mean of both wheels |
+| 5-2 | 12-24 01:06 | + φ mean, extended `status` | ~17 cm forward, not back; spin fine | robot pinned 2 rad from the target with z frozen while sliding |
+| 5-3 | 12-24 01:14 | + z integrates while sliding | no straight travel either way; spin fine | the balance point is off ~2° and moves; the drive command is worth < 1° (paused: secure the battery) |
 
 ## Working method that emerged
 

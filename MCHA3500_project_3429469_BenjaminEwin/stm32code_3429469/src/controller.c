@@ -124,7 +124,7 @@
 #define Z_MAX       (40.0f)  /* integrator anti-windup clamp on z (rad.s). 20 -> 40
                                 (2026-12-23): 20 only cancels ~0.03 rad of lean and
                                 the battery shifts that much between runs. Safe now
-                                that the moving target pauses z while busy/sliding. */
+                                that the moving target pauses z while busy. */
 #define U_MAX       (9.0f)   /* wheel-speed command saturation (rad/s). Was 50, then 6
                                 (when the battery mis-read made the motor top out
                                 ~6.6 rad/s). With real volts it reaches 12 rad/s
@@ -141,7 +141,7 @@
  *     |wc - w_ref| > MT_W_BUSY, held MT_HOLD s) the target is brought to rest;
  *   - otherwise it moves to ctrl_goal (0 = where the attempt started) with a
  *     trapezoidal profile, |w_ref| <= MT_V_REF and |a_ref| <= MT_A_REF;
- *   - z integrates phi - phi_ref only when not busy and not sliding;
+ *   - z integrates phi - phi_ref only when not busy (sliding included, since drive test 5-3);
  *   - the law tracks the target with feed-forward:
  *       a = a_ref - K (x - x_ref),  x_ref = [phi_ref, w_ref, c*a_ref/lam^2, 0]
  * Driving later = moving ctrl_goal (or setting w_ref directly). Sim:
@@ -233,6 +233,11 @@ void ctrl_reset(void)
 float getTargetPhi(void) { return ctrl_pref; }
 float getBacklashPaid(void) { return bl_paid; }
 void  ctrl_set_drive(uint8_t on, float w) { ctrl_drive_w = w; ctrl_drive_on = on; }
+void  ctrl_get_target(float out[5])
+{
+    out[0] = ctrl_pref; out[1] = ctrl_wref; out[2] = ctrl_z;
+    out[3] = ctrl_busy_t; out[4] = ctrl_wc;
+}
 
 void ctrl_set_x1(float x1) { ctrl_x1 = x1; }  /* phi       */
 void ctrl_set_x2(float x2) { ctrl_x2 = x2; }  /* theta     */
@@ -292,7 +297,12 @@ void ctrl_update(void)
     else if (e < -MT_E_MAX) { ctrl_pref = phi_w + MT_E_MAX; sliding = 1; }
     e = phi_w - ctrl_pref;
 
-    if (!busy && !sliding)
+    /* z integrates while sliding too (drive test 2, 2026-12-24): a lean offset
+     * of ~0.03 rad (x K_TH 674 = 20 rad/s^2) beats the position authority
+     * K_PHI*MT_E_MAX = 5.4, so the robot sat 2 rad ahead of a sliding target
+     * with z frozen and could not drive backwards.  A push still freezes z
+     * through the busy hold. */
+    if (!busy)
     {
         ctrl_z += CTRL_T * e;                   /* integrate the position error */
         if (ctrl_z >  Z_MAX) ctrl_z =  Z_MAX;

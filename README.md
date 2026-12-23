@@ -465,7 +465,7 @@ controller outputs a wheel **acceleration** that it integrates itself:
 
 ```
 e   = φ − φref                              (moving target, below)
-z  += T·e   unless busy or sliding          (clamped ±Z_MAX = 40)
+z  += T·e   unless busy                     (clamped ±Z_MAX = 40)
 a   = a_ref − (KA_PHI·e + KA_W·(wc − wref) + KA_TH·(θ − θref) + KA_THD·θ̇ + KA_Z·z)
 wc += a·T,  clamped ±U_MAX (9 rad/s)
 u   = wc  →  motor_apply_speed(u)  →  one PI loop per wheel + heading hold
@@ -478,6 +478,10 @@ rather than the fixed point φ = 0. The target slides with the robot so |e| ≤ 
 started) at ≤ 1.5 rad/s and ≤ 1.5 rad/s², with feed-forward a_ref and θref = c·a_ref/λ².
 Without it, run 4-4 fell driving back from ~28 cm with the speed pinned at −9 rad/s.
 Driving later means moving `ctrl_goal`. Sim: `analysis/moving_target_sim.py`.
+Since drive test 5-3 (2026-12-24), z also integrates while the target is sliding (it used
+to freeze then, so a lean offset bigger than the position term could pin the robot 2 rad
+from its target with z unable to help). A push still freezes z through the busy hold.
+φ is the mean of the two wheel encoders (it was wheel A alone, so a spin read as travel).
 
 **Per-wheel speed loops and heading hold (2026-12-23, `motor.c`).** Each wheel has its
 own PI loop on its own encoder (wheel B used to be driven open-loop with wheel A's
@@ -492,7 +496,8 @@ target: `heading_ref` += T·clamp(−K·(W/r)·ψ, ±`HEAD_GYRO_RMAX`), with r =
 W = 230 mm. So ψ decays back to 0 with a time constant of about 1/K = 1 s. Run 4-8: a
 34° twist was undone in about 2 s.
 
-**Drive layer (2026-12-24, `drive.c`, `pico_link.c`; not yet tested on the robot).** Speed
+**Drive layer (2026-12-24, `drive.c`, `pico_link.c`; floor tests 5-1 to 5-3: turning works,
+straight driving does not yet, see §8.9 item 3).** Speed
 and turn-rate commands, from either the ST-Link serial console or a Raspberry Pi Pico W
 on USART1. The last command wins. The protocol is the same text on both links:
 
@@ -500,7 +505,7 @@ on USART1. The last command wins. The protocol is the same text on both links:
 |---|---|---|
 | `drive <v> <turn>` | `ok` | v forward (m/s, ≤ 0.10), turn = yaw rate (rad/s, left +, ≤ 0.8). Lasts 0.5 s: repeat it, or the robot stops |
 | `stop` | `ok` | same as `drive 0 0` |
-| `status` | `status bal= drv= v= turn= src= x= psi= batt=` | x = wheel travel since arming (m), psi = gyro heading (rad) |
+| `status` | `status bal= drv= v= turn= src= x= psi= batt= phi= pref= wref= z= busy= wc=` | x = wheel travel since arming (m), psi = gyro heading (rad); then the controller's φ, target φref/wref, integrator z, busy hold (s) and wheel-speed command wc |
 | `ping` (Pico link only) | `pong` | link check |
 
 - **When commands apply:** drive commands are ignored unless the robot is balancing, and
@@ -526,7 +531,7 @@ on USART1. The last command wins. The protocol is the same text on both links:
 
 | Gain | Value (v2) | |
 |---|---|---|
-| `KA_PHI` | −2.724801 | wheel angle relative to the chassis (encoder A) |
+| `KA_PHI` | −2.724801 | wheel angle relative to the chassis (mean of encoders A and B) |
 | `KA_W` | −3.212271 | the controller's own commanded speed wc, not the measured speed |
 | `KA_TH` | −674.112661 | tilt |
 | `KA_THD` | −103.600294 | tilt rate |
@@ -665,7 +670,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `motor.c` | `BATT_ARM_MIN, BATT_CUTOFF, BATT_V_D2` | 10.5 V (3.5 V/cell) arm block, 9.9 V (3.3 V/cell, 2 s filter) latched cutoff, D2 drop 0.4 V (unmeasured) |
 | `observer_task.c` | `LOG_START_TH, ARM_RATE_TH, ARM_HOLD_N, LOG_N, LOG_RING` | arming gate / log length / ring mode |
 
-### 8.9 What's left (to-do list, as of 2026-12-23)
+### 8.9 What's left (to-do list, as of 2026-12-24)
 
 The robot balances, holds its position and heading, and recovers from pushes. What remains
 is refinement. Open items come first, in priority order; finished items are listed after
@@ -712,21 +717,49 @@ protocol in §8.6.
    balance point from run to run (mean θ from −0.030 to +0.006 across 2026-12-23) and
    can park ∫φ at its clamp. Fix it mechanically, or at least mark its position. If
    `IMU_THETA_OFFSET` (−0.1301) needs re-trimming afterwards, re-run `DIAG_TEST 1`.
-3. **Driving.** The drive layer is built (§8.2, 2026-12-24) but not yet tested on the
-   robot. Next:
-   1. Over the ST-Link serial link, with the robot balancing:
-      - a slow straight drive (`drive 0.05 0`, repeated), then `stop`;
-      - a slow turn (`drive 0 0.5`);
-      - a check that it stops by itself when the commands stop.
-   2. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
-   3. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after a push test while driving.
+3. **Driving: where it is up to (2026-12-24, paused here).** Three floor tests over the
+   ST-Link serial link, each with the same script: forward `drive 0.05 0` for 4 s, hold,
+   `drive 0 0.5` for 3 s, hold, `drive -0.05 0` for 4 s, hold, then one command to check
+   the watchdog. Logs: `logs/2026-12-24_*_drivetest*`.
+   - **Working:** the commands on the serial link, the 1 s arm hold, the 0.5 s watchdog,
+     and turning. Each spin turned ψ by 1.52 rad about the robot's centre, with the gyro
+     heading loop holding the result.
+   - **Fixed in test 5-1:** the controller's φ was wheel A alone, so a spin read as
+     forward travel. It is now the mean of both wheels.
+   - **Not working: straight driving.** Test 5-2 moved forward ~17 cm but not back; test
+     5-3 moved neither way. The robot sits 2 rad (~7 cm, `MT_E_MAX`) from its target and
+     the target slides along with it.
+   - **Why:** the whole drive command is worth about 10 rad/s² of acceleration demand
+     (5.4 from the capped position error, 4.7 from the 1.46 rad/s speed error). The tilt
+     gain is 674 per rad, so that is less than 0.015 rad (0.85°) of tilt error. The
+     integrator z has to cancel the balance-point offset. Before driving in test 5-3 it
+     sat at 26 (≈ 0.04 rad, 2.2°), and during the test it swung between 7 and 34 while
+     the robot stayed within ±5 cm, so the offset itself moved by about 2°. In the dump,
+     the filtered tilt agrees with the accelerometer tilt, so the filter is not drifting:
+     the real balance point is off and moving. The loose battery (item 2) is the likely
+     cause, but this is not proven.
+   - **Firmware state:** z now integrates while the target slides (test 5-3). It did not
+     cause trouble (peak 34, clamp 40) but is unproven until the offset is fixed.
+   - **Next, in order:**
+     1. Secure the battery (item 2).
+     2. One standing run: z should settle near 0 and stay there. If it still wanders by
+        tens, something else is moving the balance point.
+     3. Re-trim `IMU_THETA_OFFSET` (−0.1301) from that run.
+     4. Rerun the drive script (`drive 0.05 0` etc.).
+     5. Only if driving is still weak: stop the target sliding while driving, or add the
+        commanded speed straight into wc. Both cost some push softness.
+     6. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
+     7. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after a push test while driving.
 
-   **Before fitting the Pico:** on the PCB its 3V3 pin (36) is tied to the Nucleo's
-   3.3 V and VSYS (39) is not connected, so the Pico is powered backwards through its own
-   regulator's output. Check the Pico W datasheet's power section before powering it this
-   way. The usual advice is to tie 3V3_EN (37) to GND, or to feed VSYS from 5 V instead
-   and cut the 3V3 link. Also keep GP6 an input: it is wired to PA5, which drives the
-   Nucleo's green LED (the heartbeat).
+   **Pico power (rework in progress, 2026-12-24).** As designed, the Pico's 3V3 pin (36)
+   is tied to the Nucleo's 3.3 V and VSYS (39) is not connected, so the Pico would be
+   powered backwards through its own regulator's output. The plan was to feed VSYS from
+   +5 V through a Schottky diode and cut the 3V3 link. A wire has been soldered from the
+   VSYS pad straight to TP6, with no diode; TP6 is the +5 V rail (AMS1117-5.0 U2 output,
+   the 5 V LED D4/R4, the Nucleo's E5V). **Since then the 5 V LED does not light: find
+   out why before powering the Pico.** The 3V3 link must also be cut before the Pico
+   runs, or its regulator and the Nucleo's fight. Keep GP6 an input: it is wired to
+   PA5, which drives the Nucleo's green LED (the heartbeat).
 4. **Robustness checks.**
    - **Surfaces:** every run so far was on one floor. Try a hard floor, carpet and a
      slight slope.

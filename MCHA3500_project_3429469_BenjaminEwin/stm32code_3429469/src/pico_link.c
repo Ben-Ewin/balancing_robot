@@ -64,7 +64,7 @@ static void pico_handle_line(char *line)
     }
     else if (strcmp(argv[0], "status") == 0)
     {
-        char buf[128];
+        char buf[200];
         drive_status(buf, sizeof buf);
         pico_write(buf);
     }

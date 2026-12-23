@@ -294,8 +294,13 @@ void observer_timer_callback(void *arg)
     update_speed();
     motor_battery_update();   /* filtered pack voltage + low-battery state */
 
+    /* phi = forward wheel travel = MEAN of the two wheels (2026-12-24). It was
+       wheel A alone, so a spin on the spot (A forward, B back) looked like
+       forward travel to the position loop (drive floor test 1). Encoder B is
+       mirror-mounted, hence the minus sign (ENC_B_SIGN in observer.c). */
     int32_t enc_count_A = motor_encoder_getValue_A();
-    get_phi((float)enc_count_A, &phi);
+    int32_t enc_count_B = motor_encoder_getValue_B();
+    get_phi(0.5f * ((float)enc_count_A - (float)enc_count_B), &phi);
 
 #if MOTOR_CHAR_TEST
     {

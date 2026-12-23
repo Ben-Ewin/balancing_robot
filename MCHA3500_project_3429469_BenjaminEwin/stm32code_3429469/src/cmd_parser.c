@@ -101,7 +101,7 @@ void drive_status_cmd(int argc, char *argv[])
 {
     UNUSED(argc);
     UNUSED(argv);
-    char buf[128];
+    char buf[200];
     drive_status(buf, sizeof buf);
     printf("%s", buf);
 }
