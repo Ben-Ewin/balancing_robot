@@ -3,6 +3,17 @@ clear;
 %%
 syms mc Jc mw Jw l r g b_phi b_theta omega alpha phi theta P_theta
 
+%% Physical parameters (corrected 2026-12-23)
+% r:  the submitted 0.0685 m is the wheel DIAMETER (68.5 mm, measured); r = 0.03425 m.
+% Jc: 0.021733 from SysID_chassis.m is the inertia about the PIVOT (wheel axle) and
+%     already includes mc*l^2, which the model adds again. Use the centre-of-mass value.
+% With both fixes the model gives lambda = 5.94 /s and c = M21/M22 = 0.165, against
+% 6.5 and 0.18 measured on the robot (as submitted: 4.47 and 0.234).
+% NOTE: this script still simulates the original velocity-input LQR. The controller
+% on the robot is the acceleration-input LQR in design_accel_input_LQR.m.
+p_mc = 1.0076; p_mw = 0.078; p_Jw = 0; p_l = 0.1089; p_r = 0.03425; p_g = 9.8;
+p_Jc = 0.021733 - p_mc*p_l^2;    % ~0.00978 kg m^2 about the centre of mass
+
 x1 = omega;
 
 x2 = P_theta/(Jw + Jc + (r^2)*(mc + mw) + mc*(l^2) + 2*mc*r*l*cos(alpha + theta)) - (((r^2)*(mc + mw) + Jw + mc*r*l*cos(alpha + theta)) * omega)/(Jw + Jc + (r^2)*(mc + mw) + mc*(l^2) + 2*mc*r*l*cos(alpha + theta));
@@ -13,24 +24,21 @@ f = [x1; x2; x3;];
 
 A = jacobian(f, [phi; theta; P_theta;]);
 B = jacobian(f, omega);
-A = subs(A, [mc Jc mw Jw l r g b_phi b_theta omega alpha phi theta P_theta], [1.0076, 0.021733, 0.078, 0, 0.1089, 0.0685, 9.8, 0, 0, 0, 0, 0, 0, 0]);
-B = subs(B, [mc Jc mw Jw l r g b_phi b_theta omega alpha phi theta P_theta], [1.0076, 0.021733, 0.078, 0, 0.1089, 0.0685, 9.8, 0, 0, 0, 0, 0, 0, 0]);
+A = subs(A, [mc Jc mw Jw l r g b_phi b_theta omega alpha phi theta P_theta], [p_mc, p_Jc, p_mw, p_Jw, p_l, p_r, p_g, 0, 0, 0, 0, 0, 0, 0]);
+B = subs(B, [mc Jc mw Jw l r g b_phi b_theta omega alpha phi theta P_theta], [p_mc, p_Jc, p_mw, p_Jw, p_l, p_r, p_g, 0, 0, 0, 0, 0, 0, 0]);
 A = double(A)
 B = double(B)
 
 %% Create cart-pole robot object
 balancingRobot = classBalancingRobotFlow;
 % Define parameters
-balancingRobot.mc = 1.0076;
-balancingRobot.Jc = 0.021733;
-% NOTE (2026-12-22): 0.021733 is about the pivot (SysID_chassis.m), so M22 double-counts
-% mc*l^2 (0.0538 vs corrected 0.0419). Kept as submitted; the controller now on the robot
-% is designed from measured lambda/c in design_accel_input_LQR.m.
-balancingRobot.mw = 0.078;
-balancingRobot.Jw = 0;
-balancingRobot.r = 0.0685;
-balancingRobot.l = 0.1089;
-balancingRobot.g = 9.8;
+balancingRobot.mc = p_mc;
+balancingRobot.Jc = p_Jc;
+balancingRobot.mw = p_mw;
+balancingRobot.Jw = p_Jw;
+balancingRobot.r = p_r;
+balancingRobot.l = p_l;
+balancingRobot.g = p_g;
 balancingRobot.b_phi = 0.3;
 balancingRobot.b_theta = 0.1;
 
@@ -41,7 +49,7 @@ balancingRobot.b_theta = 0.1;
 % balancingRobotLinearised.Jc = 0;
 % balancingRobotLinearised.mw = 0.078;
 % balancingRobotLinearised.Jw = 0;
-% balancingRobotLinearised.r = 0.0685;
+% balancingRobotLinearised.r = 0.03425;
 % balancingRobotLinearised.l = 0.1085;
 % balancingRobotLinearised.g = 9.8;
 % balancingRobotLinearised.b_phi = 0;

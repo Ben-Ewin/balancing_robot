@@ -11,11 +11,11 @@ classdef classBalancingRobotFlow
     % Properties contains all of the parameters for the DC motor class
     properties
         mc      % 1.0076 Kg
-        Jc      % assumed to be 0
+        Jc      % about the centre of mass (0.021733 pivot - mc*l^2 = 0.00978)
         mw      % ?
         Jw      % ?
         l       % 0.1085 m
-        r       % 0.0685 m
+        r       % 0.03425 m (wheel diameter 68.5 mm)
         g       % 9.81 m/s^2
         b_phi   % 
         b_theta % 

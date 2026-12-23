@@ -40,8 +40,12 @@
 clear; clc;
 
 %% Parameter values
-% Model values (run_balancingRobot_sim.m) -- kept for comparison
-mc = 1.0076; Jc = 0.021733; mw = 0.078; Jw = 0; l = 0.1089; r = 0.0685; g = 9.8;
+% Model values (run_balancingRobot_sim.m)
+mc = 1.0076; Jc = 0.021733; mw = 0.078; Jw = 0; l = 0.1089; g = 9.8;
+% !! Wheel radius (2026-12-23) !!  The submitted model used r = 0.0685 m, but
+% 68.5 mm is the wheel DIAMETER (measured on the robot). r is half that.
+r_sub = 0.0685;     % as submitted (wrong: the diameter)
+r     = 0.03425;    % m, measured
 
 % !! Jc double count !!  SysID_chassis.m fits the swing test with
 %    theta_ddot = -(m*g*L*sin(theta) + c*theta_dot)/Jc
@@ -49,21 +53,26 @@ mc = 1.0076; Jc = 0.021733; mw = 0.078; Jw = 0; l = 0.1089; r = 0.0685; g = 9.8;
 % mc*l^2.  M22 below adds mc*l^2 again.  Corrected centre-of-mass inertia:
 Jc_cm = Jc - mc*l^2;                                    % ~0.00978 kg m^2
 
-M22_model = Jw + Jc    + r^2*(mc+mw) + mc*l^2 + 2*mc*r*l;   % 0.0538 (as designed)
-M22_corr  = Jw + Jc_cm + r^2*(mc+mw) + mc*l^2 + 2*mc*r*l;   % 0.0419 (corrected)
-M21       = Jw + r^2*(mc+mw) + mc*r*l;                       % 0.01261
-lambda_model = sqrt(g*mc*l/M22_model);                       % 4.47 /s
-lambda_corr  = sqrt(g*mc*l/M22_corr);                        % 5.07 /s
-fprintf('Model:     M22=%.4f  lambda=%.2f /s  c=M21/M22=%.3f\n', M22_model, lambda_model, M21/M22_model);
-fprintf('Corrected: M22=%.4f  lambda=%.2f /s  c=M21/M22=%.3f\n', M22_corr,  lambda_corr,  M21/M22_corr);
+% As submitted: Jc double-counted and r = diameter
+M22_model = Jw + Jc    + r_sub^2*(mc+mw) + mc*l^2 + 2*mc*r_sub*l;   % 0.0538
+M21_model = Jw + r_sub^2*(mc+mw) + mc*r_sub*l;                       % 0.01261
+% Both fixed: centre-of-mass Jc and the true radius
+M22_corr  = Jw + Jc_cm + r^2*(mc+mw) + mc*l^2 + 2*mc*r*l;           % 0.0305
+M21_corr  = Jw + r^2*(mc+mw) + mc*r*l;                               % 0.00503
+lambda_model = sqrt(g*mc*l/M22_model);                               % 4.47 /s
+lambda_corr  = sqrt(g*mc*l/M22_corr);                                % 5.94 /s
+fprintf('As submitted: M22=%.4f  lambda=%.2f /s  c=M21/M22=%.3f\n', M22_model, lambda_model, M21_model/M22_model);
+fprintf('Corrected:    M22=%.4f  lambda=%.2f /s  c=M21/M22=%.3f\n', M22_corr,  lambda_corr,  M21_corr/M22_corr);
 
 % Measured on the robot (2026-12-22):
 %   lambda: free-fall with wheels locked (DIAG_TEST 2 reaction test, after the
 %           buzz) gave exponential growth rates 5.7 - 7.3 /s.
 %   c:      ratio of tilt acceleration to wheel acceleration in hands-off
 %           segments of balance traces: 0.15 - 0.23, best fit ~0.18.
-% The model under-predicts lambda even after the Jc fix (CoM height / mass
-% likely changed since the swing test) and over-predicts c.
+% With both fixes the model is close: lambda 5.94 vs 6.5 measured (CoM height /
+% mass may have changed since the swing test), c 0.165 vs 0.18. As submitted it
+% gave 4.47 and 0.234 (0.301 with only the Jc fix). The design keeps the
+% MEASURED values, so these fixes do not change K.
 lambda = 6.5;
 c      = 0.18;
 

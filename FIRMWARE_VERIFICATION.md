@@ -17,7 +17,7 @@ Legend: ✅ matches design / verified · ⚠️ deviation or suspect · ❌ bug.
 | `mw` | 0.078 kg | wheel mass | baked in | ✅ |
 | `Jw` | 0 | wheel inertia (neglected) | baked in | ✅ |
 | `l`  | 0.1089 m | CoM height above axle | baked in | ✅ |
-| `r`  | 0.0685 m | wheel radius | baked in | ✅ |
+| `r`  | 0.0685 m | wheel radius | baked in | ❌ 2026-12-23: 68.5 mm is the wheel **diameter**; r = 0.03425 m (fixed in `matlab/`; the gains on the robot use measured λ, c) |
 | `g`  | 9.8 m/s² | gravity | baked in | ✅ |
 | `b_phi`, `b_theta` | 0.3, 0.1 (nonlinear sim) / **0, 0** (linearization) | damping | linearization used 0,0 | ✅ |
 | `alpha` | 0 for linearization (5° for the sim plant) | mounting tilt offset | n/a (offset handled by IMU zero) | ✅ |

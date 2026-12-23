@@ -513,11 +513,13 @@ The angle-only mode is structurally unstable (one real right-half-plane pole at
 **Model corrections found on the way** (details in §3 of the timeline):
 
 - `SysID_chassis.m` fits the swing test about the **pivot**, so the identified Jc
-  already contains mc·l². The model adds mc·l² again. M22 is 0.0538 in the model;
-  corrected, it is 0.0419.
-- Free-fall with the wheels locked gave **λ ≈ 5.7–7.3 /s**. The model gives 4.47, or 5.07
-  corrected.
-- The hands-off coupling is **c ≈ 0.15–0.23**. The model gives 0.23, or 0.30 corrected.
+  already contains mc·l². The model adds mc·l² again.
+- The model's r = 0.0685 m is the wheel **diameter** (found 2026-12-23); r = 0.03425 m.
+  With both fixes, M22 is 0.0305 (0.0538 as submitted).
+- Free-fall with the wheels locked gave **λ ≈ 5.7–7.3 /s**. The model gives 4.47 as
+  submitted, or 5.94 with both fixes.
+- The hands-off coupling is **c ≈ 0.15–0.23**. The model gives 0.23 as submitted, or 0.165
+  with both fixes.
 
 The v1 gains, designed for c = 0.42, oscillated and fell.
 
@@ -734,7 +736,10 @@ follow the protocol in §8.6.
   The wheels are 68.5 mm across, so r = 0.03425 m. With that, and with Jc's double count
   fixed (§8.2), the model gives λ = 5.94 /s and c = 0.165, against the measured 6.5 and
   0.18, where r = 0.0685 gave 5.07 and 0.301. The firmware gains use the measured λ and c,
-  so balancing is unaffected. Still to do: fix r in the MATLAB scripts. Distances in these
+  so balancing is unaffected. The MATLAB scripts in `matlab/` now use r = 0.03425 m and the
+  centre-of-mass Jc (`design_accel_input_LQR.m`, `run_balancingRobot_sim*.m`,
+  `classBalancingRobotFlow.m`; the submitted copy in `simulation_3429469/` is left as it
+  was). Distances in these
   docs written before then used r ≈ 0.07 m and were about 2× too large; they have been
   halved.
 
