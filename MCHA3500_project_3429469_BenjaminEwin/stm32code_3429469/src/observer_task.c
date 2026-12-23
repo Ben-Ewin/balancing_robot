@@ -137,6 +137,8 @@ static int16_t _log_wmeasB[LOG_N];   /* measured wheel B speed (rad/s), sign-cor
 static int16_t _log_acc[LOG_N];      /* raw accelerometer tilt angle (rad), KF input */
 static int16_t _log_gyro[LOG_N];     /* raw gyro rate (rad/s), KF input              */
 static int16_t _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)       */
+static int16_t _log_psi[LOG_N];      /* gyro yaw since arming (rad, 2e-4 scale)      */
+static int16_t _log_psienc[LOG_N];   /* encoder-implied yaw (rad, 2e-4 scale)        */
 static uint32_t _log_tick = 0;     /* ticks since recording started (200 Hz)       */
 static uint8_t  _log_rate = 200;   /* samples/s actually recorded (for the header) */
 #if DIAG_TEST
@@ -208,8 +210,8 @@ void observer_task_update(void *arg)
     {
         if (gyro_bias_valid && !bias_reported)
         {
-            printf("GYRO_BIAS %.5f rad/s (ready to arm)  battery %.2f V\n",
-                   (double)gyro_bias, (double)motor_battery_voltage());
+            printf("GYRO_BIAS %.5f rad/s  yaw %.5f rad/s (ready to arm)  battery %.2f V\n",
+                   (double)gyro_bias, (double)yaw_bias, (double)motor_battery_voltage());
             bias_reported = 1;
         }
         {   /* report low-battery transitions once each */
@@ -230,19 +232,20 @@ void observer_task_update(void *arg)
         {
             uint32_t cnt   = (_log_n < LOG_N) ? _log_n : LOG_N;   /* samples held  */
             uint32_t first = _log_n - cnt;                        /* oldest sample */
-            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf gbias=%.5f batt=%.2f\n",
+            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc gbias=%.5f batt=%.2f\n",
                    (unsigned)_log_rate, (unsigned long)cnt, (unsigned long)_log_n,
                    (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias,
                    (double)motor_battery_voltage());
             for (uint32_t k = first; k < _log_n; k++)
             {
                 uint32_t i = k % LOG_N;
-                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
+                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
                        LOG_UNPACK(_log_theta, i, LS_ANG), LOG_UNPACK(_log_thetadot, i, LS_RATE),
                        LOG_UNPACK(_log_u, i, LS_U), LOG_UNPACK(_log_phi, i, LS_PHI),
                        LOG_UNPACK(_log_wmeasA, i, LS_W), LOG_UNPACK(_log_wmeasB, i, LS_W),
                        LOG_UNPACK(_log_acc, i, LS_ANG), LOG_UNPACK(_log_gyro, i, LS_RATE),
-                       LOG_UNPACK(_log_thkf, i, LS_RATE));
+                       LOG_UNPACK(_log_thkf, i, LS_RATE),
+                       LOG_UNPACK(_log_psi, i, LS_RATE), LOG_UNPACK(_log_psienc, i, LS_RATE));
             }
             printf("LOG_END\n");
             _log_state = LOG_IDLE;   /* ready to capture the next attempt */
@@ -378,11 +381,12 @@ void observer_timer_callback(void *arg)
         n++;
         if ((n % 20) == 0)
         {
-            printf("t:%.1f g:%+.4f %+.4f %+.4f a:%+.2f %+.2f %+.2f int:%+.3f %+.3f %+.3f%s\n",
+            printf("t:%.1f g:%+.4f %+.4f %+.4f a:%+.2f %+.2f %+.2f int:%+.3f %+.3f %+.3f enc:%+.3f%s\n",
                    (double)(n * 0.005f),
                    (double)(s[0] / 20), (double)(s[1] / 20), (double)(s[2] / 20),
                    (double)(s[3] / 20), (double)(s[4] / 20), (double)(s[5] / 20),
                    (double)ang[0], (double)ang[1], (double)ang[2],
+                   (double)motor_heading_enc_yaw(),
                    n == 400 ? "  (bias set)" : "");
             for (int k = 0; k < 6; k++) s[k] = 0.0f;
         }
@@ -395,7 +399,8 @@ void observer_timer_callback(void *arg)
     IMU_read();
     yi[0] = get_acc_angleY();
     yi[1] = get_gyroY();
-    gyro_bias_update(yi[1], _log_state != LOG_RUN);   /* only re-estimated when truly still */
+    float gx = get_gyroX();                           /* yaw rate (upright, left +) */
+    gyro_bias_update(yi[1], gx, _log_state != LOG_RUN);   /* only re-estimated when truly still */
     update_SSKF(yi);
 
     float state[3];
@@ -478,6 +483,8 @@ void observer_timer_callback(void *arg)
             _log_phi[j]      = log_pack(phi, LS_PHI);
             _log_wmeasA[j]   = log_pack(observer_speed, LS_W);   /* omega_meas, wheel A */
             _log_wmeasB[j]   = log_pack(observer_speed_B, LS_W); /* omega_meas, wheel B */
+            _log_psi[j]      = log_pack(motor_heading_psi(), LS_RATE);
+            _log_psienc[j]   = log_pack(motor_heading_enc_yaw(), LS_RATE);
             _log_n++;
         }
         _log_tick++;
@@ -518,6 +525,7 @@ void observer_timer_callback(void *arg)
 #else
     if (ctrl_active && ctrl_armed && _log_state == LOG_RUN)
     {
+        motor_heading_gyro_update(gx - yaw_bias);   /* gyro heading (motor.c) */
         motor_apply_speed(u);
     }
 #endif

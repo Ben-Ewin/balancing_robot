@@ -88,25 +88,40 @@ static uint8_t _cf_init = 0;
  * between boots, so a frozen value is plenty. */
 #define GB_WIN       200U     /* 1 s at 200 Hz */
 #define GB_STILL_PP  0.010f   /* rad/s */
+/* The yaw gyro (X: along gravity when upright) gets its bias from the same
+ * still windows; a window counts only if BOTH axes are still. Used by the gyro
+ * heading hold (motor.c). Measured 2026-12-23: X bias -0.0139 rad/s. */
 volatile float   gyro_bias = 0.0f;
+volatile float   yaw_bias  = 0.0f;
 volatile uint8_t gyro_bias_valid = 0;
 static float    _gb_sum = 0.0f, _gb_min = 1e9f, _gb_max = -1e9f;
+static float    _yb_sum = 0.0f, _yb_min = 1e9f, _yb_max = -1e9f;
 static uint32_t _gb_n = 0;
 
-void gyro_bias_update(float gyro, uint8_t allow)
+static void gyro_bias_clear(void)
 {
-    if (!allow) { _gb_n = 0; _gb_sum = 0.0f; _gb_min = 1e9f; _gb_max = -1e9f; return; }
+    _gb_n = 0; _gb_sum = 0.0f; _gb_min = 1e9f; _gb_max = -1e9f;
+    _yb_sum = 0.0f; _yb_min = 1e9f; _yb_max = -1e9f;
+}
+
+void gyro_bias_update(float gyro, float yaw, uint8_t allow)
+{
+    if (!allow) { gyro_bias_clear(); return; }
     _gb_sum += gyro;
     if (gyro < _gb_min) _gb_min = gyro;
     if (gyro > _gb_max) _gb_max = gyro;
+    _yb_sum += yaw;
+    if (yaw < _yb_min) _yb_min = yaw;
+    if (yaw > _yb_max) _yb_max = yaw;
     if (++_gb_n >= GB_WIN)
     {
-        if ((_gb_max - _gb_min) < GB_STILL_PP)
+        if ((_gb_max - _gb_min) < GB_STILL_PP && (_yb_max - _yb_min) < GB_STILL_PP)
         {
             gyro_bias = _gb_sum / (float)_gb_n;
+            yaw_bias  = _yb_sum / (float)_gb_n;
             gyro_bias_valid = 1;
         }
-        _gb_n = 0; _gb_sum = 0.0f; _gb_min = 1e9f; _gb_max = -1e9f;
+        gyro_bias_clear();
     }
 }
 

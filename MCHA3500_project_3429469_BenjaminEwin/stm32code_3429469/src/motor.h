@@ -12,6 +12,9 @@ void motor_apply_speed(float omega);
 void motor_vel_loop_reset(void);
 void motor_set_heading_ref(float ref);   /* A-B wheel-angle target (rad) */
 float motor_heading_error(void);          /* (phiA - phiB) - heading_ref (rad) */
+void  motor_heading_gyro_update(float yaw_rate);  /* call each driven tick, rad/s */
+float motor_heading_psi(void);            /* gyro yaw since arming (rad, left +) */
+float motor_heading_enc_yaw(void);        /* yaw implied by the encoders (rad)   */
 void motor_encoder_init(void);
 void motor_current_init(void);
 void motor_poll_ADC(float *CURR_1, float *CURR_2, float *BATTERY_V, float *TORQUE);

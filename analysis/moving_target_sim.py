@@ -32,13 +32,17 @@ Findings (2026-12-23, sim only -- not yet on hardware)
     (~0.65x push 3): it is set by U_MAX, not by the position loop. Push 3 sits
     at the limit; the robot survived it because it was already rolling back.
   * The run-back (Test B) reproduces run 4-4's fall: fixed gains with int(phi)
-    +12, starting 53 cm out, saturate at -9 for 0.7 s and fall at 1.5 s. The
-    clamp survives (13 cm undershoot); the moving target survives with max
-    |wc| 3.5, 3 cm undershoot, home in 5 s.
+    +12, starting 7.6 rad (26 cm) out, saturate at -9 for 0.7 s and fall at
+    1.5 s. The clamp survives (6.5 cm undershoot); the moving target survives
+    with max |wc| 3.5, 1.5 cm undershoot, home in 5 s.
   * Back-to-back pushes (Test C) depend on timing -- results jump between
     settings -- so they don't separate the controllers reliably.
-  * Driving 50 cm with the moving target: 10-35 cm/s, max tilt <= 0.022 rad,
-    wheels <= 5.8 rad/s, overshoot 0.6-4 cm. Normal balancing is unchanged.
+  * Driving 7.2 rad (25 cm) with the moving target: 5-17 cm/s, max tilt
+    <= 0.022 rad, wheels <= 5.8 rad/s, overshoot 0.3-2 cm. Normal balancing is
+    unchanged.
+  (Distances were first quoted with r = 0.0695 m, about 2x too large: the wheel
+  DIAMETER is 68.5 mm, measured 2026-12-23. The dynamics are in wheel radians,
+  so only the cm labels changed.)
 """
 import os
 import numpy as np
@@ -49,7 +53,7 @@ QENC = 2 * np.pi / 1974
 K = np.array([-2.724801, -3.212271, -674.112661, -103.600294, -1.0])
 LAM, C = 6.5, 0.18
 U_MAX = 9.0
-R_WHEEL = 0.0695          # m, from run 2 (4.75 rad ~ 33 cm)
+R_WHEEL = 0.03425         # m, measured (68.5 mm diameter), 2026-12-23
 
 # Motor / inner loop (real volts, motor.c as flashed)
 KW_TRUE, VC_TRUE, TAU = 0.848, 1.87, 0.010
@@ -244,9 +248,9 @@ def main():
         print(f"  {C_.name:28s} survives up to x{best:.1f} (impulse "
               f"{best * p3.sum() * T:.2f} rad/s)" if best else f"  {C_.name:28s} falls at x1.0",
               f"| x1.0: max phi {o[:, 4].max() * R_WHEEL * 100:.0f} cm,"
-              f" home (±2 cm) {'%.1f s' % tt if tt else 'never'} after the push")
+              f" home (±1 cm) {'%.1f s' % tt if tt else 'never'} after the push")
 
-    print("\n== Test B: the run-back. Start at rest 53 cm forward of home (phi +7.6) ==")
+    print("\n== Test B: the run-back. Start at rest 26 cm forward of home (phi +7.6) ==")
     cases = [("fixed, int(phi) 0", Fixed, dict()),
              ("fixed, int(phi) +12 (as robot)", Fixed, dict(z=12.0)),
              ("clamp, int(phi) +5", Clamp, dict(z=5.0)),
@@ -262,7 +266,7 @@ def main():
               + f"| max|theta| {np.abs(th).max():.3f}  max|wc| {np.abs(u).max():.1f}"
               f"  t at |wc|=9 {np.sum(np.abs(u) >= U_MAX - 1e-6) * T:.2f} s"
               f"  undershoot {min(phi.min(), 0) * R_WHEEL * 100:+.0f} cm"
-              f"  home (±2 cm) {'%.1f s' % tt if tt else '-'}")
+              f"  home (±1 cm) {'%.1f s' % tt if tt else '-'}")
 
     print("\n== Test C: run 4-4's three pushes, push 3 moved -0.6..+0.6 s (13 timings) ==")
     i3 = (rt >= PUSH_WIN[2][0]) & (rt < PUSH_WIN[2][1])
@@ -280,7 +284,7 @@ def main():
             line += f"{C_.name.split(' ')[0]} {n}/13   "
         print(line)
 
-    print("\n== Test 2: drive 50 cm (phi goal +7.2 rad) and stop, moving target only ==")
+    print("\n== Test 2: drive 25 cm (phi goal +7.2 rad) and stop, moving target only ==")
     for vref, aref in ((1.5, 1.5), (3.0, 2.0), (5.0, 3.0)):
         c = Moving(vref=vref, aref=aref)
         o = run(c, 20.0, goal=(2.0, 7.2))
@@ -290,10 +294,10 @@ def main():
         print(f"  V_REF {vref:.1f} rad/s ({vref * R_WHEEL * 100:.0f} cm/s), A_REF {aref:.1f}: "
               + report(o, "", 20.0).split('|', 1)[1].split('  max phi')[0]
               + f"  overshoot {over * R_WHEEL * 100:+.1f} cm"
-              + f"  settled (±2 cm) {'%.1f s' % tt if tt is not None else 'no'} after the command"
+              + f"  settled (±1 cm) {'%.1f s' % tt if tt is not None else 'no'} after the command"
               + f"  max |phi - target| {np.abs(phi - pref).max():.2f} rad")
 
-    print("\n  For contrast: the fixed controller given the same 50 cm as a step"
+    print("\n  For contrast: the fixed controller given the same 25 cm as a step"
           " (what 'driving' would be without a moving target):")
     f = Fixed()
 
@@ -301,7 +305,7 @@ def main():
         def step(s, phi, th, thd, t):
             return Fixed.step(s, phi - (7.2 if t >= 2.0 else 0.0), th, thd, t)
     o = run(Step(), 20.0)
-    print("   ", report(o, "fixed, 50 cm step", 20.0))
+    print("   ", report(o, "fixed, 25 cm step", 20.0))
 
     print("\n== Normal balancing, no disturbance (does the moving target change the sway?) ==")
     for C_ in (Fixed, Moving):

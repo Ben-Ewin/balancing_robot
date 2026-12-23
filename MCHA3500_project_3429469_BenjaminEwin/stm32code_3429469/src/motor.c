@@ -133,11 +133,60 @@ extern int32_t enc_B_count;
 
 void motor_set_heading_ref(float ref) { heading_ref = ref; }
 
-float motor_heading_error(void)
+/* Wheel-angle difference A - B (wheel rad), 0 at the last encoder reset. */
+static float wheel_diff(void)
 {
     float dA = 2.0f * (float)M_PI * (float)enc_A_count / REV_COUNT;
     float dB = ENC_B_SIGN_M * 2.0f * (float)M_PI * (float)enc_B_count / REV_COUNT;
-    return (dA - dB) - heading_ref;
+    return dA - dB;
+}
+
+float motor_heading_error(void)
+{
+    return wheel_diff() - heading_ref;
+}
+
+/* Gyro heading hold (2026-12-23). The encoder hold above keeps A - B fixed, so
+ * it cannot see a turn the wheels did not make (slip, a hand twist: run 4-7).
+ * The yaw gyro measures the turn itself. Outer loop, slow, on top of the
+ * encoder hold:
+ *     psi         += T * (gyro_x - yaw_bias)           (0 at arming; left = +)
+ *     heading_ref += T * clamp(-SIGN * K * (W/r) * psi, +/-RMAX)
+ * With the encoder hold tracking heading_ref, yaw follows SIGN*(r/W)*heading_ref,
+ * so psi decays as exp(-K t) -- the robot turns back to its arming heading.
+ *   r = 0.03425 m: wheel DIAMETER is 68.5 mm (the MATLAB model's r = 0.0685 is
+ *       the diameter by mistake; the balance gains use measured lambda and c,
+ *       so they are unaffected). W = 0.230 m tyre centre to tyre centre.
+ *   SIGN: yaw = SIGN * r * (A - B) / W, set from the roll test
+ *       (GYRO_AXIS_TEST prints the gyro and encoder yaw side by side).
+ *   RMAX 1.5 wheel-rad/s of A-B (0.22 rad/s, 13 deg/s of yaw) stays inside
+ *       what the encoder hold can follow (split HEAD_DMAX = 1 -> 2 rad/s). */
+#define WHEEL_R          (0.03425f)  /* m */
+#define TRACK_W          (0.230f)    /* m */
+#define HEAD_GYRO_ENABLE 1
+#define HEAD_GYRO_SIGN   (+1.0f)     /* roll test 2026-12-23: encoder yaw = +0.90 x gyro yaw */
+#define HEAD_GYRO_K      (1.0f)      /* 1/s */
+#define HEAD_GYRO_RMAX   (1.5f)      /* wheel rad/s of A-B */
+static float head_psi = 0.0f;
+
+void motor_heading_gyro_update(float yaw_rate)
+{
+    head_psi += yaw_rate * VEL_LOOP_DT;
+#if HEAD_GYRO_ENABLE
+    float rate = -HEAD_GYRO_SIGN * HEAD_GYRO_K * (TRACK_W / WHEEL_R) * head_psi;
+    if (rate >  HEAD_GYRO_RMAX) rate =  HEAD_GYRO_RMAX;
+    if (rate < -HEAD_GYRO_RMAX) rate = -HEAD_GYRO_RMAX;
+    heading_ref += rate * VEL_LOOP_DT;
+#endif
+}
+
+float motor_heading_psi(void) { return head_psi; }
+
+/* Yaw implied by the encoders, same sign convention as the gyro once
+ * HEAD_GYRO_SIGN is right. Differs from psi by wheel slip / hand twist. */
+float motor_heading_enc_yaw(void)
+{
+    return HEAD_GYRO_SIGN * (WHEEL_R / TRACK_W) * wheel_diff();
 }
 
 /* Clear the inner-loop integrators. Call at the start of each balance attempt
@@ -147,6 +196,7 @@ void motor_vel_loop_reset(void)
     vel_integ   = 0.0f;
     vel_integ_B = 0.0f;
     heading_ref = 0.0f;
+    head_psi    = 0.0f;
 }
 
 static TIM_HandleTypeDef _htim3;

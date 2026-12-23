@@ -410,7 +410,7 @@ No hardware runs. Started on the README §8.9 to-do list.
 - `U_MAX` 6 → 9, and the IMU init moved into the observer thread (the HAL tick only runs
   under the scheduler, so the I²C timeouts never expired in `main()`). Push test (16:19):
   three forward pushes up to θ̇ 1.28 rad/s all recovered. After the third, the robot rolled
-  ~53 cm; the position terms then drove it back at the −9 rad/s limit while it leaned back,
+  ~28 cm; the position terms then drove it back at the −9 rad/s limit while it leaned back,
   and it fell backwards on the return. The position loop needs its own speed limit.
 - Moving-target position loop (sim: `analysis/moving_target_sim.py`). Run (16:46): 103 s,
   came back to its start after a push; mean θ −0.030 (battery shifts slightly in its mount).
@@ -418,9 +418,18 @@ No hardware runs. Started on the README §8.9 to-do list.
   robot turned. Per-wheel PI loops + heading hold (`motor.c`), verified wheels-off (17:01),
   then on the floor (17:07): 45 s, no visible turning, A−B within ±0.016 rad through a push.
 - `Z_MAX` 20 → 40 (17:12): an off-centre push did not turn it and it drove home from
-  37 cm; a forced twist was only partly undone, because encoder heading cannot see tyre
+  ~18 cm; a forced twist was only partly undone, because encoder heading cannot see tyre
   slip. Gyro-axis test (17:23, motors off): yaw is gyro X, left positive, drift tiny. Plan
   for gyro heading in README §8.9 item 5; it needs the wheel diameter and track width.
+- Measured (23:20): wheels 68.5 mm across. **The model's r = 0.0685 m was the diameter**, so
+  r = 0.03425 m. Distances quoted before then were 2× too large and have been halved. The
+  gains use the measured λ and c, so they are unaffected. The corrected model now nearly
+  matches the measurements (λ 5.94 against 6.5, c 0.165 against 0.18). Track 230 mm.
+- Gyro heading hold (`motor.c`, `HEAD_GYRO_*`): ψ from gyro X, and a slow outer loop
+  (K = 1 /s) moves the encoder hold's target. Roll test (23:30, motors off): the encoder
+  yaw has the gyro's sign and reads 0.9× as much. Balance run 4-8 (23:40): 16 s; a 34°
+  hand twist (tyres slid; encoder yaw only +0.08) was turned back to −0.03 rad within 2 s
+  by the wheels.
 
 ## All balance attempts at a glance
 
@@ -444,6 +453,7 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 4-5 | 12-23 16:46 | + moving target | 103 s, returned after a push; tipped by hand | run-back fixed; wheel B open-loop → turning |
 | 4-6 | 12-23 17:07 | + per-wheel PI, heading hold | 45 s, tipped by hand; no turning | heading hold works |
 | 4-7 | 12-23 17:12 | + Z_MAX 40 | 27 s, off-centre push recovered; tipped by hand | encoder heading misses tyre slip |
+| 4-8 | 12-23 23:40 | + gyro heading hold | 16 s; 34° twist undone in 2 s; tipped by hand | gyro heading works |
 
 ## Working method that emerged
 

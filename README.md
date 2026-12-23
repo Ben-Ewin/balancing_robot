@@ -428,7 +428,7 @@ code unchanged).
 
 > **Status (2026-12-22): the robot balances.** The latest firmware held it upright,
 > hands off, for **250 s**, until it was tipped over on purpose. It rejected a push during
-> that run and moved only about ±1.4 cm while balancing.
+> that run and moved only about ±0.7 cm while balancing.
 >
 > This section describes the firmware **as it is now** and how to run and tune it. The
 > step-by-step history is in [`BRINGUP_TIMELINE.md`](BRINGUP_TIMELINE.md): what each
@@ -469,17 +469,24 @@ u   = wc  →  motor_apply_speed(u)  →  one PI loop per wheel + heading hold
 
 **Moving target (2026-12-23, `MT_*`).** The position terms track a target (φref, wref)
 rather than the fixed point φ = 0. The target slides with the robot so |e| ≤ 2 rad
-(~14 cm), is held still while the robot is busy recovering (|θ̇| > 0.5 or
+(~7 cm), is held still while the robot is busy recovering (|θ̇| > 0.5 or
 |wc − wref| > 4, held 0.5 s), and otherwise moves to `ctrl_goal` (0 = where the attempt
 started) at ≤ 1.5 rad/s and ≤ 1.5 rad/s², with feed-forward a_ref and θref = c·a_ref/λ².
-Without it, run 4-4 fell driving back from 53 cm with the speed pinned at −9 rad/s.
+Without it, run 4-4 fell driving back from ~28 cm with the speed pinned at −9 rad/s.
 Driving later means moving `ctrl_goal`. Sim: `analysis/moving_target_sim.py`.
 
 **Per-wheel speed loops and heading hold (2026-12-23, `motor.c`).** Each wheel has its
 own PI loop on its own encoder (wheel B used to be driven open-loop with wheel A's
 voltage and ran 8–11% fast). The speed command is split ±d with
 d = `HEAD_KP`·((φA − φB) − heading_ref), |d| ≤ `HEAD_DMAX`, so the robot holds its
-heading. Heading comes from the encoders, so it cannot see tyre slip (see §8.9 item 5).
+heading. On its own, encoder heading cannot see tyre slip or a hand twist.
+
+**Gyro heading hold (2026-12-23, `motor.c`, `HEAD_GYRO_*`).** The yaw gyro (gyro X, left
+positive) gets its bias from the same still windows as the tilt gyro (`yaw_bias`). From
+arming, ψ = ∫(gyroX − `yaw_bias`) dt, and a slow outer loop moves the encoder hold's
+target: `heading_ref` += T·clamp(−K·(W/r)·ψ, ±`HEAD_GYRO_RMAX`), with r = 34.25 mm and
+W = 230 mm. So ψ decays back to 0 with a time constant of about 1/K = 1 s. Run 4-8: a
+34° twist was undone in about 2 s.
 
 | Gain | Value (v2) | |
 |---|---|---|
@@ -575,8 +582,8 @@ Send `\r\n` before a serial command. A garbage prefix once produced
    dumps the last 1000 samples (5 s):
 
    ```
-   LOG_BEGIN rate=200 n=1000 total=<samples since arming> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf gbias=<rad/s>
-   <i> <θ> <θ̇> <u=wc> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf>
+   LOG_BEGIN rate=200 n=1000 total=<samples since arming> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc gbias=<rad/s>
+   <i> <θ> <θ̇> <u=wc> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf> <ψ gyro> <ψ encoders>
    LOG_END
    ```
 
@@ -609,6 +616,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `controller.c` | `U_MAX, Z_MAX, FALL_LIMIT, U_SIGN` | wc clamp (**9** rad/s) / integrator clamp (**40**) / fall cutoff (0.6 rad) / drive sign (+1) |
 | `controller.c` | `MT_E_MAX, MT_V_REF, MT_A_REF, MT_THD_BUSY, MT_W_BUSY, MT_HOLD` | moving target: 2 rad / 1.5 rad/s / 1.5 rad/s² / 0.5 rad/s / 4 rad/s / 0.5 s |
 | `motor.c` | `HEAD_KP, HEAD_DMAX` | heading hold: 2 (rad/s per rad of A−B) / ±1 rad/s split |
+| `motor.c` | `HEAD_GYRO_ENABLE, HEAD_GYRO_SIGN, HEAD_GYRO_K, HEAD_GYRO_RMAX, WHEEL_R, TRACK_W` | gyro heading: on / +1 (roll test) / 1 /s / 1.5 wheel-rad/s of A−B (13°/s yaw) / 0.03425 m / 0.230 m |
 | `observer.c` | `CF_TAU`, `GB_WIN`, `GB_STILL_PP` | complementary-filter time constant / bias window / stillness threshold |
 | `IMU.c` | `IMU_THETA_OFFSET` | upright offset (−0.1301 since 2026-12-23; was −0.1791) |
 | `motor.c` | `K_w, V_FRICTION, KP_V, KI_V, VEL_LOOP_ENABLE` | feed-forward **0.848 V·s/rad** and friction **1.87 V**, measured in real volts 2026-12-23 (V = 0.848·ω + 1.87, residual 0.03 V; 12.0 rad/s at 12 V unloaded). The PI gains are the old 1.5 / 15 × `VOLT_SCALE_2026_12_23` (12.38/21.2) = 0.876 / 8.76 |
@@ -626,7 +634,7 @@ follow the protocol in §8.6.
 
 - **Symptom:** a steady sway with a period of about 0.65–0.7 s:
   - θ from −0.007 to +0.026 rad;
-  - φ ±0.2 rad (about ±1.4 cm of wheel travel);
+  - φ ±0.2 rad (about ±0.7 cm of wheel travel);
   - commanded speed u between −2.7 and +2.8 rad/s.
 - **Analysis (2026-12-23, offline):** [`analysis/limit_cycle_backlash.py`](analysis/limit_cycle_backlash.py)
   reproduces all of this from the baseline trace.
@@ -656,7 +664,7 @@ follow the protocol in §8.6.
   62 s until tipped by hand. The cycle is about the same (θ p-p 0.027, 0.69 s).
 - **The balance-point tilt is drifting:** the mean θ while balancing was +0.008 (12-22),
   then +0.024 and +0.049 rad (12-23 runs 1 and 2). In run 2 the ∫φ integrator sat at its
-  ±20 clamp and the robot held station 33 cm from its start. The IMU is still firmly glued;
+  ±20 clamp and the robot held station ~16 cm from its start. The IMU is still firmly glued;
   the battery had been removed and refitted (it is held by friction), so the centre of mass
   moved. **Fixed by re-trimming** `IMU_THETA_OFFSET` −0.1791 → −0.1301: the next run
   (`logs/2026-12-23_1602_accelLQR-v2_imuTrim_207s.txt`) balanced 207 s until tipped by hand,
@@ -721,22 +729,37 @@ follow the protocol in §8.6.
 - **Update `run_balancingRobot_sim.m` and `run_balancingRobot_sim_PIL.m`.** They still
   simulate the original velocity-input LQR and the KF. Change them to the
   acceleration-input LQR and the complementary filter, so the simulation matches the robot.
-- **Reconcile the model with the hardware.** The model's λ and c are about 30% off.
-  Either correct Jc (it is counted twice, §8.2) and re-identify the centre-of-mass height
-  and mass, or adopt the measured λ ≈ 6.5 /s and c ≈ 0.18 as the design basis.
+- **Reconcile the model with the hardware.** The model's λ and c were about 30% off.
+  Found 2026-12-23: **r = 0.0685 m in the model is the wheel diameter, not the radius.**
+  The wheels are 68.5 mm across, so r = 0.03425 m. With that, and with Jc's double count
+  fixed (§8.2), the model gives λ = 5.94 /s and c = 0.165, against the measured 6.5 and
+  0.18, where r = 0.0685 gave 5.07 and 0.301. The firmware gains use the measured λ and c,
+  so balancing is unaffected. Still to do: fix r in the MATLAB scripts. Distances in these
+  docs written before then used r ≈ 0.07 m and were about 2× too large; they have been
+  halved.
 
 #### 5. Features (optional)
 
-- **Yaw control.** Encoder heading hold is done (2026-12-23). It holds the wheels'
-  relative angle, so it cannot see a twist where the tyres slide (run
-  `2026-12-23_1712`: a forced twist was only partly corrected). Next: gyro heading.
+- **Yaw control. Done 2026-12-23:** encoder heading hold, with a gyro heading loop on
+  top (§8.2). Run 4-8 (`logs/2026-12-23_2340_accelLQR-v2_gyroheading_twist_16s.txt`):
+  twisted 34° right by hand (ψ −0.60 rad; the tyres slid, so the encoder yaw moved only
+  +0.08). After release, it turned back to ψ −0.03 within 2 s and −0.01 at 2.8 s. The
+  wheels made the correction: the encoder yaw went +0.08 → +0.56. Before the twist,
+  ψ drifted only 0.002 rad in 11 s. Turning later = moving the ψ target (not built yet:
+  add a `head_psi_ref` and drive it over serial). The notes below are the record of how
+  it was built.
   - **Axis check done** (`logs/2026-12-23_1723_gyroaxis_handturn.txt`, `GYRO_AXIS_TEST`).
     Upright, gravity is along +X, so **yaw is gyro X** (not Z). Turning left
     (anticlockwise seen from above) is **positive**: hand turns integrated to +1.57 rad
     for 90° left and −1.66 for ~95° right. Gyro Z and Y stay quiet during a turn. Bias
     at rest −0.0139 rad/s; after removing it the integral drifts < 0.001 rad in 14 s.
-  - **Needed first:** measure the wheel diameter at the tyre (13.9 cm is only inferred,
-    from r ≈ 0.0695 m) and the track width (tyre-centre to tyre-centre). They convert
+  - **Measured:** wheel diameter 68.5 mm (r = 0.03425 m) and track width 230 mm
+    (tyre centre to tyre centre). Roll test (`logs/2026-12-23_2330_gyroaxis_roll_encyaw.txt`,
+    motors off, rolled 90° left and right by hand): the encoder yaw has the same sign as the
+    gyro (`HEAD_GYRO_SIGN` +1) but reads 0.88–0.91× as much. So the effective track is
+    about 207 mm, or the tyres scrub; it only changes the loop gain by about 10%. The yaw
+    bias also warms up after power-on (−0.019 → −0.013 rad/s over minutes), which is why
+    it is re-learnt whenever the robot lies still. They convert
     heading to wheel-angle difference: ψ = r·(φA − φB)/track, so
     Δφ = ψ·track/r. Check the sign of (φA − φB) against +ψ (left) when building it.
   - **Plan:**
@@ -749,14 +772,16 @@ follow the protocol in §8.6.
        (Or replace the encoder error with the gyro error outright; the blend keeps the
        encoder's smoothness and quantisation-free fast response.)
     4. Turning later = moving ψref, in real radians.
-  - **Test:** wheels-off first (heading hold should not fight a still gyro), then a
-    balance run with a forced twist: it should turn back fully to its start heading.
+  - **Test:** a balance run with a forced twist; it should turn back fully to its start
+    heading. The planned wheels-off test was skipped: the balance build arms whenever it
+    is held upright, so it would spin the wheels in the air. The roll test checked the sign
+    instead.
   - Side finding from the same test: accel Z reads −11.1 / +8.4 m/s² on opposite faces,
     an offset of about −1.35 m/s². At upright that alone tilts the computed angle by
     about −0.13 rad, so most of `IMU_THETA_OFFSET` (−0.1301) is accelerometer bias, not
     mounting. Equivalent near upright, so no change is needed.
 - **Driving.** The moving target is the structure for it: set `ctrl_goal` (or the target
-  speed) over serial. Sim: 50 cm moves at 10–35 cm/s with ≤ 4 cm overshoot.
+  speed) over serial. Sim: 25 cm (7.2 rad) moves at 5–17 cm/s with ≤ 2 cm overshoot.
 
 #### 6. Documentation and repo
 

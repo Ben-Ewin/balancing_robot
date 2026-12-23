@@ -12,10 +12,11 @@ void update_speed(void);
 void observer_speed_reset(void);
 void get_xhat_vel(float* xhat_);
 void update_SSKF(float yi[2]);
-void gyro_bias_update(float gyro, uint8_t allow);
+void gyro_bias_update(float gyro, float yaw, uint8_t allow);
 extern volatile float theta_dot_kf;
 extern volatile float theta_kf;
 extern volatile float gyro_bias;
+extern volatile float yaw_bias;    /* yaw (gyro X) bias, same still windows */
 extern volatile uint8_t gyro_bias_valid;
 extern volatile float observer_speed;
 extern volatile float observer_speed_B;
