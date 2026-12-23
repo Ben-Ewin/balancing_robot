@@ -70,6 +70,13 @@ extern volatile float observer_speed_B;           /* measured wheel B speed (rad
  *   ucmd column = commanded wheel speed of the profile (0 when off). */
 #define DIAG_TEST 0
 
+/* Gyro-axis check (2026-12-23), for yaw control. Motors stay off. Every 0.1 s
+ * prints the mean of all three gyro and accel axes over that 0.1 s, plus each
+ * gyro axis integrated (bias = mean of the first 2 s, robot still). Upright,
+ * gravity is along +X, so yaw should be gyro X: turn the robot by a known angle
+ * and compare the integral. */
+#define GYRO_AXIS_TEST 0
+
 /* --- Post-run RAM logging -------------------------------------------------
  * A balance attempt is recorded into RAM at the full loop rate, then dumped
  * over UART only AFTER the robot falls (motors off -> no PWM noise), so the
@@ -353,6 +360,32 @@ void observer_timer_callback(void *arg)
             motor_B_apply_voltage(0.0f);
         }
         n++;
+        HAL_tick = HAL_tick_new;
+        return;
+    }
+#endif
+
+#if GYRO_AXIS_TEST
+    {
+        static uint32_t n = 0;
+        static float s[6], b[3], ang[3];
+        IMU_read();
+        float g[3] = { get_gyroX(), get_gyroY(), get_gyroZ() };
+        float a[3] = { get_accX(),  get_accY(),  get_accZ()  };
+        for (int k = 0; k < 3; k++) { s[k] += g[k]; s[3 + k] += a[k]; }
+        if (n < 400) { for (int k = 0; k < 3; k++) b[k] += g[k] / 400.0f; }
+        else         { for (int k = 0; k < 3; k++) ang[k] += (g[k] - b[k]) * 0.005f; }
+        n++;
+        if ((n % 20) == 0)
+        {
+            printf("t:%.1f g:%+.4f %+.4f %+.4f a:%+.2f %+.2f %+.2f int:%+.3f %+.3f %+.3f%s\n",
+                   (double)(n * 0.005f),
+                   (double)(s[0] / 20), (double)(s[1] / 20), (double)(s[2] / 20),
+                   (double)(s[3] / 20), (double)(s[4] / 20), (double)(s[5] / 20),
+                   (double)ang[0], (double)ang[1], (double)ang[2],
+                   n == 400 ? "  (bias set)" : "");
+            for (int k = 0; k < 6; k++) s[k] = 0.0f;
+        }
         HAL_tick = HAL_tick_new;
         return;
     }

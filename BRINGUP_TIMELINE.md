@@ -417,6 +417,10 @@ No hardware runs. Started on the README §8.9 to-do list.
   Wheel B was open-loop (one PI on encoder A, same volts to both) and ran 8–11% fast, so the
   robot turned. Per-wheel PI loops + heading hold (`motor.c`), verified wheels-off (17:01),
   then on the floor (17:07): 45 s, no visible turning, A−B within ±0.016 rad through a push.
+- `Z_MAX` 20 → 40 (17:12): an off-centre push did not turn it and it drove home from
+  37 cm; a forced twist was only partly undone, because encoder heading cannot see tyre
+  slip. Gyro-axis test (17:23, motors off): yaw is gyro X, left positive, drift tiny. Plan
+  for gyro heading in README §8.9 item 5; it needs the wheel diameter and track width.
 
 ## All balance attempts at a glance
 
@@ -439,6 +443,7 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 4-4 | 12-23 16:19 | + U_MAX 9, push test | 10 s, 3 pushes recovered; fell on the run-back | position terms saturate the wheels |
 | 4-5 | 12-23 16:46 | + moving target | 103 s, returned after a push; tipped by hand | run-back fixed; wheel B open-loop → turning |
 | 4-6 | 12-23 17:07 | + per-wheel PI, heading hold | 45 s, tipped by hand; no turning | heading hold works |
+| 4-7 | 12-23 17:12 | + Z_MAX 40 | 27 s, off-centre push recovered; tipped by hand | encoder heading misses tyre slip |
 
 ## Working method that emerged
 

@@ -727,9 +727,34 @@ follow the protocol in §8.6.
 
 #### 5. Features (optional)
 
-- **Yaw control.** Encoder heading hold is done (2026-12-23). Next: use the gyro's z axis
-  (with a boot bias, like the tilt gyro) so it also corrects twists where the tyres slip,
-  and so turns can be set in real degrees.
+- **Yaw control.** Encoder heading hold is done (2026-12-23). It holds the wheels'
+  relative angle, so it cannot see a twist where the tyres slide (run
+  `2026-12-23_1712`: a forced twist was only partly corrected). Next: gyro heading.
+  - **Axis check done** (`logs/2026-12-23_1723_gyroaxis_handturn.txt`, `GYRO_AXIS_TEST`).
+    Upright, gravity is along +X, so **yaw is gyro X** (not Z). Turning left
+    (anticlockwise seen from above) is **positive**: hand turns integrated to +1.57 rad
+    for 90° left and −1.66 for ~95° right. Gyro Z and Y stay quiet during a turn. Bias
+    at rest −0.0139 rad/s; after removing it the integral drifts < 0.001 rad in 14 s.
+  - **Needed first:** measure the wheel diameter at the tyre (13.9 cm is only inferred,
+    from r ≈ 0.0695 m) and the track width (tyre-centre to tyre-centre). They convert
+    heading to wheel-angle difference: ψ = r·(φA − φB)/track, so
+    Δφ = ψ·track/r. Check the sign of (φA − φB) against +ψ (left) when building it.
+  - **Plan:**
+    1. Yaw-gyro bias at boot, measured with the robot still, the same way as the tilt
+       gyro (`gyro_bias_update`). Freeze it while balancing.
+    2. Integrate ψ = ∫(gyroX − bias) dt every tick from arming; ψref = 0 at arming.
+    3. Keep the encoder heading hold as the fast loop. Move its target slowly so the
+       gyro heading returns to ψref: `heading_ref` += T·k·(ψref − ψ)·track/r, with
+       k ≈ 1 /s and a rate limit, so a slipped twist is undone over about a second.
+       (Or replace the encoder error with the gyro error outright; the blend keeps the
+       encoder's smoothness and quantisation-free fast response.)
+    4. Turning later = moving ψref, in real radians.
+  - **Test:** wheels-off first (heading hold should not fight a still gyro), then a
+    balance run with a forced twist: it should turn back fully to its start heading.
+  - Side finding from the same test: accel Z reads −11.1 / +8.4 m/s² on opposite faces,
+    an offset of about −1.35 m/s². At upright that alone tilts the computed angle by
+    about −0.13 rad, so most of `IMU_THETA_OFFSET` (−0.1301) is accelerometer bias, not
+    mounting. Equivalent near upright, so no change is needed.
 - **Driving.** The moving target is the structure for it: set `ctrl_goal` (or the target
   speed) over serial. Sim: 50 cm moves at 10–35 cm/s with ≤ 4 cm overshoot.
 
