@@ -28,6 +28,13 @@ Findings (2026-12-23, model only -- not yet confirmed on hardware)
   * On the backlash model, fading or lowering V_FRICTION makes the cycle
     LARGER (the kick crosses the dead zone faster), and gentler LQR weights
     barely change it.
+
+Update (2026-12-23, hardware): backlash inversion with b_c = 0.015 doubled the
+sway (run 4-9; see backlash_comp_sim.py). The dead zone at a reversal is below
+~0.01 rad, so backlash is probably NOT the main cause; the matching gain and
+phase here may come from another lag (tyre/shaft compliance, the accelerometer
+in the tilt estimate). Note this script still uses the old fake-volt motor
+constants (K_w 1.38, 2.9 V).
 """
 import numpy as np
 from collections import deque

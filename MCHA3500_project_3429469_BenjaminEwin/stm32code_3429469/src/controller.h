@@ -20,6 +20,7 @@ float getControl(void);
 
 float getIntegrator(void);
 float getTargetPhi(void);   /* moving target position (rad) */
+float getBacklashPaid(void); /* backlash-inversion travel delivered (rad) */
 
 void ctrl_update(void);
 

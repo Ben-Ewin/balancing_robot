@@ -588,8 +588,8 @@ Send `\r\n` before a serial command. A garbage prefix once produced
    dumps the last 1000 samples (5 s):
 
    ```
-   LOG_BEGIN rate=200 n=1000 total=<samples since arming> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc gbias=<rad/s>
-   <i> <θ> <θ̇> <u=wc> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf> <ψ gyro> <ψ encoders>
+   LOG_BEGIN rate=200 n=1000 total=<samples since arming> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid gbias=<rad/s>
+   <i> <θ> <θ̇> <u=wc+backlash extra> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf> <ψ gyro> <ψ encoders> <backlash travel>
    LOG_END
    ```
 
@@ -621,6 +621,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `controller.c` | `KA_PHI, KA_W, KA_TH, KA_THD, KA_Z` | acceleration-input gains. Redesign with `matlab/design_accel_input_LQR.m` |
 | `controller.c` | `U_MAX, Z_MAX, FALL_LIMIT, U_SIGN` | wc clamp (**9** rad/s) / integrator clamp (**40**) / fall cutoff (0.6 rad) / drive sign (+1) |
 | `controller.c` | `MT_E_MAX, MT_V_REF, MT_A_REF, MT_THD_BUSY, MT_W_BUSY, MT_HOLD` | moving target: 2 rad / 1.5 rad/s / 1.5 rad/s² / 0.5 rad/s / 4 rad/s / 0.5 s |
+| `controller.c` | `BL_B, BL_RATE, BL_HYS` | backlash inversion: **0 = off** (0.015 doubled the sway, run 4-9) / 3 rad/s / 0.05 rad/s |
 | `motor.c` | `HEAD_KP, HEAD_DMAX` | heading hold: 2 (rad/s per rad of A−B) / ±1 rad/s split |
 | `motor.c` | `HEAD_GYRO_ENABLE, HEAD_GYRO_SIGN, HEAD_GYRO_K, HEAD_GYRO_RMAX, WHEEL_R, TRACK_W` | gyro heading: on / +1 (roll test) / 1 /s / 1.5 wheel-rad/s of A−B (13°/s yaw) / 0.03425 m / 0.230 m |
 | `observer.c` | `CF_TAU`, `GB_WIN`, `GB_STILL_PP` | complementary-filter time constant / bias window / stillness threshold |
@@ -639,23 +640,33 @@ protocol in §8.6.
 
 #### Open
 
-1. **Calm the limit cycle: backlash inversion.** The robot sways steadily: period
+1. **The limit cycle: cause still unknown.** The robot sways steadily: period
    0.65–0.7 s, θ p-p about 0.025 rad, φ ±0.2 rad (±0.7 cm), u about ±2.7 rad/s. Every
-   change so far has left it the same.
-   - The cause is probably gearbox backlash, not friction.
-     [`analysis/limit_cycle_backlash.py`](analysis/limit_cycle_backlash.py) reproduces
-     the cycle's gain, phase and period with backlash. Without backlash the model stays
-     calm. In the model, lowering or fading `V_FRICTION` makes the cycle *larger*.
-   - Measured play: about 3 mm at the tread (0.044 rad), of which the encoder sees only
-     0.006 rad. The encoder is on the motor side of the gearbox, so b ≈ 0.019 rad
-     half-width is hidden. That accounts for only about ⅕ of the amplitude in the model,
-     so something else amplifies it (tyre or shaft compliance, wheel B, or more play under
-     load).
-   - **Next:** on each reversal of wc, command an extra 2·b of motor travel (at up to
-     about 6 rad/s) to cross the dead zone. In the model, with b correct, this cuts the
-     sway about 5×. Overestimating b by 25% or more makes things worse, so start at
-     b_c ≈ 0.015. Compare against the baseline
-     `logs/2026-12-22_1655_accelLQR-v2_ring_250s.txt` (first 590 rows).
+   change so far has left it the same. It is small, so this is a refinement, not a
+   fault.
+   - **Backlash inversion was tried and made it worse** (run 4-9, 2026-12-23,
+     `logs/2026-12-23_2355_accelLQR-v2_backlash015_41s.txt`). With `BL_B` 0.015 rad
+     (`controller.c`), θ p-p was 0.057, against 0.025–0.028 without it. θ̇ std was 0.23
+     against 0.10, and wc reversed 6.5 times a second against 2.5–2.8. Each kick across
+     the dead zone jolts the body, which reverses wc again: the overcompensation signature
+     in [`analysis/backlash_comp_sim.py`](analysis/backlash_comp_sim.py). So the dead
+     zone that matters at a reversal is smaller than about 0.01 rad. In the model, play
+     that small gives only a small fraction of the sway, so **backlash is probably not the
+     main cause**. The code is kept with `BL_B` = 0 (off).
+   - Earlier evidence, kept for the record. The model
+     ([`analysis/limit_cycle_backlash.py`](analysis/limit_cycle_backlash.py)) reproduces
+     the cycle's gain, phase and period only with backlash added. The free play measured
+     at the tread was 3 mm (b ≈ 0.019 rad hidden from the encoder), but that is the
+     unloaded play. In the model, lowering or fading `V_FRICTION` makes the cycle larger.
+   - **Candidates left:**
+     - tyre or shaft compliance (a spring between motor and ground, rather than a dead
+       zone);
+     - wheel acceleration leaking into the tilt estimate: the complementary filter
+       trusts the accelerometer with τ = 1 s;
+     - the 0.64 rad/s encoder speed quantum in the per-wheel PI loops.
+
+     A first cheap test: log the accelerometer and gyro tilt separately during the sway,
+     and check whether the sway changes with `CF_TAU`.
 2. **Secure the battery.** It is held by friction and shifts by a few mm, which moves the
    balance point from run to run (mean θ from −0.030 to +0.006 across 2026-12-23) and
    can park ∫φ at its clamp. Fix it mechanically, or at least mark its position. If

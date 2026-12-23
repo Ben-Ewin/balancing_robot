@@ -155,6 +155,31 @@
 #define MT_HOLD      (0.5f)    /* s the busy flag is held after the last trip  */
 #define MT_C_LAM2    (0.18f / (6.5f * 6.5f))   /* c / lambda^2 (design model)  */
 
+/* --- Backlash inversion (2026-12-23) ---------------------------------------
+ * The gearbox has free play between the motor (where the encoder is) and the
+ * wheel: ~3 mm at the tread, b ~ 0.019 rad half-width, and probably more under
+ * load. On each reversal of wc the motor crosses that dead zone before the
+ * wheel pushes again, which feeds the 0.65 s sway. So on each change of side
+ * of wc (hysteresis +/-BL_HYS) the motor is owed an extra 2*BL_B of travel in
+ * the new direction (BL_B on the first engagement), paid at up to BL_RATE
+ * rad/s on top of wc. That travel shows up on the encoder although the wheel
+ * does not move, so the controller sees phi - bl_paid (an estimate of the
+ * wheel angle). Sim (analysis/backlash_comp_sim.py): helps whenever
+ * BL_B <= the true b; overestimating makes the sway 2-3x worse. Start low.
+ * BL_B = 0 disables it.
+ * RESULT (run 4-9, 2026-12-23, logs/2026-12-23_2355_..._backlash015_41s.txt):
+ * BL_B 0.015 DOUBLED the sway (theta p-p 0.057 vs 0.025-0.028, theta_dot std
+ * 0.23 vs 0.10, wc reversals 6.5/s vs 2.5-2.8). Each kick jolts the body,
+ * which reverses wc again: the overcompensation signature. So the effective
+ * dead zone at a reversal is < ~0.01 rad, too small to cause the sway.
+ * Disabled; kept for reference. */
+#define BL_B         (0.0f)     /* rad, compensated half-width; 0 = off (see above) */
+#define BL_RATE      (3.0f)     /* rad/s, max extra speed while crossing the gap */
+#define BL_HYS       (0.05f)    /* rad/s, wc must pass +/-this to change side    */
+static int   bl_side  = 0;      /* -1 / 0 (not yet engaged) / +1                 */
+static float bl_owed  = 0.0f;   /* rad of extra motor travel still to deliver    */
+static float bl_paid  = 0.0f;   /* rad delivered since reset (phi correction)    */
+
 /* Estimated states, refreshed every loop from the observer. */
 static float ctrl_x1 = 0.0f;  /* phi       */
 static float ctrl_x2 = 0.0f;  /* theta     */
@@ -191,9 +216,13 @@ void ctrl_reset(void)
     ctrl_wref = 0.0f;
     ctrl_goal = 0.0f;
     ctrl_busy_t = 0.0f;
+    bl_side = 0;
+    bl_owed = 0.0f;
+    bl_paid = 0.0f;
 }
 
 float getTargetPhi(void) { return ctrl_pref; }
+float getBacklashPaid(void) { return bl_paid; }
 
 void ctrl_set_x1(float x1) { ctrl_x1 = x1; }  /* phi       */
 void ctrl_set_x2(float x2) { ctrl_x2 = x2; }  /* theta     */
@@ -235,11 +264,12 @@ void ctrl_update(void)
     ctrl_wref += a_ref * CTRL_T;
     ctrl_pref += ctrl_wref * CTRL_T;
 
-    float e = ctrl_x1 - ctrl_pref;
+    float phi_w = ctrl_x1 - bl_paid;            /* wheel angle (backlash travel removed) */
+    float e = phi_w - ctrl_pref;
     int sliding = 0;
-    if (e > MT_E_MAX)       { ctrl_pref = ctrl_x1 - MT_E_MAX; sliding = 1; }
-    else if (e < -MT_E_MAX) { ctrl_pref = ctrl_x1 + MT_E_MAX; sliding = 1; }
-    e = ctrl_x1 - ctrl_pref;
+    if (e > MT_E_MAX)       { ctrl_pref = phi_w - MT_E_MAX; sliding = 1; }
+    else if (e < -MT_E_MAX) { ctrl_pref = phi_w + MT_E_MAX; sliding = 1; }
+    e = phi_w - ctrl_pref;
 
     if (!busy && !sliding)
     {
@@ -258,6 +288,25 @@ void ctrl_update(void)
     if (ctrl_wc >  U_MAX) ctrl_wc =  U_MAX;     /* clamp = anti-windup on wc   */
     if (ctrl_wc < -U_MAX) ctrl_wc = -U_MAX;
     float u = ctrl_wc;                          /* U_SIGN + clamp applied below */
+
+    /* --- backlash inversion (see BL_* above) --- */
+    if (BL_B > 0.0f)
+    {
+        int side = bl_side;
+        if (ctrl_wc >  BL_HYS) side =  1;
+        if (ctrl_wc < -BL_HYS) side = -1;
+        if (side != bl_side)
+        {
+            bl_owed += (float)side * ((bl_side == 0) ? BL_B : 2.0f * BL_B);
+            bl_side = side;
+        }
+        float extra = bl_owed / CTRL_T;
+        if (extra >  BL_RATE) extra =  BL_RATE;
+        if (extra < -BL_RATE) extra = -BL_RATE;
+        bl_owed -= extra * CTRL_T;
+        bl_paid += extra * CTRL_T;
+        u += extra;
+    }
 #elif CTRL_USE_POSITION
     /* Full-state feedback + integral action: u = -K*[phi; theta; p_theta; z] */
     ctrl_z += CTRL_T * ctrl_x1;                 /* integrate wheel angle */

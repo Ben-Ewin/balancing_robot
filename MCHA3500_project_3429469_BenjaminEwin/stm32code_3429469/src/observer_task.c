@@ -139,6 +139,7 @@ static int16_t _log_gyro[LOG_N];     /* raw gyro rate (rad/s), KF input         
 static int16_t _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)       */
 static int16_t _log_psi[LOG_N];      /* gyro yaw since arming (rad, 2e-4 scale)      */
 static int16_t _log_psienc[LOG_N];   /* encoder-implied yaw (rad, 2e-4 scale)        */
+static int16_t _log_blpaid[LOG_N];   /* backlash-inversion travel (rad, 1e-4 scale)  */
 static uint32_t _log_tick = 0;     /* ticks since recording started (200 Hz)       */
 static uint8_t  _log_rate = 200;   /* samples/s actually recorded (for the header) */
 #if DIAG_TEST
@@ -232,20 +233,21 @@ void observer_task_update(void *arg)
         {
             uint32_t cnt   = (_log_n < LOG_N) ? _log_n : LOG_N;   /* samples held  */
             uint32_t first = _log_n - cnt;                        /* oldest sample */
-            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc gbias=%.5f batt=%.2f\n",
+            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid gbias=%.5f batt=%.2f\n",
                    (unsigned)_log_rate, (unsigned long)cnt, (unsigned long)_log_n,
                    (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias,
                    (double)motor_battery_voltage());
             for (uint32_t k = first; k < _log_n; k++)
             {
                 uint32_t i = k % LOG_N;
-                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
+                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
                        LOG_UNPACK(_log_theta, i, LS_ANG), LOG_UNPACK(_log_thetadot, i, LS_RATE),
                        LOG_UNPACK(_log_u, i, LS_U), LOG_UNPACK(_log_phi, i, LS_PHI),
                        LOG_UNPACK(_log_wmeasA, i, LS_W), LOG_UNPACK(_log_wmeasB, i, LS_W),
                        LOG_UNPACK(_log_acc, i, LS_ANG), LOG_UNPACK(_log_gyro, i, LS_RATE),
                        LOG_UNPACK(_log_thkf, i, LS_RATE),
-                       LOG_UNPACK(_log_psi, i, LS_RATE), LOG_UNPACK(_log_psienc, i, LS_RATE));
+                       LOG_UNPACK(_log_psi, i, LS_RATE), LOG_UNPACK(_log_psienc, i, LS_RATE),
+                       LOG_UNPACK(_log_blpaid, i, LS_ANG));
             }
             printf("LOG_END\n");
             _log_state = LOG_IDLE;   /* ready to capture the next attempt */
@@ -485,6 +487,7 @@ void observer_timer_callback(void *arg)
             _log_wmeasB[j]   = log_pack(observer_speed_B, LS_W); /* omega_meas, wheel B */
             _log_psi[j]      = log_pack(motor_heading_psi(), LS_RATE);
             _log_psienc[j]   = log_pack(motor_heading_enc_yaw(), LS_RATE);
+            _log_blpaid[j]   = log_pack(getBacklashPaid(), LS_ANG);
             _log_n++;
         }
         _log_tick++;

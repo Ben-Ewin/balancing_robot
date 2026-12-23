@@ -430,6 +430,11 @@ No hardware runs. Started on the README §8.9 to-do list.
   yaw has the gyro's sign and reads 0.9× as much. Balance run 4-8 (23:40): 16 s; a 34°
   hand twist (tyres slid; encoder yaw only +0.08) was turned back to −0.03 rad within 2 s
   by the wheels.
+- Backlash inversion (`controller.c`, `BL_*`), simulated first in
+  `analysis/backlash_comp_sim.py`. Run 4-9 (23:55) with `BL_B` 0.015: 41 s. The sway
+  doubled (θ p-p 0.057 against 0.025–0.028), with a jolt and a fresh reversal at each
+  kick. The dead zone at a reversal must be under about 0.01 rad, too small to cause the
+  sway, so backlash is probably not the cause. Turned off (`BL_B` 0); the code is kept.
 
 ## All balance attempts at a glance
 
@@ -454,6 +459,7 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 4-6 | 12-23 17:07 | + per-wheel PI, heading hold | 45 s, tipped by hand; no turning | heading hold works |
 | 4-7 | 12-23 17:12 | + Z_MAX 40 | 27 s, off-centre push recovered; tipped by hand | encoder heading misses tyre slip |
 | 4-8 | 12-23 23:40 | + gyro heading hold | 16 s; 34° twist undone in 2 s; tipped by hand | gyro heading works |
+| 4-9 | 12-23 23:55 | + backlash inversion `BL_B` 0.015 | 41 s, tipped by hand; sway doubled | backlash is not the main cause; turned off |
 
 ## Working method that emerged
 
