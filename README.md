@@ -756,8 +756,10 @@ protocol in §8.6.
    powered backwards through its own regulator's output. The plan was to feed VSYS from
    +5 V through a Schottky diode and cut the 3V3 link. A wire has been soldered from the
    VSYS pad straight to TP6, with no diode; TP6 is the +5 V rail (AMS1117-5.0 U2 output,
-   the 5 V LED D4/R4, the Nucleo's E5V). **Since then the 5 V LED does not light: find
-   out why before powering the Pico.** The 3V3 link must also be cut before the Pico
+   the 5 V LED D4/R4, the Nucleo's E5V). After that the 5 V LED stayed off, with and
+   without the Pico fitted, until everything was unplugged and reconnected; then it lit
+   again. Cause unknown. Before running the Pico, check TP6 reads ~5 V with the Pico
+   fitted and that U2 stays cool. The 3V3 link must also be cut before the Pico
    runs, or its regulator and the Nucleo's fight. Keep GP6 an input: it is wired to
    PA5, which drives the Nucleo's green LED (the heartbeat).
 4. **Robustness checks.**
