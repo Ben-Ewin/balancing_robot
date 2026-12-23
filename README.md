@@ -658,15 +658,21 @@ protocol in §8.6.
      the cycle's gain, phase and period only with backlash added. The free play measured
      at the tread was 3 mm (b ≈ 0.019 rad hidden from the encoder), but that is the
      unloaded play. In the model, lowering or fading `V_FRICTION` makes the cycle larger.
-   - **Candidates left:**
+   - **Accelerometer leak ruled out** (run 4-10, 2026-12-24,
+     `logs/2026-12-24_0010_accelLQR-v2_cftau3_35s.txt`). Replaying run 4-3's raw
+     accelerometer and gyro through the filter offline: at the sway frequency, wheel
+     acceleration puts an error of 0.0022 rad into the τ = 1 s tilt estimate (18% of the
+     0.012 rad amplitude), and 0.0007 rad at τ = 3 s. With `CF_TAU` 3 s on the robot the
+     sway did not shrink: gyro θ̇ std was 0.14 against 0.10, with the same 0.64–0.67 s
+     period. (θ p-p read 0.036–0.039, partly because the τ = 3 estimate sees more of the
+     true sway.) `CF_TAU` is back at 1 s. The mean θ was −0.043, so the battery had
+     probably shifted again (item 2).
+   - **Candidates left** (neither has a quick firmware test):
      - tyre or shaft compliance (a spring between motor and ground, rather than a dead
        zone);
-     - wheel acceleration leaking into the tilt estimate: the complementary filter
-       trusts the accelerometer with τ = 1 s;
      - the 0.64 rad/s encoder speed quantum in the per-wheel PI loops.
 
-     A first cheap test: log the accelerometer and gyro tilt separately during the sway,
-     and check whether the sway changes with `CF_TAU`.
+     The sway is ±0.7 cm and harmless, so this is paused.
 2. **Secure the battery.** It is held by friction and shifts by a few mm, which moves the
    balance point from run to run (mean θ from −0.030 to +0.006 across 2026-12-23) and
    can park ∫φ at its clamp. Fix it mechanically, or at least mark its position. If

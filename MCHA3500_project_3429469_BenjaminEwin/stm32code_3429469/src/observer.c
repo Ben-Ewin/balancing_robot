@@ -70,6 +70,12 @@ volatile float theta_kf = 0.0f;       /* old KF tilt xhat[1], logged only       
  * drift. Offline on the logged test data, tau = 1 s tracked the gyro-
  * integrated truth to ~0.07 rad through the fall (KF: 0.4 rad). With the bias
  * frozen, the steady-state error is <= CF_TAU*bias_error ~ 0.005 rad. */
+/* 2026-12-24 test, run 4-10 (logs/2026-12-24_0010_accelLQR-v2_cftau3_35s.txt):
+   tau 3 s instead of 1 s, to see whether wheel acceleration leaking in through
+   the accelerometer drives the 0.67 s sway (offline on run 4-3: estimate error
+   at the sway frequency 0.0022 rad at tau 1, 0.0007 at tau 3). The sway did not
+   shrink (gyro theta_dot std 0.14 vs 0.10, same period), so the leak is not the
+   cause. Back to 1 s: validated, and less sensitive to gyro bias error. */
 #define CF_TAU  1.0f
 #define CF_T    0.005f
 static uint8_t _cf_init = 0;
