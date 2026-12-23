@@ -2,7 +2,7 @@
 #define IMU_H
 #include <stdint.h>
 /* Add function prototypes here */
-void IMU_init(void);
+int IMU_init(void);   /* 0 = ok; call from a thread (needs the HAL tick) */
 void IMU_read(void);
 float get_gyroX(void);
 float get_gyroY(void);

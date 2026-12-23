@@ -40,7 +40,7 @@ int main(void)
     motor_encoder_init();
     motor_current_init();
     dummy_task_init();
-    IMU_init();
+    /* IMU_init() now runs at the start of the observer thread (needs the HAL tick). */
     // logging_init();
     ctrl_init();
 

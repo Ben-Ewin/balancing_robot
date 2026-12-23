@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <math.h>
 #include "controller.h"
 
 /* ============================================================================
@@ -120,11 +121,39 @@
 #define KT_THETADOT   (-12.0f)  /* damping on tilt rate. Bumped 7->12 to kill the
                                    backward run-off seen hands-off. */
 
-#define Z_MAX       (20.0f)  /* integrator anti-windup clamp on z (rad.s)      */
-#define U_MAX       (6.0f)   /* wheel-speed command saturation (rad/s). Was 50;
-                                motor tops out ~6.6 rad/s at 12 V, so commands
-                                beyond ~6 are unreachable and only wind things up. */
+#define Z_MAX       (40.0f)  /* integrator anti-windup clamp on z (rad.s). 20 -> 40
+                                (2026-12-23): 20 only cancels ~0.03 rad of lean and
+                                the battery shifts that much between runs. Safe now
+                                that the moving target pauses z while busy/sliding. */
+#define U_MAX       (9.0f)   /* wheel-speed command saturation (rad/s). Was 50, then 6
+                                (when the battery mis-read made the motor top out
+                                ~6.6 rad/s). With real volts it reaches 12 rad/s
+                                unloaded; 9 needs ~9.5 V and leaves PI headroom. The
+                                model: 6 survives tilt-rate kicks <=0.75 rad/s, 9 ~1.2. */
 #define FALL_LIMIT  (0.6f)   /* |theta| past this (rad ~34 deg): robot fell -> stop */
+
+/* Moving target (2026-12-23, accel-input mode). The position terms track a
+ * target (phi_ref, w_ref) instead of the fixed point phi = 0:
+ *   - the target slides with the robot so |phi - phi_ref| <= MT_E_MAX, so the
+ *     position terms can never demand a large return speed (run 4-4 fell
+ *     driving back from 53 cm at the -9 rad/s limit);
+ *   - while the robot is busy recovering (|theta_dot| > MT_THD_BUSY or
+ *     |wc - w_ref| > MT_W_BUSY, held MT_HOLD s) the target is brought to rest;
+ *   - otherwise it moves to ctrl_goal (0 = where the attempt started) with a
+ *     trapezoidal profile, |w_ref| <= MT_V_REF and |a_ref| <= MT_A_REF;
+ *   - z integrates phi - phi_ref only when not busy and not sliding;
+ *   - the law tracks the target with feed-forward:
+ *       a = a_ref - K (x - x_ref),  x_ref = [phi_ref, w_ref, c*a_ref/lam^2, 0]
+ * Driving later = moving ctrl_goal (or setting w_ref directly). Sim:
+ * analysis/moving_target_sim.py (same push capacity as fixed, survives the
+ * run-back, 50 cm moves with <= 4 cm overshoot, normal sway unchanged). */
+#define MT_E_MAX     (2.0f)    /* rad (~14 cm at the tyre)                     */
+#define MT_V_REF     (1.5f)    /* rad/s (~10 cm/s) target speed limit          */
+#define MT_A_REF     (1.5f)    /* rad/s^2 target accel limit                   */
+#define MT_THD_BUSY  (0.5f)    /* rad/s; calm balancing peaks ~0.25            */
+#define MT_W_BUSY    (4.0f)    /* rad/s; calm balancing peaks ~2.2             */
+#define MT_HOLD      (0.5f)    /* s the busy flag is held after the last trip  */
+#define MT_C_LAM2    (0.18f / (6.5f * 6.5f))   /* c / lambda^2 (design model)  */
 
 /* Estimated states, refreshed every loop from the observer. */
 static float ctrl_x1 = 0.0f;  /* phi       */
@@ -133,6 +162,10 @@ static float ctrl_x3 = 0.0f;  /* theta_dot */
 static float ctrl_z  = 0.0f;  /* z : integral of phi */
 static float ctrl_w  = 0.0f;  /* omega : measured wheel speed (rad/s) */
 static float ctrl_wc = 0.0f;  /* accel-input mode: integrated wheel-speed command */
+static float ctrl_pref = 0.0f;  /* moving target: position (rad)                 */
+static float ctrl_wref = 0.0f;  /* moving target: speed (rad/s)                  */
+static float ctrl_goal = 0.0f;  /* where the target heads (0 = attempt start)    */
+static float ctrl_busy_t = 0.0f;  /* s left on the busy hold                       */
 
 static float u_output = 0.0f; /* control output (wheel-speed command, rad/s) */
 
@@ -154,7 +187,13 @@ void ctrl_reset(void)
     ctrl_z   = 0.0f;
     ctrl_wc  = 0.0f;
     u_output = 0.0f;
+    ctrl_pref = 0.0f;
+    ctrl_wref = 0.0f;
+    ctrl_goal = 0.0f;
+    ctrl_busy_t = 0.0f;
 }
+
+float getTargetPhi(void) { return ctrl_pref; }
 
 void ctrl_set_x1(float x1) { ctrl_x1 = x1; }  /* phi       */
 void ctrl_set_x2(float x2) { ctrl_x2 = x2; }  /* theta     */
@@ -171,21 +210,50 @@ void ctrl_update(void)
      * drive and dump the integrator so it cannot wind up while fallen. */
     if (ctrl_x2 > FALL_LIMIT || ctrl_x2 < -FALL_LIMIT)
     {
-        ctrl_z   = 0.0f;
-        ctrl_wc  = 0.0f;
-        u_output = 0.0f;
+        ctrl_reset();
         return;
     }
 
 #if CTRL_ACCEL_INPUT
-    ctrl_z += CTRL_T * ctrl_x1;                 /* integrate wheel angle */
-    if (ctrl_z >  Z_MAX) ctrl_z =  Z_MAX;
-    if (ctrl_z < -Z_MAX) ctrl_z = -Z_MAX;
-    float a = -( KA_PHI * ctrl_x1
-               + KA_W   * ctrl_wc
-               + KA_TH  * ctrl_x2
-               + KA_THD * ctrl_x3
-               + KA_Z   * ctrl_z );
+    /* --- moving target (see MT_* above) --- */
+    int busy_now = (fabsf(ctrl_x3) > MT_THD_BUSY) || (fabsf(ctrl_wc - ctrl_wref) > MT_W_BUSY);
+    if (busy_now)                 ctrl_busy_t = MT_HOLD;
+    else if (ctrl_busy_t > 0.0f)  ctrl_busy_t -= CTRL_T;
+    int busy = ctrl_busy_t > 0.0f;
+
+    float v_des = 0.0f;
+    if (!busy)
+    {
+        float d = ctrl_goal - ctrl_pref;
+        float v_stop = sqrtf(2.0f * MT_A_REF * fabsf(d));   /* can still stop at the goal */
+        v_des = (v_stop < MT_V_REF) ? v_stop : MT_V_REF;
+        if (d < 0.0f) v_des = -v_des;
+    }
+    float a_ref = (v_des - ctrl_wref) / CTRL_T;
+    if (a_ref >  MT_A_REF) a_ref =  MT_A_REF;
+    if (a_ref < -MT_A_REF) a_ref = -MT_A_REF;
+    ctrl_wref += a_ref * CTRL_T;
+    ctrl_pref += ctrl_wref * CTRL_T;
+
+    float e = ctrl_x1 - ctrl_pref;
+    int sliding = 0;
+    if (e > MT_E_MAX)       { ctrl_pref = ctrl_x1 - MT_E_MAX; sliding = 1; }
+    else if (e < -MT_E_MAX) { ctrl_pref = ctrl_x1 + MT_E_MAX; sliding = 1; }
+    e = ctrl_x1 - ctrl_pref;
+
+    if (!busy && !sliding)
+    {
+        ctrl_z += CTRL_T * e;                   /* integrate the position error */
+        if (ctrl_z >  Z_MAX) ctrl_z =  Z_MAX;
+        if (ctrl_z < -Z_MAX) ctrl_z = -Z_MAX;
+    }
+    float th_ref = MT_C_LAM2 * a_ref;           /* lean needed for a_ref */
+    float a = a_ref
+            - ( KA_PHI * e
+              + KA_W   * (ctrl_wc - ctrl_wref)
+              + KA_TH  * (ctrl_x2 - th_ref)
+              + KA_THD * ctrl_x3
+              + KA_Z   * ctrl_z );
     ctrl_wc += a * CTRL_T;                      /* integrate accel -> speed cmd */
     if (ctrl_wc >  U_MAX) ctrl_wc =  U_MAX;     /* clamp = anti-windup on wc   */
     if (ctrl_wc < -U_MAX) ctrl_wc = -U_MAX;

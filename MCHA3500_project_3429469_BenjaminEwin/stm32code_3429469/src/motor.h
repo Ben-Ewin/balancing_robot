@@ -10,9 +10,14 @@ void motor_A_apply_voltage(float voltage);
 void motor_B_apply_voltage(float voltage);
 void motor_apply_speed(float omega);
 void motor_vel_loop_reset(void);
+void motor_set_heading_ref(float ref);   /* A-B wheel-angle target (rad) */
+float motor_heading_error(void);          /* (phiA - phiB) - heading_ref (rad) */
 void motor_encoder_init(void);
 void motor_current_init(void);
 void motor_poll_ADC(float *CURR_1, float *CURR_2, float *BATTERY_V, float *TORQUE);
+void motor_battery_update(void);      /* once per 200 Hz tick */
+float motor_battery_voltage(void);    /* filtered pack voltage (V), tau 2 s */
+int motor_battery_state(void);        /* 0 ok, 1 too low to arm, 2 cut off */
 void EXTI0_IRQHandler(void);
 void EXTI1_IRQHandler(void);
 void EXTI2_IRQHandler(void);

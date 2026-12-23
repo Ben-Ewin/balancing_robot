@@ -451,6 +451,7 @@ code unchanged).
 | PWM | ~500 kHz, wrong duty scale | **10 kHz** (PSC 38, ARR 255), duty = V·127.5/Vbatt | The L298 cannot switch at 500 kHz |
 | Motor model | `Vin = R_a·I_a + 5.057·ω` | **`1.38·ω` + 2.9 V friction feed-forward + wheel-speed PI** (`KP_V` 1.5, `KI_V` 15) | Measured V ≈ 1.38·ω + 2.9. The current-sensor term injected phantom volts |
 | Encoders | `GPIO_NOPULL` | `GPIO_PULLUP`; wheel B repaired | Encoder B's line was open and floating |
+| Battery sense | ADC ch 14 (PC4), scale 11 | **ADC ch 4 (PA4)**, (10k+3.8k)/3.8k + 0.4 V for D2, read once per tick and filtered; low-battery arm block and cutoff | PC4 is not connected to the divider (checked against the KiCad netlist). The floating pin read 19.6–22.9 V against a real 12.4 V, so the motors got about 0.58× the commanded volts, with about 8% gain noise (fixed 2026-12-23) |
 | Telemetry | live `printf` | **RAM ring log, dumped after a fall** | Live serial garbles under drive and overruns the loop |
 
 ### 8.2 The controller now running
@@ -459,11 +460,26 @@ code unchanged).
 controller outputs a wheel **acceleration** that it integrates itself:
 
 ```
-z  += T·φ                                   (clamped ±Z_MAX = 20)
-a   = −(KA_PHI·φ + KA_W·wc + KA_TH·θ + KA_THD·θ̇ + KA_Z·z)
-wc += a·T,  clamped ±U_MAX (6 rad/s)
-u   = wc  →  motor_apply_speed(u)  →  inner wheel-speed PI loop
+e   = φ − φref                              (moving target, below)
+z  += T·e   unless busy or sliding          (clamped ±Z_MAX = 40)
+a   = a_ref − (KA_PHI·e + KA_W·(wc − wref) + KA_TH·(θ − θref) + KA_THD·θ̇ + KA_Z·z)
+wc += a·T,  clamped ±U_MAX (9 rad/s)
+u   = wc  →  motor_apply_speed(u)  →  one PI loop per wheel + heading hold
 ```
+
+**Moving target (2026-12-23, `MT_*`).** The position terms track a target (φref, wref)
+rather than the fixed point φ = 0. The target slides with the robot so |e| ≤ 2 rad
+(~14 cm), is held still while the robot is busy recovering (|θ̇| > 0.5 or
+|wc − wref| > 4, held 0.5 s), and otherwise moves to `ctrl_goal` (0 = where the attempt
+started) at ≤ 1.5 rad/s and ≤ 1.5 rad/s², with feed-forward a_ref and θref = c·a_ref/λ².
+Without it, run 4-4 fell driving back from 53 cm with the speed pinned at −9 rad/s.
+Driving later means moving `ctrl_goal`. Sim: `analysis/moving_target_sim.py`.
+
+**Per-wheel speed loops and heading hold (2026-12-23, `motor.c`).** Each wheel has its
+own PI loop on its own encoder (wheel B used to be driven open-loop with wheel A's
+voltage and ran 8–11% fast). The speed command is split ±d with
+d = `HEAD_KP`·((φA − φB) − heading_ref), |d| ≤ `HEAD_DMAX`, so the robot holds its
+heading. Heading comes from the encoders, so it cannot see tyre slip (see §8.9 item 5).
 
 | Gain | Value (v2) | |
 |---|---|---|
@@ -564,7 +580,10 @@ Send `\r\n` before a serial command. A garbage prefix once produced
    LOG_END
    ```
 
-   `i` is the absolute sample index, so time is i/200 s. ωB is mirror-signed.
+   `i` is the absolute sample index, so time is i/200 s. ωB is sign-corrected (same sign
+   as ωA) from the 2026-12-23 build on; in older logs it is mirror-signed.
+   The log is stored as scaled int16 in RAM (lossless for φ and ω, 1–2·10⁻⁴ for the
+   rest), and the printed format is unchanged.
 5. Save the capture in [`logs/`](logs/) with a descriptive name, and add a row to its index.
    Earlier traces there are baselines, e.g. the 250 s run for the limit cycle.
 6. If the serial dump is lost, the log arrays are still in RAM and can be read over SWD
@@ -587,10 +606,13 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 |---|---|---|
 | `controller.c` | `CTRL_ACCEL_INPUT` | `1` = acceleration-input LQR (current). `0` selects the older laws via `CTRL_USE_POSITION` |
 | `controller.c` | `KA_PHI, KA_W, KA_TH, KA_THD, KA_Z` | acceleration-input gains. Redesign with `matlab/design_accel_input_LQR.m` |
-| `controller.c` | `U_MAX, Z_MAX, FALL_LIMIT, U_SIGN` | wc clamp (6 rad/s) / integrator clamp / fall cutoff (0.6 rad) / drive sign (+1) |
+| `controller.c` | `U_MAX, Z_MAX, FALL_LIMIT, U_SIGN` | wc clamp (**9** rad/s) / integrator clamp (**40**) / fall cutoff (0.6 rad) / drive sign (+1) |
+| `controller.c` | `MT_E_MAX, MT_V_REF, MT_A_REF, MT_THD_BUSY, MT_W_BUSY, MT_HOLD` | moving target: 2 rad / 1.5 rad/s / 1.5 rad/s² / 0.5 rad/s / 4 rad/s / 0.5 s |
+| `motor.c` | `HEAD_KP, HEAD_DMAX` | heading hold: 2 (rad/s per rad of A−B) / ±1 rad/s split |
 | `observer.c` | `CF_TAU`, `GB_WIN`, `GB_STILL_PP` | complementary-filter time constant / bias window / stillness threshold |
-| `IMU.c` | `IMU_THETA_OFFSET` | upright offset (−0.1791) |
-| `motor.c` | `K_w, V_FRICTION, KP_V, KI_V, VEL_LOOP_ENABLE` | feed-forward 1.38 V·s/rad, friction 2.9 V, PI loop |
+| `IMU.c` | `IMU_THETA_OFFSET` | upright offset (−0.1301 since 2026-12-23; was −0.1791) |
+| `motor.c` | `K_w, V_FRICTION, KP_V, KI_V, VEL_LOOP_ENABLE` | feed-forward **0.848 V·s/rad** and friction **1.87 V**, measured in real volts 2026-12-23 (V = 0.848·ω + 1.87, residual 0.03 V; 12.0 rad/s at 12 V unloaded). The PI gains are the old 1.5 / 15 × `VOLT_SCALE_2026_12_23` (12.38/21.2) = 0.876 / 8.76 |
+| `motor.c` | `BATT_ARM_MIN, BATT_CUTOFF, BATT_V_D2` | 10.5 V (3.5 V/cell) arm block, 9.9 V (3.3 V/cell, 2 s filter) latched cutoff, D2 drop 0.4 V (unmeasured) |
 | `observer_task.c` | `LOG_START_TH, ARM_RATE_TH, ARM_HOLD_N, LOG_N, LOG_RING` | arming gate / log length / ring mode |
 
 ### 8.9 What's left (to-do list, as of 2026-12-22)
@@ -602,20 +624,56 @@ follow the protocol in §8.6.
 
 #### 1. Calm the limit cycle (highest value)
 
-- **Symptom:** a steady sway with a period of about 0.65 s:
+- **Symptom:** a steady sway with a period of about 0.65–0.7 s:
   - θ from −0.007 to +0.026 rad;
   - φ ±0.2 rad (about ±1.4 cm of wheel travel);
-  - commanded speed u between −2.7 and +1.7 rad/s.
-- **Likely cause:** wheel A is stopped in 17% of samples. That points at the 2.9 V friction
-  feed-forward (`V_FRICTION`), which switches fully on and off with the sign of the
-  command, together with stiction when the wheels reverse.
-- **Things to try:**
-  - fade `V_FRICTION` in with the commanded speed (e.g. full value only above about 0.5 rad/s);
-  - lower `V_FRICTION`;
-  - make the design gentler: raise R in
-    [`matlab/design_accel_input_LQR.m`](matlab/design_accel_input_LQR.m), or lower `KA_THD`.
+  - commanded speed u between −2.7 and +2.8 rad/s.
+- **Analysis (2026-12-23, offline):** [`analysis/limit_cycle_backlash.py`](analysis/limit_cycle_backlash.py)
+  reproduces all of this from the baseline trace.
+  - The firmware law matches the trace exactly, and the actuator is fast (τ ≈ 10 ms plus
+    one sample). Wheel A reads 0 in 17% of samples, but that is encoder quantization at
+    |u| < 0.64 rad/s: it never reads 0 while |u| > 1.
+  - At the cycle frequency, the plant gives **0.56× the model's tilt-per-wheel-speed, with
+    26° of extra lag**.
+  - A 200 Hz nonlinear simulation with quantization, the PI loop, friction and stiction
+    stays calm (u within ±0.4 rad/s). Adding **gearbox backlash** of half-width 0.03–0.08 rad
+    at the wheel reproduces the gain, phase, period and (at about 0.08 rad) the amplitude.
+  - **So the friction feed-forward is probably not the cause.** On the backlash model,
+    fading `V_FRICTION` or lowering it makes the cycle *larger*, and gentler LQR weights
+    barely change it.
+- **Backlash measured (2026-12-23):** wheel A has about 3 mm of free play at the tread
+  (0.044 rad). The encoder saw only 2 counts (0.006 rad) of it, so about 0.038 rad is hidden
+  (b ≈ 0.019 rad half-width). In the model this gives the right gain, phase and period, but
+  only about ⅕ of the amplitude. Backlash is part of the cause; something else (tyre or shaft
+  compliance, wheel B, or more play under load) amplifies it.
+- **Run 2026-12-23 after the battery fix** (`logs/2026-12-23_1411_…_71s.txt`): balanced
+  71 s until it was **tipped over by hand** (the θ̇ steps of +0.5 and +1.04 rad/s at 70.5 and
+  70.9 s are the push, not a backlash clunk, which was a first misreading). The limit cycle
+  is the same as before (θ p-p 0.033, 0.65 s), so the volt rescaling is about right. In the
+  model, `U_MAX` 6 survives θ̇ kicks up to 0.75 rad/s, 8 → 1.05 and 10 → 1.3, so raising it
+  should help push recovery (§8.9 item 2).
+- **Run 2026-12-23 with the measured `K_w`/`V_FRICTION`** (`logs/2026-12-23_1439_accelLQR-v2_measKw_62s.txt`):
+  62 s until tipped by hand. The cycle is about the same (θ p-p 0.027, 0.69 s).
+- **The balance-point tilt is drifting:** the mean θ while balancing was +0.008 (12-22),
+  then +0.024 and +0.049 rad (12-23 runs 1 and 2). In run 2 the ∫φ integrator sat at its
+  ±20 clamp and the robot held station 33 cm from its start. The IMU is still firmly glued;
+  the battery had been removed and refitted (it is held by friction), so the centre of mass
+  moved. **Fixed by re-trimming** `IMU_THETA_OFFSET` −0.1791 → −0.1301: the next run
+  (`logs/2026-12-23_1602_accelLQR-v2_imuTrim_207s.txt`) balanced 207 s until tipped by hand,
+  mean θ +0.006, φ within ±0.3 rad of its start, ∫φ ≈ −3 (well off the clamp). The sway was
+  unchanged (θ p-p 0.028, 0.67 s), as expected. Mark the battery position so it is refitted
+  in the same place.
+- **How the backlash was measured:** With the motors off, hold the chassis and rock
+  one wheel gently between the ends of its free play, reading `getRotation` at each end
+  (now fixed). Feel or measure the play at the tyre. If the wheel moves but the count
+  does not, the encoder is on the motor side of the gearbox and the hypothesis holds.
+- **Then: backlash inversion in firmware.** On each reversal of wc, command an extra 2·b of
+  motor travel (at up to about 6 rad/s) to cross the dead zone. In the model, with b
+  correct, this cuts the sway about 5× (θ p-p 0.027 → 0.005). Underestimating b still
+  helps; overestimating it by 25% or more makes things worse, so start from the measured
+  value or lower.
 - **Measure:** compare the amplitude and period against the baseline
-  `logs/2026-12-22_1655_accelLQR-v2_ring_250s.txt`.
+  `logs/2026-12-22_1655_accelLQR-v2_ring_250s.txt` (first 590 rows; the push is at 248.36 s).
 - **Mean lean** of about +0.005 rad: trim `IMU_THETA_OFFSET` (re-run `DIAG_TEST 1`), or
   leave it to the ∫φ term.
 
@@ -623,29 +681,43 @@ follow the protocol in §8.6.
 
 - **Surfaces:** all tests so far were on one surface. Try a hard floor, carpet and a
   slight slope.
-- **Pushes:** increasing pushes, to find where it falls. `U_MAX` = 6 rad/s is about
-  0.4 m/s at the wheel, so large pushes will saturate it.
+- **Pushes:** partly done 2026-12-23. `U_MAX` raised 6 → 9 rad/s; pushes up to
+  θ̇ ≈ 1.3 rad/s recover (the sim puts the limit about there, set by `U_MAX`). Bigger
+  pushes need more wheel speed, not a different position loop.
 - **Battery:** test at low battery. The duty cycle compensates for battery voltage, but
   `K_w` and `V_FRICTION` were measured at a single voltage.
-- **Add a low-battery cutoff.** At the moment there is none.
+- ~~**Add a low-battery cutoff.**~~ **Done 2026-12-23** (3S 11.1 V 5000 mAh LiPo). The firmware
+  will not arm below 10.5 V. Below 9.9 V (2 s filter) the drive stops, latched until reboot,
+  and the log is dumped. Boot prints `battery … V`, and the log header has `batt=`.
+  Fixing this found the battery-sense bug (§8.1). Still to do: measure D2's drop
+  (TP3 − TP5) and set `BATT_V_D2`.
+- ~~**Re-measure the motor in real volts.**~~ **Done 2026-12-23**
+  (`logs/2026-12-23_1433_motorchar_realvolts.txt`): V = 0.848·ω + 1.87 V, no hysteresis,
+  breakaway between 2 and 3 V, and 12.0 rad/s at 12 V unloaded. Set in `motor.c`.
+  `VEL_STEP_TEST` re-run with per-wheel loops (`logs/2026-12-23_1701_velstep_perwheel_heading.txt`):
+  both wheels track 1–8 rad/s within 1%. `U_MAX` raised to 9.
+- ~~**IMU init can hang at boot.**~~ **Fixed 2026-12-23:** `IMU_init()` ran before the
+  scheduler, where the HAL tick does not advance, so a missed I²C ACK hung forever. It now
+  runs at the start of the observer thread and retries, printing `IMU not responding`.
 
 #### 3. Firmware housekeeping
 
-- **RAM is at 88.7%**, mostly the 10-column, 1000-sample log. Before adding features,
-  shrink the log: store values as 16-bit, or drop the `theta_kf` column.
+- ~~**RAM is at 88.7%**~~ **Done 2026-12-23:** the log is stored as scaled int16, so RAM
+  is now 74.9% (18 kB freed). The dump format is unchanged. In use since 2026-12-23.
 - **Inactive code:** the velocity-input and angle-only laws, the steady-state KF (still
   runs every tick, logged only), and four test modes are all compiled in. Either remove
   them or keep them behind their switches and say so here.
-- **Small known bugs:**
-  - the `getRotation` serial command prints `int32_t` counts with `%f`, so its output is
-    garbage;
-  - `wmeasB` is mirror-signed. It is only logged now, but it matters once wheel B is used
-    (e.g. for yaw).
+- **Small known bugs (fixed and flashed 2026-12-23):**
+  - `getRotation` printed `int32_t` counts with `%f`. It now prints counts and wheel
+    angles (raw, so B is still mirror-signed there);
+  - `wmeasB` was mirror-signed. `observer_speed_B` now carries `ENC_B_SIGN` (−1), so it
+    has the same sign as wheel A.
 
 #### 4. MATLAB and the model
 
-- **Run `design_accel_input_LQR.m`** and check that it reproduces the firmware gains. It
-  has only been checked in numpy, because MATLAB is not on the bring-up machine.
+- ~~**Run `design_accel_input_LQR.m`**~~ **Done 2026-12-23** (MATLAB R2025a at
+  `/usr/local/MATLAB/R2025a/bin/matlab -batch`): it reproduces the firmware gains and
+  poles exactly; discrete max |z| = 0.9965.
 - **Update `run_balancingRobot_sim.m` and `run_balancingRobot_sim_PIL.m`.** They still
   simulate the original velocity-input LQR and the KF. Change them to the
   acceleration-input LQR and the complementary filter, so the simulation matches the robot.
@@ -655,10 +727,11 @@ follow the protocol in §8.6.
 
 #### 5. Features (optional)
 
-- **Yaw control.** Both wheels get the same command now. Add a differential term from
-  the two encoders (sign-correct `wmeasB`) or from the gyro's z axis.
-- **Driving.** Add a speed or position reference, e.g. set over serial, so it can drive
-  while balancing.
+- **Yaw control.** Encoder heading hold is done (2026-12-23). Next: use the gyro's z axis
+  (with a boot bias, like the tilt gyro) so it also corrects twists where the tyres slip,
+  and so turns can be set in real degrees.
+- **Driving.** The moving target is the structure for it: set `ctrl_goal` (or the target
+  speed) over serial. Sim: 50 cm moves at 10–35 cm/s with ≤ 4 cm overshoot.
 
 #### 6. Documentation and repo
 

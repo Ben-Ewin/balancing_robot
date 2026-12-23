@@ -36,6 +36,7 @@ int32_t curr_enc_count = 0;
 static int32_t last_enc_count_B = 0;
 
 volatile float observer_speed   = 0.0f;   /* wheel A speed (rad/s) */
+#define ENC_B_SIGN (-1.0f)   /* encoder B is mirror-mounted (see update_speed) */
 volatile float observer_speed_B = 0.0f;   /* wheel B speed (rad/s) */
 
 static float Ak[OBS_N_STATE*OBS_N_STATE] = {0.566796282450687f,  -0.015440427462562f,  -0.433126515412000f,
@@ -117,11 +118,14 @@ void update_speed(void)
     last_enc_count = curr_enc_count;
     // 1974 counts per rev
 
-    /* Wheel B speed, same conversion. Used to compare the two wheels (does each
-       need its own inner velocity loop?) and logged alongside wheel A. */
+    /* Wheel B speed, same conversion. Encoder B is mounted mirror-image to A,
+       so its raw count runs the opposite way: ENC_B_SIGN = -1 makes
+       observer_speed_B positive when wheel B rolls the same way as a positive
+       wheel A (sign-correct since 2026-12-23; earlier logs have wmeasB
+       mirror-signed). Only logged for now -- needed once B is used, e.g. yaw. */
     int32_t curr_enc_count_B = motor_encoder_getValue_B();
     float enc_counts_per_sec_B = ((float)curr_enc_count_B - (float)last_enc_count_B)/(0.001f*(float)OBSERVER_PERIOD);
-    observer_speed_B = (enc_counts_per_sec_B/REV_COUNT) * 2 * M_PI;
+    observer_speed_B = ENC_B_SIGN * (enc_counts_per_sec_B/REV_COUNT) * 2 * M_PI;
     last_enc_count_B = curr_enc_count_B;
 }
 

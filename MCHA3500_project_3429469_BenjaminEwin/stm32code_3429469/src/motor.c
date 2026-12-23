@@ -19,12 +19,54 @@
  * reported velocity (observer_speed bug), so it over-drives ~3.7x. Direct
  * open-loop measurement (apply V, measure wheel speed from the encoder) gives
  * V ~= 1.38*omega + 2.9: real Ke ~= 1.38 V.s/rad, max ~6.6 rad/s at 12 V. */
-#define K_w 1.38f
+/* 2026-12-23: the 1.38 / 2.9 V / KP_V 1.5 / KI_V 15 values were measured and
+ * tuned while the "battery voltage" came from a floating pin (~21.2 V average
+ * against a real 12.38 V; see the battery section below), so 1 commanded volt
+ * gave ~0.584 real volts. Scaled by VOLT_SCALE_2026_12_23 they keep the drive
+ * behaviour the robot balanced with. PROVISIONAL: re-measure with
+ * MOTOR_CHAR_TEST (wheels off the ground) now that volts are real. */
+#define VOLT_SCALE_2026_12_23 (12.38f / 21.2f)
+/* MEASURED 2026-12-23 in real volts (MOTOR_CHAR_TEST, wheels off the ground,
+ * 1-12 V up and down, logs/2026-12-23_1433_motorchar_realvolts.txt):
+ * V = 0.848*w + 1.87, rms residual 0.03 V, no up/down hysteresis; wheels
+ * stopped at 2 V, moving at 3 V; 12.0 rad/s at 12 V unloaded. The provisional
+ * scaled values were 0.806 and 1.69 V. KP_V/KI_V stay scaled (tuned values). */
+#define K_w 0.848f
 /* Coulomb friction / stiction: the wheels do not move until the terminal
  * voltage clears ~2.9 V. Added as a sign-dependent feed-forward so even small
  * velocity commands produce motion (removes the dead zone around upright). */
-#define V_FRICTION 2.9f
-#define BATTERY_V_NOMINAL 12.0f   /* fallback if the battery ADC reads invalid */
+#define V_FRICTION 1.87f
+#define BATTERY_V_NOMINAL 11.1f   /* fallback if the battery ADC reads invalid (3S LiPo) */
+
+/* ---------------------------------------------------------------------------
+ * Battery voltage (fixed 2026-12-23)
+ * PCB (MCHA3500_PCB.kicad_sch): battery -> D2 -> F1 -> +12V -> R1 10k -> BMS
+ * -> R2 3.8k -> GND, with a 5 V zener D1 clamp. BMS goes to PA4 = ADC1 ch 4.
+ * The firmware used to read ADC ch 14 (PC4, the PCB's unconnected GPIO8 line)
+ * with the scale (10 + 3.9/3.9) = 11, so the "battery" was a floating pin that
+ * read 19.6-22.9 V. Every duty cycle was scaled by that, so the motors got
+ * ~0.55x the commanded volts, with ~8% random gain noise. The motor bridge
+ * (J4) is fed from the raw battery, before D2, so add D2's drop back.
+ * The battery is now sampled once per 200 Hz tick (motor_battery_update()) and
+ * low-pass filtered; the duty cycle uses the fast filter, the low-battery
+ * logic the slow one. */
+#define BATT_R_TOP      10000.0f
+#define BATT_R_BOT       3800.0f
+#define BATT_V_D2           0.4f  /* D2 forward drop at idle current; unmarked SMA
+                                     diode -- measure TP3 (12V_RAW) - TP5 (+12V) */
+#define BATT_TAU_FAST       0.02f /* s: duty compensation follows sag */
+#define BATT_TAU_SLOW       2.0f  /* s: low-battery decision ignores drive transients */
+#define BATT_VALID_MIN      5.0f  /* below this the pack is off/absent (USB power) */
+/* 3S LiPo 11.1 V, 5000 mAh. Resting 12.6 V full, ~11.1 V nominal. */
+#define BATT_ARM_MIN       10.5f  /* 3.5 V/cell: refuse to arm below this     */
+#define BATT_CUTOFF         9.9f  /* 3.3 V/cell sustained: stop driving        */
+#define BATT_TICK_DT        0.005f
+
+static float vbat_fast = BATTERY_V_NOMINAL;
+static float vbat_slow = BATTERY_V_NOMINAL;
+static uint8_t vbat_init = 0;
+static uint8_t vbat_cut = 0;      /* latched until reboot once below BATT_CUTOFF */
+
 #define Vsen 0.3577f
 #define Voffset 1.6337f
 
@@ -63,19 +105,48 @@
  * (tau~=0.03, lambda~=0.03). Bench-test wheels-off first (command a step omega,
  * confirm omega_meas tracks it) before trusting them under balance. */
 #define VEL_LOOP_ENABLE  1
-#define KP_V    1.5f     /* P gain  [V per (rad/s) of speed error]            */
-#define KI_V    15.0f    /* I gain  [V per (rad/s * s)]                       */
+#define KP_V    (1.5f * VOLT_SCALE_2026_12_23)   /* P gain [V per (rad/s) of speed error] */
+#define KI_V    (15.0f * VOLT_SCALE_2026_12_23)  /* I gain [V per (rad/s * s)]            */
 #define VEL_LOOP_DT  0.005f  /* inner-loop period (s) = 200 Hz observer tick  */
 #define VI_MAX  12.0f    /* integral-term clamp (V): anti-windup              */
 #define VIN_MAX 12.0f    /* terminal-voltage clamp (V) ~ battery              */
 
-static float vel_integ = 0.0f;   /* PI integrator state (volts) */
+static float vel_integ   = 0.0f;   /* wheel A PI integrator state (volts) */
+static float vel_integ_B = 0.0f;   /* wheel B PI integrator state (volts) */
 
-/* Clear the inner-loop integrator. Call at the start of each balance attempt
+/* Heading hold (2026-12-23). Until now one PI loop ran on encoder A and the
+ * same voltage went to both motors, so wheel B was open-loop: it ran ~8-11%
+ * faster than A (runs 4-4, 4-5) and the robot turned. Each wheel now has its
+ * own PI loop, and the wheel-angle difference (A - B, in wheel rad; 0 at the
+ * last encoder reset) is held at heading_ref by splitting the speed command:
+ *     d = HEAD_KP * ((phiA - phiB) - heading_ref),  |d| <= HEAD_DMAX
+ *     omega_A = omega - d,   omega_B = omega + d
+ * The speed loops have integral action, so P on the angle difference settles
+ * with no steady error; time constant 1/(2*HEAD_KP) = 0.25 s. Turning later =
+ * moving heading_ref (wheel rad of A-B; robot yaw = r*(A-B)/track). */
+#define HEAD_KP     (2.0f)    /* rad/s of speed split per rad of A-B difference */
+#define HEAD_DMAX   (1.0f)    /* rad/s max split (keeps balance headroom)       */
+#define ENC_B_SIGN_M (-1.0f)  /* encoder B is mirror-mounted (as in observer.c) */
+static float heading_ref = 0.0f;
+extern int32_t enc_A_count;   /* defined below; updated by the encoder ISRs */
+extern int32_t enc_B_count;
+
+void motor_set_heading_ref(float ref) { heading_ref = ref; }
+
+float motor_heading_error(void)
+{
+    float dA = 2.0f * (float)M_PI * (float)enc_A_count / REV_COUNT;
+    float dB = ENC_B_SIGN_M * 2.0f * (float)M_PI * (float)enc_B_count / REV_COUNT;
+    return (dA - dB) - heading_ref;
+}
+
+/* Clear the inner-loop integrators. Call at the start of each balance attempt
  * (see observer_task.c) so wind-up from one attempt cannot carry into the next. */
 void motor_vel_loop_reset(void)
 {
-    vel_integ = 0.0f;
+    vel_integ   = 0.0f;
+    vel_integ_B = 0.0f;
+    heading_ref = 0.0f;
 }
 
 static TIM_HandleTypeDef _htim3;
@@ -204,9 +275,8 @@ void motor_B_run(int speed)
  * (The old scale 255/Vbatt was 2x too large and saturated at half voltage.) */
 static float motor_duty_from_voltage(float voltage)
 {
-    float vbat;
-    { float c1,c2,torq; motor_poll_ADC(&c1,&c2,&vbat,&torq); }
-    if (vbat < 1.0f) vbat = BATTERY_V_NOMINAL;   /* guard bad battery reading */
+    float vbat = vbat_fast;
+    if (vbat < BATT_VALID_MIN) vbat = BATTERY_V_NOMINAL;   /* no pack: nominal */
     float duty = voltage * (127.5f / vbat);
     if (duty >  127.0f) duty =  127.0f;
     if (duty < -127.0f) duty = -127.0f;
@@ -227,7 +297,9 @@ void motor_B_apply_voltage(float voltage)
     __HAL_TIM_SET_COMPARE(&_htim3, TIM_CHANNEL_4, (uint32_t)(127.0f - duty));
 }
 
-void motor_apply_speed(float omega)
+/* One wheel: back-EMF + PI + friction feed-forward, anti-windup, clamp.
+ * Returns the terminal voltage to apply. */
+static float wheel_speed_loop(float omega, float meas, float *integ)
 {
     /* Commanded wheel angular velocity -> motor terminal voltage.
      *
@@ -248,10 +320,10 @@ void motor_apply_speed(float omega)
      * refreshed by update_speed() at the top of the same 200 Hz tick, so it is
      * the speed produced by last tick's voltage -- a clean one-sample-delayed
      * discrete feedback measurement. */
-    float err = omega - observer_speed;
+    float err = omega - meas;
 
     float Vp     = KP_V * err;
-    float integ_next = vel_integ + KI_V * err * VEL_LOOP_DT;
+    float integ_next = *integ + KI_V * err * VEL_LOOP_DT;
     if (integ_next >  VI_MAX) integ_next =  VI_MAX;   /* clamp integral term */
     if (integ_next < -VI_MAX) integ_next = -VI_MAX;
 
@@ -269,16 +341,28 @@ void motor_apply_speed(float omega)
      * value when the terminal voltage is not saturated, or when integrating
      * would pull Vin back out of saturation. Stops the integrator winding up
      * while the drive is pinned at the rail. */
-    if (Vin > VIN_MAX)       { if (err < 0.0f) vel_integ = integ_next; }
-    else if (Vin < -VIN_MAX) { if (err > 0.0f) vel_integ = integ_next; }
-    else                     { vel_integ = integ_next; }
+    if (Vin > VIN_MAX)       { if (err < 0.0f) *integ = integ_next; }
+    else if (Vin < -VIN_MAX) { if (err > 0.0f) *integ = integ_next; }
+    else                     { *integ = integ_next; }
 
     if (Vin >  VIN_MAX) Vin =  VIN_MAX;
     if (Vin < -VIN_MAX) Vin = -VIN_MAX;
+#else
+    (void)meas; (void)integ;
 #endif
+    return Vin;
+}
 
-    motor_A_apply_voltage(Vin);
-    motor_B_apply_voltage(Vin);
+/* Commanded forward wheel speed (rad/s) -> both motors, each on its own
+ * encoder, with the heading-hold split (see HEAD_KP above). */
+void motor_apply_speed(float omega)
+{
+    float d = HEAD_KP * motor_heading_error();
+    if (d >  HEAD_DMAX) d =  HEAD_DMAX;
+    if (d < -HEAD_DMAX) d = -HEAD_DMAX;
+
+    motor_A_apply_voltage(wheel_speed_loop(omega - d, observer_speed,   &vel_integ));
+    motor_B_apply_voltage(wheel_speed_loop(omega + d, observer_speed_B, &vel_integ_B));
 }
 
 void motor_encoder_init(void)
@@ -342,8 +426,8 @@ void motor_current_init(void)
     GPIO_InitStructure.Speed = GPIO_SPEED_FREQ_HIGH;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-    GPIO_InitStructure.Pin = GPIO_PIN_4;
-    HAL_GPIO_Init(GPIOC, &GPIO_InitStructure);
+    GPIO_InitStructure.Pin = GPIO_PIN_4;      /* PA4 = BMS battery divider */
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStructure);
 
 
 
@@ -375,8 +459,8 @@ void motor_current_init(void)
     sConfigADC.Channel = ADC_CHANNEL_1;
     sConfigADC.Rank = 2;
     HAL_ADC_ConfigChannel(&hadc1, &sConfigADC);
-    /* TODO: Configure the ADC channel 14. Note: this should be sequence rank 3 */
-    sConfigADC.Channel = ADC_CHANNEL_14;
+    /* Battery divider on PA4 = channel 4 (was channel 14 = PC4, unconnected) */
+    sConfigADC.Channel = ADC_CHANNEL_4;
     sConfigADC.Rank = 3;
     HAL_ADC_ConfigChannel(&hadc1, &sConfigADC);
     /* TODO: Configure the ADC channel . Note: this should be sequence rank 4 */
@@ -385,6 +469,47 @@ void motor_current_init(void)
     HAL_ADC_ConfigChannel(&hadc1, &sConfigADC);
     
     HAL_ADC_MspInit(&hadc1);
+
+    motor_battery_update();   /* seed the filters with a real reading */
+}
+
+/* One battery conversion (PA4, ch 4) -> volts at the battery terminals. */
+static float motor_battery_read(void)
+{
+    sConfigADC.Channel = ADC_CHANNEL_4;
+    sConfigADC.Rank = 1;
+    sConfigADC.SamplingTime = ADC_SAMPLETIME_480CYCLES;
+    sConfigADC.Offset = 0;
+    HAL_ADC_ConfigChannel(&hadc1, &sConfigADC);
+    HAL_ADC_Start(&hadc1);
+    HAL_ADC_PollForConversion(&hadc1, 255);
+    uint32_t raw = HAL_ADC_GetValue(&hadc1);
+    HAL_ADC_Stop(&hadc1);
+    float v = (V_ADC_max * (float)raw / 4095.0f) * ((BATT_R_TOP + BATT_R_BOT) / BATT_R_BOT);
+    return (v > 1.0f) ? v + BATT_V_D2 : v;   /* no diode drop if nothing is there */
+}
+
+/* Call once per 200 Hz tick (observer_timer_callback). */
+void motor_battery_update(void)
+{
+    float v = motor_battery_read();
+    if (!vbat_init) { vbat_fast = vbat_slow = v; vbat_init = 1; }
+    vbat_fast += (BATT_TICK_DT / BATT_TAU_FAST) * (v - vbat_fast);
+    vbat_slow += (BATT_TICK_DT / BATT_TAU_SLOW) * (v - vbat_slow);
+    if (vbat_slow > BATT_VALID_MIN && vbat_slow < BATT_CUTOFF) vbat_cut = 1;
+}
+
+float motor_battery_voltage(void) { return vbat_slow; }
+
+/* 0 = OK; 1 = too low to arm (below 3.5 V/cell); 2 = cut off (latched until
+   reboot: below 3.3 V/cell sustained). A pack below BATT_VALID_MIN counts as
+   absent (bench/USB power) and never blocks, so the board can still be
+   debugged without a battery -- the motors cannot turn then anyway. */
+int motor_battery_state(void)
+{
+    if (vbat_cut) return 2;
+    if (vbat_slow > BATT_VALID_MIN && vbat_slow < BATT_ARM_MIN) return 1;
+    return 0;
 }
 
 void motor_poll_ADC(float *CURR_1, float *CURR_2, float *BATTERY_V, float *TORQUE)
@@ -417,14 +542,9 @@ void motor_poll_ADC(float *CURR_1, float *CURR_2, float *BATTERY_V, float *TORQU
     HAL_ADC_Stop(&hadc1);
 
 
-    sConfigADC.Channel = ADC_CHANNEL_14;
-    HAL_ADC_ConfigChannel(&hadc1, &sConfigADC);
-    HAL_ADC_Start(&hadc1);
-    HAL_ADC_PollForConversion(&hadc1, 255);
-    BATTERY_ADC = HAL_ADC_GetValue(&hadc1);
-    /*  Compute the 4-20mA current */
-    V_BATTERY = (V_ADC_max*(float)BATTERY_ADC/4095.0f) * (10.0f + 3.9f/3.9f);
-    HAL_ADC_Stop(&hadc1);
+    /* Battery: the filtered value from motor_battery_update(). Not converted
+       here, so only the 200 Hz tick touches the battery channel. */
+    V_BATTERY = vbat_slow;
 
 
     sConfigADC.Channel = ADC_CHANNEL_5;

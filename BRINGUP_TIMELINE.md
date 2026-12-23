@@ -357,6 +357,67 @@ real robot balancing.
 
 ---
 
+## Session 4 — 2026-12-23: limit-cycle analysis and housekeeping (offline)
+
+No hardware runs. Started on the README §8.9 to-do list.
+
+- **Limit cycle: gearbox backlash is the leading suspect, not friction.** Analysis is in
+  [`analysis/limit_cycle_backlash.py`](analysis/limit_cycle_backlash.py), run on the first
+  590 rows of the 250 s trace (before the push).
+  - The logged command obeys the firmware law (residual 0.5 vs 14.6 rad/s² rms). The
+    actuator fits τ ≈ 10 ms plus one sample.
+  - At the cycle frequency (0.71 s), the tilt-per-wheel-speed is 0.56× the model with
+    −26° of extra phase.
+  - A nonlinear simulation with friction, stiction and quantization does not oscillate.
+    With backlash of half-width about 0.08 rad at the wheel, it matches the gain, phase,
+    period and amplitude.
+  - On that model, fading or lowering `V_FRICTION` makes it worse, and backlash
+    inversion cuts it about 5×.
+  - **Needs confirming:** measure the wheel's free play against the encoder.
+- **Housekeeping (built, not flashed):** `getRotation` prints its `int32_t` counts
+  correctly; `observer_speed_B` is sign-corrected (`ENC_B_SIGN`); the RAM log is
+  scaled int16 (RAM 88.7% → 74.9%, dump format unchanged).
+
+### 4.1 Battery sense was reading a floating pin (2026-12-23, hardware connected)
+
+- Adding the low-battery cutoff showed `getADC` reading 19.6–22.9 V from a 3S pack. The
+  KiCad netlist puts the divider (R1 10k / R2 3.8k, node BMS) on **PA4**. The firmware read
+  ADC ch 14 = **PC4** (GPIO8, not connected), with the scale written `10 + 3.9/3.9` = 11.
+  Every other Nucleo pin matches the netlist.
+- `motor_duty_from_voltage()` divides by this reading, so since bring-up the motors have
+  had about 12.38/21.2 = 0.58× the commanded volts, with about 8% gain noise per sample.
+  `K_w` 1.38 and `V_FRICTION` 2.9 were measured in those units.
+- Fixed: PA4, ratio 13.8/3.8 plus 0.4 V for D2, one conversion per tick, filtered
+  (τ 20 ms for duty, 2 s for the low-battery logic). Real reading 12.38 V, steady to 1 mV.
+  The volt constants were scaled by 0.584 to keep the tuned behaviour. A finer
+  `MOTOR_CHAR_TEST` is ready for re-measuring them.
+- MATLAB `design_accel_input_LQR.m` was run, and it reproduces the firmware gains.
+- Backlash hand test: about 3 mm of free play at the tread (0.044 rad), of which the
+  encoder sees 0.006 rad. In the model that gives the cycle's shape but only about ⅕ of
+  its size.
+- Balance run (14:11, battery fix): 71 s until tipped by hand. The limit cycle is
+  unchanged. (The tip-over θ̇ steps were first misread as backlash jolts.) The model says
+  U_MAX 6 survives ≤0.75 rad/s kicks and 10 survives ≤1.3.
+- The IMU I²C init hung at boot once (14:22), and an SWD reset cleared it. A PCB-only
+  power-cycle does not reset the Nucleo, because USB keeps it powered.
+- Motor re-measured in real volts (14:33): V = 0.848·ω + 1.87; set in `motor.c`.
+- Balance run (14:39, measured `K_w`): 62 s until tipped by hand. The mean θ had drifted to
+  +0.049 with ∫φ at its clamp. The battery had been refitted (it is friction-held), so the
+  centre of mass moved.
+- `IMU_THETA_OFFSET` re-trimmed −0.1791 → −0.1301. The IMU init hung again after the flash,
+  and an SWD reset cleared it (2 of 3 recent boots after a flash). Balance run (16:02):
+  **207 s** until tipped by hand, mean θ +0.006, φ held near its start, sway unchanged.
+- `U_MAX` 6 → 9, and the IMU init moved into the observer thread (the HAL tick only runs
+  under the scheduler, so the I²C timeouts never expired in `main()`). Push test (16:19):
+  three forward pushes up to θ̇ 1.28 rad/s all recovered. After the third, the robot rolled
+  ~53 cm; the position terms then drove it back at the −9 rad/s limit while it leaned back,
+  and it fell backwards on the return. The position loop needs its own speed limit.
+- Moving-target position loop (sim: `analysis/moving_target_sim.py`). Run (16:46): 103 s,
+  came back to its start after a push; mean θ −0.030 (battery shifts slightly in its mount).
+  Wheel B was open-loop (one PI on encoder A, same volts to both) and ran 8–11% fast, so the
+  robot turned. Per-wheel PI loops + heading hold (`motor.c`), verified wheels-off (17:01),
+  then on the floor (17:07): 45 s, no visible turning, A−B within ±0.016 rad through a push.
+
 ## All balance attempts at a glance
 
 | # | When | Controller | Hands-off result | What it taught |
@@ -372,6 +433,12 @@ real robot balancing.
 | 3-3/3-4 | 12-22 16:40 | accel-input v1, complementary filter, frozen gyro bias | growing 1 s oscillation, ~1 s hands-off | measured c ≈ 0.18 (design assumed 0.42) |
 | 3-5 | 12-22 16:52 | accel-input v2 | 4.7 s (log cut motors) | it works |
 | 3-6 | 12-22 16:55 | accel-input v2, ring log | **250 s** | small limit cycle remains |
+| 4-1 | 12-23 14:11 | + battery-sense fix (real volts) | 71 s, tipped by hand | limit cycle unchanged |
+| 4-2 | 12-23 14:39 | + measured K_w / V_FRICTION | 62 s, tipped by hand | battery refit moved the balance point |
+| 4-3 | 12-23 16:02 | + IMU offset re-trim | **207 s**, tipped by hand | drift fixed; sway unchanged |
+| 4-4 | 12-23 16:19 | + U_MAX 9, push test | 10 s, 3 pushes recovered; fell on the run-back | position terms saturate the wheels |
+| 4-5 | 12-23 16:46 | + moving target | 103 s, returned after a push; tipped by hand | run-back fixed; wheel B open-loop → turning |
+| 4-6 | 12-23 17:07 | + per-wheel PI, heading hold | 45 s, tipped by hand; no turning | heading hold works |
 
 ## Working method that emerged
 

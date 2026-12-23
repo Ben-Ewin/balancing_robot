@@ -20,8 +20,14 @@ volatile uint32_t IMU_reinit_count = 0;
    2026-12-22: IMU re-mounted rigidly (glued; it could flex ~7 deg on its header
    pins). Stationary test (DIAG_TEST 1) with the chassis verified vertical read
    theta = +0.0269 rad (std 0.0009) with the old -0.206 (repeat after re-placing: +0.0272), so the offset becomes
-   -0.206 + 0.0269 = -0.1791. Re-check if the IMU is ever disturbed. */
-#define IMU_THETA_OFFSET (-0.1791)
+   -0.206 + 0.0269 = -0.1791. Re-check if the IMU is ever disturbed.
+   2026-12-23: the battery (held by friction, adjustable by a few mm) was removed
+   and refitted, which moved the balance point: mean theta while balancing was
+   +0.049 rad (logs/2026-12-23_1439_..._62s.txt; the integral of phi sat at its
+   clamp). Trimmed to the BALANCE point, not the vertical chassis:
+   -0.1791 + 0.0490 = -0.1301. Re-trim (mean theta of a balance log) whenever the
+   battery is reseated, unless its position is made repeatable. */
+#define IMU_THETA_OFFSET (-0.1301)
 
 /* Variable declarations */
 TM_MPU6050_t IMU_datastruct;
@@ -71,15 +77,18 @@ static void IMU_i2c_bus_recovery(void)
 }
 
 /* Function defintions */
-void IMU_init(void)
+/* Returns 0 if the IMU answered and was configured, else the TM_MPU6050 error code.
+   Call it from a thread (after osKernelStart): the HAL tick only advances in the
+   FreeRTOS SysTick, so before the scheduler runs the I2C timeouts never expire and
+   a missed ACK hangs forever (seen 2026-12-23 after flashing). */
+int IMU_init(void)
 {
     /* Clear any latched I2C bus before talking to the IMU (recovers from a
-       fall/brownout that left SDA stuck low; otherwise this call hangs forever). */
+       fall/brownout or a reset mid-transfer that left SDA stuck low). */
     IMU_i2c_bus_recovery();
 
     /* Initialise IMU with AD0 LOW, accelleration sensitivity +-4g, gyroscope +-250 deg/s */
-    TM_MPU6050_Init(&IMU_datastruct, TM_MPU6050_Device_0, TM_MPU6050_Accelerometer_4G, TM_MPU6050_Gyroscope_250s);
-
+    return (int)TM_MPU6050_Init(&IMU_datastruct, TM_MPU6050_Device_0, TM_MPU6050_Accelerometer_4G, TM_MPU6050_Gyroscope_250s);
 }
 
 void IMU_read(void)

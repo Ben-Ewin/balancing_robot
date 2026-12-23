@@ -19,6 +19,7 @@ void ctrl_set_omega(float w);   /* measured wheel speed (rad/s) */
 float getControl(void);
 
 float getIntegrator(void);
+float getTargetPhi(void);   /* moving target position (rad) */
 
 void ctrl_update(void);
 

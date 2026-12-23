@@ -57,7 +57,7 @@ static CMD_T cmd_table[] =
     {motor_set_velocity             , "setVelocity" , "[w]"                       , "Sets a desired velocity to motors"        } ,
     {motor_get_velocity             , "getVelocity" , ""                          , "Gets a velocity from motors"              } ,
     {motor_get_torque               , "getTorque"   , "[V]"                       , "Gets a torque from rig"                   } ,
-    {motor_get_rotation             , "getRotation" , ""                          , "Gets wheel rotation in rad/s"             } ,
+    {motor_get_rotation             , "getRotation" , ""                          , "Gets encoder counts + wheel angle (rad)"  } ,
     {observer_get_xhat              , "getXhat"     , ""                          , "Gets the estimated states from observer"  } ,
     {logging_start                  , "getLog"      , ""                          , "Logs to the serial monitor"               } ,
     {imu_logging_start              , "IMU_Log"     , ""                          , "Logs IMU data to the serial monitor"      } ,
@@ -130,11 +130,14 @@ void motor_get_rotation(int argc, char *argv[])
     int32_t enc_a = motor_encoder_getValue_A();
     int32_t enc_b = motor_encoder_getValue_B();
 
-    float rotation_a = (enc_a/REV_COUNT) * 2 * M_PI;
-    float rotation_b = (enc_b/REV_COUNT) * 2 * M_PI;
+    float rotation_a = ((float)enc_a/REV_COUNT) * 2 * M_PI;
+    float rotation_b = ((float)enc_b/REV_COUNT) * 2 * M_PI;
 
-    /* Print values to the serial terminal */
-    printf("Enc A: %f, Enc B: %f, Rotation A: %f, Rotation B: %f\n", enc_a, enc_b, rotation_a, rotation_b);
+    /* Print values to the serial terminal. Counts are int32_t (printing them
+       with %f gave garbage). Raw counts: encoder B is mirror-mounted, so its
+       count and rotation run opposite to A for the same wheel motion. */
+    printf("Enc A: %ld, Enc B: %ld, Rotation A: %.4f rad, Rotation B: %.4f rad (B mirror-signed)\n",
+           (long)enc_a, (long)enc_b, (double)rotation_a, (double)rotation_b);
 }
 
 

@@ -2,6 +2,7 @@
 #include "observer.h"
 #include "controller.h"
 #include <stdint.h>
+#include <math.h>
 #include "stm32f4xx_hal.h"
 #include "cmsis_os2.h"
 #include "uart.h"
@@ -98,15 +99,37 @@ enum { LOG_IDLE = 0, LOG_RUN, LOG_DUMP };
 static volatile uint8_t _log_state = LOG_IDLE;
 static uint32_t _log_n = 0;
 static uint32_t _arm_count = 0;  /* consecutive upright+still ticks while idle */
-static float _log_theta[LOG_N];
-static float _log_thetadot[LOG_N];
-static float _log_u[LOG_N];        /* u = commanded wheel speed omega_cmd (rad/s) */
-static float _log_phi[LOG_N];
-static float _log_wmeasA[LOG_N];   /* measured wheel A speed (rad/s) */
-static float _log_wmeasB[LOG_N];   /* measured wheel B speed (rad/s) */
-static float _log_acc[LOG_N];      /* raw accelerometer tilt angle (rad), KF input */
-static float _log_gyro[LOG_N];     /* raw gyro rate (rad/s), KF input              */
-static float _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)       */
+/* Log storage is int16 (half the RAM of float: 18 kB instead of 36 kB).
+   Each column is stored as round(value / scale) and saturates at +/-32767;
+   the dump multiplies back, so the printed format is unchanged.
+     angle columns  1e-4 rad   (+/-3.27 rad, covers atan2's +/-pi)
+     theta_kf       2e-4 rad   (+/-6.55; the old KF diverged to ~4 rad once)
+     rate columns   2e-4 rad/s (+/-6.55; gyro full scale is 4.36 rad/s)
+     ucmd           3e-4 rad/s (+/-9.83; U_MAX is 9)
+     phi            one encoder count, 2*pi/1974 rad   (lossless, +/-104 rad)
+     wmeasA/B       one count per 5 ms tick, 0.6366 rad/s (lossless) */
+#define LS_ANG   1.0e-4f
+#define LS_RATE  2.0e-4f
+#define LS_U     3.0e-4f
+#define LS_PHI   (6.28318531f / 1974.0f)
+#define LS_W     (6.28318531f / 1974.0f / 0.005f)
+static int16_t log_pack(float v, float scale)
+{
+    float q = v / scale;
+    if (q >  32767.0f) return  32767;
+    if (q < -32767.0f) return -32767;
+    return (int16_t)lrintf(q);
+}
+#define LOG_UNPACK(arr, i, scale) ((double)((float)(arr)[i] * (scale)))
+static int16_t _log_theta[LOG_N];
+static int16_t _log_thetadot[LOG_N];
+static int16_t _log_u[LOG_N];        /* u = commanded wheel speed omega_cmd (rad/s) */
+static int16_t _log_phi[LOG_N];
+static int16_t _log_wmeasA[LOG_N];   /* measured wheel A speed (rad/s) */
+static int16_t _log_wmeasB[LOG_N];   /* measured wheel B speed (rad/s), sign-corrected */
+static int16_t _log_acc[LOG_N];      /* raw accelerometer tilt angle (rad), KF input */
+static int16_t _log_gyro[LOG_N];     /* raw gyro rate (rad/s), KF input              */
+static int16_t _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)       */
 static uint32_t _log_tick = 0;     /* ticks since recording started (200 Hz)       */
 static uint8_t  _log_rate = 200;   /* samples/s actually recorded (for the header) */
 #if DIAG_TEST
@@ -156,6 +179,14 @@ void observer_task_update(void *arg)
 {
     UNUSED(arg);
 
+    /* Bring up the IMU here, not in main(): the HAL tick needs the scheduler, so
+       the I2C timeouts only work from a thread. Retry until it answers. */
+    for (uint32_t tries = 1; IMU_init() != 0; tries++)
+    {
+        printf("IMU not responding (try %lu), retrying\n", (unsigned long)tries);
+        osDelay(500);
+    }
+
     HAL_tick = HAL_GetTick();
 
     /* Run update step at 200 Hz (5 ms) -- matches the MATLAB KF/LQR design. */
@@ -170,8 +201,20 @@ void observer_task_update(void *arg)
     {
         if (gyro_bias_valid && !bias_reported)
         {
-            printf("GYRO_BIAS %.5f rad/s (ready to arm)\n", (double)gyro_bias);
+            printf("GYRO_BIAS %.5f rad/s (ready to arm)  battery %.2f V\n",
+                   (double)gyro_bias, (double)motor_battery_voltage());
             bias_reported = 1;
+        }
+        {   /* report low-battery transitions once each */
+            static int batt_reported = 0;
+            int bs = motor_battery_state();
+            if (bs > batt_reported)
+            {
+                printf(bs == 2 ? "BATTERY CUTOFF %.2f V: drive disabled until reboot\n"
+                               : "BATTERY LOW %.2f V: will not arm (charge the pack)\n",
+                       (double)motor_battery_voltage());
+                batt_reported = bs;
+            }
         }
         /* After a recorded attempt has ended, dump the RAM log over UART.
            Runs here (not in the timer callback) so the long printf does not
@@ -180,17 +223,19 @@ void observer_task_update(void *arg)
         {
             uint32_t cnt   = (_log_n < LOG_N) ? _log_n : LOG_N;   /* samples held  */
             uint32_t first = _log_n - cnt;                        /* oldest sample */
-            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf gbias=%.5f\n",
+            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf gbias=%.5f batt=%.2f\n",
                    (unsigned)_log_rate, (unsigned long)cnt, (unsigned long)_log_n,
-                   (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias);
+                   (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias,
+                   (double)motor_battery_voltage());
             for (uint32_t k = first; k < _log_n; k++)
             {
                 uint32_t i = k % LOG_N;
                 printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
-                       (double)_log_theta[i], (double)_log_thetadot[i],
-                       (double)_log_u[i], (double)_log_phi[i],
-                       (double)_log_wmeasA[i], (double)_log_wmeasB[i],
-                       (double)_log_acc[i], (double)_log_gyro[i], (double)_log_thkf[i]);
+                       LOG_UNPACK(_log_theta, i, LS_ANG), LOG_UNPACK(_log_thetadot, i, LS_RATE),
+                       LOG_UNPACK(_log_u, i, LS_U), LOG_UNPACK(_log_phi, i, LS_PHI),
+                       LOG_UNPACK(_log_wmeasA, i, LS_W), LOG_UNPACK(_log_wmeasB, i, LS_W),
+                       LOG_UNPACK(_log_acc, i, LS_ANG), LOG_UNPACK(_log_gyro, i, LS_RATE),
+                       LOG_UNPACK(_log_thkf, i, LS_RATE));
             }
             printf("LOG_END\n");
             _log_state = LOG_IDLE;   /* ready to capture the next attempt */
@@ -234,6 +279,7 @@ void observer_timer_callback(void *arg)
     if (++_ka_div >= 40) { _ka_div = 0; IMU_keepalive(); }
 
     update_speed();
+    motor_battery_update();   /* filtered pack voltage + low-battery state */
 
     int32_t enc_count_A = motor_encoder_getValue_A();
     get_phi((float)enc_count_A, &phi);
@@ -245,15 +291,18 @@ void observer_timer_callback(void *arg)
            level holds ~1 s -- long enough to read a clean steady-state wheel
            speed and the rise (tau) for the inner-loop PI tuning. Wheels must be
            free to spin. */
+        /* 2026-12-23: finer staircase (real volts since the battery fix):
+           0.5 s settle, then 1 s at each of 1,2,3,4,6,8,10,12 V, then the same
+           levels back down (friction hysteresis), then 0. One wheel-speed
+           reading per level is the mean of its last 0.5 s. */
+        static const float lv[] = { 1, 2, 3, 4, 6, 8, 10, 12, 10, 8, 6, 4, 3, 2, 1 };
         static uint32_t n = 0;
-        float V;
-        if      (n <  100) V =  0.0f;  /* 0.0-0.5 s  settle                 */
-        else if (n <  300) V =  4.0f;  /* 0.5-1.5 s                         */
-        else if (n <  400) V =  0.0f;  /* 1.5-2.0 s  coast down             */
-        else if (n <  600) V =  8.0f;  /* 2.0-3.0 s                         */
-        else if (n <  700) V =  0.0f;  /* 3.0-3.5 s                         */
-        else if (n <  940) V = 12.0f;  /* 3.5-4.7 s  full voltage           */
-        else               V =  0.0f;  /* stop                              */
+        float V = 0.0f;
+        if (n >= 100U)
+        {
+            uint32_t idx = (n - 100U) / 200U;
+            if (idx < sizeof(lv) / sizeof(lv[0])) V = lv[idx];
+        }
         motor_A_apply_voltage(V);
         motor_B_apply_voltage(V);
         if ((n & 1) == 0)
@@ -275,18 +324,34 @@ void observer_timer_callback(void *arg)
            vs measured speeds wA/wB so you can see tracking (wc vs wA) and any
            wheel mismatch (wA vs wB). Set back to 0 for normal balancing. */
         static uint32_t n = 0;
+        if (n == 0)
+        {   /* heading and speed loops start from zero (2026-12-23 per-wheel test) */
+            motor_encoder_reset();
+            observer_speed_reset();
+            motor_vel_loop_reset();
+        }
         float wc;
-        if      (n < 100) wc =  0.0f;   /* 0.0-0.5 s  settle                 */
-        else if (n < 300) wc =  1.0f;   /* 0.5-1.5 s  small step             */
-        else if (n < 500) wc =  3.0f;   /* 1.5-2.5 s                         */
-        else if (n < 700) wc =  5.0f;   /* 2.5-3.5 s  near top speed         */
-        else if (n < 900) wc = -3.0f;   /* 3.5-4.5 s  reverse                */
+        if      (n <  100) wc =  0.0f;   /* 0.0-0.5 s  settle                 */
+        else if (n <  300) wc =  1.0f;   /* 0.5-1.5 s  small step             */
+        else if (n <  500) wc =  3.0f;   /* 1.5-2.5 s                         */
+        else if (n <  700) wc =  5.0f;   /* 2.5-3.5 s                         */
+        else if (n <  900) wc =  8.0f;   /* 3.5-4.5 s  near U_MAX 9           */
+        else if (n < 1100) wc = -3.0f;   /* 4.5-5.5 s  reverse                */
         else              wc =  0.0f;   /* stop                              */
-        motor_apply_speed(wc);
-        if ((n % 4) == 0)               /* print at 50 Hz (keep UART load low) */
-            printf("n:%lu wc:%.2f wA:%.3f wB:%.3f\n",
-                   (unsigned long)n, (double)wc,
-                   (double)observer_speed, (double)observer_speed_B);
+        if (n < 1300)
+        {
+            motor_apply_speed(wc);
+            if ((n % 4) == 0)            /* print at 50 Hz (keep UART load low) */
+                printf("n:%lu wc:%.2f wA:%.3f wB:%.3f hd:%.4f\n",
+                       (unsigned long)n, (double)wc,
+                       (double)observer_speed, (double)observer_speed_B,
+                       (double)motor_heading_error());
+        }
+        else
+        {
+            motor_A_apply_voltage(0.0f);   /* test over: drive off */
+            motor_B_apply_voltage(0.0f);
+        }
         n++;
         HAL_tick = HAL_tick_new;
         return;
@@ -325,11 +390,12 @@ void observer_timer_callback(void *arg)
         if (ctrl_armed && gyro_bias_valid && !_diag_done &&
             state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
 #elif DIAG_TEST == 2
-        if (ctrl_armed && gyro_bias_valid && !_diag_done &&
+        if (ctrl_armed && gyro_bias_valid && !_diag_done && motor_battery_state() == 0 &&
             state[1] > -LOG_START_TH && state[1] < LOG_START_TH &&
             state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
 #else
-        if (ctrl_armed && gyro_bias_valid &&
+        /* also refuses to arm with a low pack (motor_battery_state, motor.c) */
+        if (ctrl_armed && gyro_bias_valid && motor_battery_state() == 0 &&
             state[1] > -LOG_START_TH && state[1] < LOG_START_TH &&
             state[2] > -ARM_RATE_TH  && state[2] < ARM_RATE_TH)
 #endif
@@ -370,19 +436,20 @@ void observer_timer_callback(void *arg)
         if ((LOG_RING || _log_n < LOG_N) && (DIAG_TEST != 1 || (_log_tick & 1U) == 0U))
         {
             uint32_t j = _log_n % LOG_N;   /* == _log_n in the linear modes */
-            _log_acc[j]      = yi[0];
-            _log_gyro[j]     = yi[1];
-            _log_thkf[j]     = theta_kf;
-            _log_theta[j]    = state[1];
-            _log_thetadot[j] = state[2];
-            _log_u[j]        = u;                 /* omega_cmd */
-            _log_phi[j]      = phi;
-            _log_wmeasA[j]   = observer_speed;    /* omega_meas, wheel A */
-            _log_wmeasB[j]   = observer_speed_B;  /* omega_meas, wheel B */
+            _log_acc[j]      = log_pack(yi[0], LS_ANG);
+            _log_gyro[j]     = log_pack(yi[1], LS_RATE);
+            _log_thkf[j]     = log_pack(theta_kf, LS_RATE);  /* old KF can run to ~4 rad */
+            _log_theta[j]    = log_pack(state[1], LS_ANG);
+            _log_thetadot[j] = log_pack(state[2], LS_RATE);
+            _log_u[j]        = log_pack(u, LS_U);                /* omega_cmd */
+            _log_phi[j]      = log_pack(phi, LS_PHI);
+            _log_wmeasA[j]   = log_pack(observer_speed, LS_W);   /* omega_meas, wheel A */
+            _log_wmeasB[j]   = log_pack(observer_speed_B, LS_W); /* omega_meas, wheel B */
             _log_n++;
         }
         _log_tick++;
         if ((!LOG_RING && _log_n >= LOG_N) ||
+            motor_battery_state() == 2 ||   /* 3S pack below 3.3 V/cell: stop */
             (DIAG_TEST != 1 &&   /* stationary test may be propped at any angle */
              (state[1] > LOG_FALL_TH || state[1] < -LOG_FALL_TH)))
         {
