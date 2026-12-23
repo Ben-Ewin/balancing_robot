@@ -15,6 +15,9 @@ float motor_heading_error(void);          /* (phiA - phiB) - heading_ref (rad) *
 void  motor_heading_gyro_update(float yaw_rate);  /* call each driven tick, rad/s */
 float motor_heading_psi(void);            /* gyro yaw since arming (rad, left +) */
 float motor_heading_enc_yaw(void);        /* yaw implied by the encoders (rad)   */
+void  motor_set_turn_rate(float r);       /* commanded yaw rate (rad/s, left +)  */
+#define WHEEL_R  (0.03425f)   /* m, wheel radius (68.5 mm diameter, measured)      */
+#define TRACK_W  (0.230f)     /* m, tyre centre to tyre centre (measured)          */
 void motor_encoder_init(void);
 void motor_current_init(void);
 void motor_poll_ADC(float *CURR_1, float *CURR_2, float *BATTERY_V, float *TORQUE);

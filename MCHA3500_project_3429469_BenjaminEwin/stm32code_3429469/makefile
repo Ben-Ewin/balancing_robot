@@ -52,7 +52,9 @@ SRC_STM = \
 	$(SRCDIR)/IMU.c \
 	$(SRCDIR)/controller.c \
 	$(SRCDIR)/observer.c \
-	$(SRCDIR)/observer_task.c
+	$(SRCDIR)/observer_task.c \
+	$(SRCDIR)/drive.c \
+	$(SRCDIR)/pico_link.c
 
 SRC_MPU6050LIB = \
 	$(MPU6050LIB_ROOT)/tm_stm32_gpio.c \

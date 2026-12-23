@@ -492,6 +492,38 @@ target: `heading_ref` += T·clamp(−K·(W/r)·ψ, ±`HEAD_GYRO_RMAX`), with r =
 W = 230 mm. So ψ decays back to 0 with a time constant of about 1/K = 1 s. Run 4-8: a
 34° twist was undone in about 2 s.
 
+**Drive layer (2026-12-24, `drive.c`, `pico_link.c`; not yet tested on the robot).** Speed
+and turn-rate commands, from either the ST-Link serial console or a Raspberry Pi Pico W
+on USART1. The last command wins. The protocol is the same text on both links:
+
+| Command | Reply | Effect |
+|---|---|---|
+| `drive <v> <turn>` | `ok` | v forward (m/s, ≤ 0.10), turn = yaw rate (rad/s, left +, ≤ 0.8). Lasts 0.5 s: repeat it, or the robot stops |
+| `stop` | `ok` | same as `drive 0 0` |
+| `status` | `status bal= drv= v= turn= src= x= psi= batt=` | x = wheel travel since arming (m), psi = gyro heading (rad) |
+| `ping` (Pico link only) | `pong` | link check |
+
+- **When commands apply:** drive commands are ignored unless the robot is balancing, and
+  for 1 s after it arms, so a command stream already running cannot drive it off the
+  moment it is released.
+- **Speed:** the commanded speed becomes the moving target's desired speed (speed mode in
+  `controller.c`). Acceleration is still limited to `MT_A_REF`, and the target is held at 0
+  while the robot recovers from a push. When the command ends, `ctrl_goal` is set to where
+  the target can stop, so the robot does not roll back to its start.
+- **Turning:** the heading target ψref moves at the commanded rate (ramped at 2 rad/s²).
+  `heading_ref` and the wheel-speed split get a feed-forward using the effective track,
+  0.207 m (0.9 × 230 mm, from the roll test). The gyro loop then corrects ψ to ψref.
+- **Why 0.10 m/s:** [`analysis/drive_sim.py`](analysis/drive_sim.py) shows that cruising
+  costs push margin against a push from behind. From rest the robot survives 0.67 × run
+  4-4's push 3; at 3 rad/s (~0.10 m/s) that falls to 0.45, at 4.5 rad/s to 0.35, and at
+  6 rad/s to 0.24.
+- **Pico link:** USART1 at 38400 8N1. STM32 PA9 (TX, Nucleo CN10-21) goes to Pico GP10,
+  and PA10 (RX, CN10-33) to Pico GP11 (PCB nets GPIO10/GPIO11). GP10/11 are not RP2040
+  UART TX/RX pins, so the Pico runs a PIO UART: [`pico/robot_link.py`](pico/robot_link.py).
+  An example drive script is in [`pico/main.py`](pico/main.py). The Pico link ignores
+  unknown lines without replying, so a loopback or a floating line cannot start an echo
+  loop.
+
 | Gain | Value (v2) | |
 |---|---|---|
 | `KA_PHI` | −2.724801 | wheel angle relative to the chassis (encoder A) |
@@ -621,6 +653,9 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `controller.c` | `KA_PHI, KA_W, KA_TH, KA_THD, KA_Z` | acceleration-input gains. Redesign with `matlab/design_accel_input_LQR.m` |
 | `controller.c` | `U_MAX, Z_MAX, FALL_LIMIT, U_SIGN` | wc clamp (**9** rad/s) / integrator clamp (**40**) / fall cutoff (0.6 rad) / drive sign (+1) |
 | `controller.c` | `MT_E_MAX, MT_V_REF, MT_A_REF, MT_THD_BUSY, MT_W_BUSY, MT_HOLD` | moving target: 2 rad / 1.5 rad/s / 1.5 rad/s² / 0.5 rad/s / 4 rad/s / 0.5 s |
+| `drive.c` | `DRIVE_V_MAX, DRIVE_TURN_MAX, DRIVE_TURN_ACC, DRIVE_TIMEOUT_N, DRIVE_ARM_HOLD_N` | drive limits: 0.10 m/s / 0.8 rad/s / 2 rad/s² / 0.5 s / 1 s |
+| `controller.c` | `MT_V_DRIVE` | speed-mode safety clamp: 3 rad/s of wheel |
+| `pico_link.c` | `PICO_BAUD` | 38400 (USART1, PA9/PA10) |
 | `controller.c` | `BL_B, BL_RATE, BL_HYS` | backlash inversion: **0 = off** (0.015 doubled the sway, run 4-9) / 3 rad/s / 0.05 rad/s |
 | `motor.c` | `HEAD_KP, HEAD_DMAX` | heading hold: 2 (rad/s per rad of A−B) / ±1 rad/s split |
 | `motor.c` | `HEAD_GYRO_ENABLE, HEAD_GYRO_SIGN, HEAD_GYRO_K, HEAD_GYRO_RMAX, WHEEL_R, TRACK_W` | gyro heading: on / +1 (roll test) / 1 /s / 1.5 wheel-rad/s of A−B (13°/s yaw) / 0.03425 m / 0.230 m |
@@ -677,12 +712,21 @@ protocol in §8.6.
    balance point from run to run (mean θ from −0.030 to +0.006 across 2026-12-23) and
    can park ∫φ at its clamp. Fix it mechanically, or at least mark its position. If
    `IMU_THETA_OFFSET` (−0.1301) needs re-trimming afterwards, re-run `DIAG_TEST 1`.
-3. **Driving.** The loops are in place: the moving target goes to `ctrl_goal` at
-   ≤ 1.5 rad/s, and the gyro heading hold returns ψ to its target. Still to do:
-   - add serial commands to set `ctrl_goal` (or a target speed);
-   - add a heading target (`head_psi_ref`) in `motor.c`, in real radians.
+3. **Driving.** The drive layer is built (§8.2, 2026-12-24) but not yet tested on the
+   robot. Next:
+   1. Over the ST-Link serial link, with the robot balancing:
+      - a slow straight drive (`drive 0.05 0`, repeated), then `stop`;
+      - a slow turn (`drive 0 0.5`);
+      - a check that it stops by itself when the commands stop.
+   2. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
+   3. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after a push test while driving.
 
-   Sim: 25 cm (7.2 rad) moves at 5–17 cm/s with ≤ 2 cm overshoot.
+   **Before fitting the Pico:** on the PCB its 3V3 pin (36) is tied to the Nucleo's
+   3.3 V and VSYS (39) is not connected, so the Pico is powered backwards through its own
+   regulator's output. Check the Pico W datasheet's power section before powering it this
+   way. The usual advice is to tie 3V3_EN (37) to GND, or to feed VSYS from 5 V instead
+   and cut the 3V3 link. Also keep GP6 an input: it is wired to PA5, which drives the
+   Nucleo's green LED (the heartbeat).
 4. **Robustness checks.**
    - **Surfaces:** every run so far was on one floor. Try a hard floor, carpet and a
      slight slope.

@@ -176,6 +176,14 @@
 #define BL_B         (0.0f)     /* rad, compensated half-width; 0 = off (see above) */
 #define BL_RATE      (3.0f)     /* rad/s, max extra speed while crossing the gap */
 #define BL_HYS       (0.05f)    /* rad/s, wc must pass +/-this to change side    */
+/* --- Drive speed mode (2026-12-24, drive.c) ---
+ * While on, the target's desired speed is the commanded wheel speed (clamped to
+ * MT_V_DRIVE) instead of the trapezoid to ctrl_goal. When it turns off, ctrl_goal
+ * is set to where the target can stop at MT_A_REF, so it does not snap back. */
+#define MT_V_DRIVE   (3.0f)     /* rad/s, safety clamp (drive.c limits to 0.10 m/s) */
+static volatile uint8_t ctrl_drive_on = 0;
+static volatile float   ctrl_drive_w  = 0.0f;
+static uint8_t ctrl_drive_was_on = 0;
 static int   bl_side  = 0;      /* -1 / 0 (not yet engaged) / +1                 */
 static float bl_owed  = 0.0f;   /* rad of extra motor travel still to deliver    */
 static float bl_paid  = 0.0f;   /* rad delivered since reset (phi correction)    */
@@ -219,10 +227,12 @@ void ctrl_reset(void)
     bl_side = 0;
     bl_owed = 0.0f;
     bl_paid = 0.0f;
+    ctrl_drive_was_on = 0;
 }
 
 float getTargetPhi(void) { return ctrl_pref; }
 float getBacklashPaid(void) { return bl_paid; }
+void  ctrl_set_drive(uint8_t on, float w) { ctrl_drive_w = w; ctrl_drive_on = on; }
 
 void ctrl_set_x1(float x1) { ctrl_x1 = x1; }  /* phi       */
 void ctrl_set_x2(float x2) { ctrl_x2 = x2; }  /* theta     */
@@ -250,8 +260,19 @@ void ctrl_update(void)
     else if (ctrl_busy_t > 0.0f)  ctrl_busy_t -= CTRL_T;
     int busy = ctrl_busy_t > 0.0f;
 
+    uint8_t drive_on = ctrl_drive_on;
+    if (ctrl_drive_was_on && !drive_on)         /* drive ended: stop where we can */
+        ctrl_goal = ctrl_pref + ctrl_wref * fabsf(ctrl_wref) / (2.0f * MT_A_REF);
+    ctrl_drive_was_on = drive_on;
+
     float v_des = 0.0f;
-    if (!busy)
+    if (!busy && drive_on)
+    {
+        v_des = ctrl_drive_w;
+        if (v_des >  MT_V_DRIVE) v_des =  MT_V_DRIVE;
+        if (v_des < -MT_V_DRIVE) v_des = -MT_V_DRIVE;
+    }
+    else if (!busy)
     {
         float d = ctrl_goal - ctrl_pref;
         float v_stop = sqrtf(2.0f * MT_A_REF * fabsf(d));   /* can still stop at the goal */

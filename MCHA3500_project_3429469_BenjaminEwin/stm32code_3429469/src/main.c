@@ -14,6 +14,7 @@
 #include "controller.h"
 #include "observer_task.h"
 #include "observer.h"
+#include "pico_link.h"
 
 static void SystemClock_Config(void);
 static void Error_Handler(void);
@@ -34,6 +35,7 @@ int main(void)
     observer_task_init();
     heartbeat_task_init();
     cmd_task_init();
+    pico_link_init();      /* USART1 <-> Pico W (drive commands) */
 
     // pendulum_init();
     motor_PWM_init();

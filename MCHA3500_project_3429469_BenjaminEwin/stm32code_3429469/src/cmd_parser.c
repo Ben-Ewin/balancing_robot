@@ -12,6 +12,7 @@
 #include "motor.h"
 #include "observer.h"
 #include "IMU.h"
+#include "drive.h"
 
 static float pot_value = 0.0;
 #define REV_COUNT 1974.0f
@@ -32,6 +33,9 @@ typedef struct
 // Forward declaration for built-in commands
 static void _help(int argc, char *argv[]);
 static void _reset(int argc, char *argv[]);
+static void drive_cmd(int argc, char *argv[]);
+static void drive_stop_cmd(int argc, char *argv[]);
+static void drive_status_cmd(int argc, char *argv[]);
 static void motor_set_voltage(int argc, char *argv[]);
 static void motor_set_velocity(int argc, char *argv[]);
 static void motor_get_velocity(int argc, char *argv[]);
@@ -66,6 +70,9 @@ static CMD_T cmd_table[] =
     {print_IMU_data                 , "getIMUData"  , ""                          , "Prints IMU data to the serial monitor"    } ,
     {print_ADC                      , "getADC"      , ""                          , "Prints ADC data to the serial monitor"    } ,
     {_cmd_updateControl             , "getControl"  , "[x1] [x2] [x3]"            , "Gets controller value"                    } ,
+    {drive_cmd                      , "drive"       , "[v m/s] [turn rad/s]"      , "Drive while balancing (repeat < 0.5 s)"   } ,
+    {drive_stop_cmd                 , "stop"        , ""                          , "Stop driving"                             } ,
+    {drive_status_cmd               , "status"      , ""                          , "Drive / balance status"                   } ,
 };
 
 enum {CMD_TABLE_SIZE = sizeof(cmd_table)/sizeof(CMD_T)};
@@ -74,6 +81,30 @@ enum {CMD_MAX_TOKENS = 5};      // Maximum number of tokens to process (command 
 // Command function definitions
 
 static void _print_chip_pinout(void);
+
+void drive_cmd(int argc, char *argv[])
+{
+    if (argc != 3) { printf("usage: drive <v m/s> <turn rad/s>\n"); return; }
+    drive_command(strtof(argv[1], NULL), strtof(argv[2], NULL), DRIVE_SRC_SERIAL);
+    printf("ok\n");
+}
+
+void drive_stop_cmd(int argc, char *argv[])
+{
+    UNUSED(argc);
+    UNUSED(argv);
+    drive_stop(DRIVE_SRC_SERIAL);
+    printf("ok\n");
+}
+
+void drive_status_cmd(int argc, char *argv[])
+{
+    UNUSED(argc);
+    UNUSED(argv);
+    char buf[128];
+    drive_status(buf, sizeof buf);
+    printf("%s", buf);
+}
 
 void motor_set_voltage(int argc, char *argv[])
 {

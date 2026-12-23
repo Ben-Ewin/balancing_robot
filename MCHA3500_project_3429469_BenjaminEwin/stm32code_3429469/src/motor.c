@@ -161,8 +161,16 @@ float motor_heading_error(void)
  *       (GYRO_AXIS_TEST prints the gyro and encoder yaw side by side).
  *   RMAX 1.5 wheel-rad/s of A-B (0.22 rad/s, 13 deg/s of yaw) stays inside
  *       what the encoder hold can follow (split HEAD_DMAX = 1 -> 2 rad/s). */
-#define WHEEL_R          (0.03425f)  /* m */
-#define TRACK_W          (0.230f)    /* m */
+/* WHEEL_R (0.03425 m) and TRACK_W (0.230 m) are in motor.h */
+/* Turning (2026-12-24, drive.c): the heading target moves at turn_rate (yaw,
+ * rad/s, left +). heading_ref and the wheel-speed split get a feed-forward so
+ * the encoder hold does not lag; the gyro loop corrects psi to head_psi_ref.
+ * The feed-forward uses the effective track from the roll test (encoder yaw
+ * read 0.9x the gyro's: 0.9 x 230 mm). */
+#define HEAD_FF_TRACK    (0.207f)    /* m */
+static volatile float turn_rate = 0.0f;
+static float head_psi_ref = 0.0f;
+void motor_set_turn_rate(float r) { turn_rate = r; }
 #define HEAD_GYRO_ENABLE 1
 #define HEAD_GYRO_SIGN   (+1.0f)     /* roll test 2026-12-23: encoder yaw = +0.90 x gyro yaw */
 #define HEAD_GYRO_K      (1.0f)      /* 1/s */
@@ -171,9 +179,12 @@ static float head_psi = 0.0f;
 
 void motor_heading_gyro_update(float yaw_rate)
 {
-    head_psi += yaw_rate * VEL_LOOP_DT;
+    float r = turn_rate;
+    head_psi     += yaw_rate * VEL_LOOP_DT;
+    head_psi_ref += r * VEL_LOOP_DT;
+    heading_ref  += HEAD_GYRO_SIGN * r * (HEAD_FF_TRACK / WHEEL_R) * VEL_LOOP_DT;
 #if HEAD_GYRO_ENABLE
-    float rate = -HEAD_GYRO_SIGN * HEAD_GYRO_K * (TRACK_W / WHEEL_R) * head_psi;
+    float rate = -HEAD_GYRO_SIGN * HEAD_GYRO_K * (TRACK_W / WHEEL_R) * (head_psi - head_psi_ref);
     if (rate >  HEAD_GYRO_RMAX) rate =  HEAD_GYRO_RMAX;
     if (rate < -HEAD_GYRO_RMAX) rate = -HEAD_GYRO_RMAX;
     heading_ref += rate * VEL_LOOP_DT;
@@ -197,6 +208,7 @@ void motor_vel_loop_reset(void)
     vel_integ_B = 0.0f;
     heading_ref = 0.0f;
     head_psi    = 0.0f;
+    head_psi_ref = 0.0f;
 }
 
 static TIM_HandleTypeDef _htim3;
@@ -410,6 +422,8 @@ void motor_apply_speed(float omega)
     float d = HEAD_KP * motor_heading_error();
     if (d >  HEAD_DMAX) d =  HEAD_DMAX;
     if (d < -HEAD_DMAX) d = -HEAD_DMAX;
+    /* turn feed-forward: d(A-B)/dt = -2d = SIGN * turn_rate * W_eff / r */
+    d -= HEAD_GYRO_SIGN * turn_rate * HEAD_FF_TRACK / (2.0f * WHEEL_R);
 
     motor_A_apply_voltage(wheel_speed_loop(omega - d, observer_speed,   &vel_integ));
     motor_B_apply_voltage(wheel_speed_loop(omega + d, observer_speed_B, &vel_integ_B));

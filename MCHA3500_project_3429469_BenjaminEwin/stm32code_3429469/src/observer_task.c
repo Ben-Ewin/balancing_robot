@@ -8,6 +8,7 @@
 #include "uart.h"
 #include "motor.h"
 #include "IMU.h"
+#include "drive.h"
 
 static void observer_task_update(void *arg);
 void observer_timer_callback(void *arg);
@@ -412,6 +413,7 @@ void observer_timer_callback(void *arg)
     ctrl_set_x2(state[1]);
     ctrl_set_x3(state[2]);
     ctrl_set_omega(observer_speed);   /* p_theta needs M21*omega (controller.c) */
+    drive_update(_log_state == LOG_RUN && DIAG_TEST == 0);   /* speed/turn commands */
     // ctrl_set_z(z);
     ctrl_update();
     float u;

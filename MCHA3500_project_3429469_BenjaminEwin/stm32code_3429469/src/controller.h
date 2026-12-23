@@ -1,5 +1,6 @@
 #ifndef CONTROLLER_H
 #define CONTROLLER_H
+#include <stdint.h>
 /* Add function prototypes here */
 
 void ctrl_init(void);
@@ -21,6 +22,7 @@ float getControl(void);
 float getIntegrator(void);
 float getTargetPhi(void);   /* moving target position (rad) */
 float getBacklashPaid(void); /* backlash-inversion travel delivered (rad) */
+void  ctrl_set_drive(uint8_t on, float w);  /* speed mode: target wheel speed (rad/s) */
 
 void ctrl_update(void);
 
