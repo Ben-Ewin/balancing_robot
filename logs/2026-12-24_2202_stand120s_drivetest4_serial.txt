@@ -1,0 +1,1456 @@
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.021 psi=-0.004 batt=12.37 phi=0.60 pref=0.00 wref=0.00 z=4.59 busy=0.00 wc=-0.43
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.014 psi=0.001 batt=12.37 phi=0.42 pref=0.00 wref=0.00 z=4.79 busy=0.00 wc=2.11
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=0.001 batt=12.37 phi=0.29 pref=0.00 wref=0.00 z=5.04 busy=0.00 wc=-0.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.017 psi=-0.001 batt=12.37 phi=0.49 pref=0.00 wref=0.00 z=5.27 busy=0.00 wc=-1.53
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.018 psi=-0.002 batt=12.36 phi=0.53 pref=0.00 wref=0.00 z=5.45 busy=0.00 wc=1.04
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.009 psi=0.002 batt=12.36 phi=0.27 pref=0.00 wref=0.00 z=5.67 busy=0.00 wc=0.40
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=0.000 batt=12.36 phi=0.33 pref=0.00 wref=0.00 z=5.90 busy=0.00 wc=-0.92
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.019 psi=-0.004 batt=12.36 phi=0.55 pref=0.00 wref=0.00 z=6.09 busy=0.00 wc=-0.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=0.001 batt=12.36 phi=0.34 pref=0.00 wref=0.00 z=6.26 busy=0.00 wc=2.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=0.002 batt=12.36 phi=0.24 pref=0.00 wref=0.00 z=6.47 busy=0.00 wc=-0.58
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.017 psi=-0.003 batt=12.36 phi=0.49 pref=0.00 wref=0.00 z=6.66 busy=0.00 wc=-1.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.015 psi=0.000 batt=12.36 phi=0.43 pref=0.00 wref=0.00 z=6.81 busy=0.00 wc=1.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=0.001 batt=12.36 phi=0.21 pref=0.00 wref=0.00 z=7.01 busy=0.00 wc=0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=0.001 batt=12.36 phi=0.34 pref=0.00 wref=0.00 z=7.21 busy=0.00 wc=-1.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.018 psi=-0.003 batt=12.37 phi=0.53 pref=0.00 wref=0.00 z=7.36 busy=0.00 wc=0.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=0.001 batt=12.37 phi=0.22 pref=0.00 wref=0.00 z=7.53 busy=0.00 wc=0.92
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=0.002 batt=12.36 phi=0.23 pref=0.00 wref=0.00 z=7.72 busy=0.00 wc=-0.79
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.015 psi=-0.001 batt=12.36 phi=0.44 pref=0.00 wref=0.00 z=7.87 busy=0.00 wc=-0.98
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=0.001 batt=12.36 phi=0.32 pref=0.00 wref=0.00 z=7.99 busy=0.00 wc=1.99
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=0.003 batt=12.36 phi=0.15 pref=0.00 wref=0.00 z=8.15 busy=0.00 wc=0.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=-0.000 batt=12.36 phi=0.29 pref=0.00 wref=0.00 z=8.31 busy=0.00 wc=-1.38
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.015 psi=-0.001 batt=12.36 phi=0.44 pref=0.00 wref=0.00 z=8.42 busy=0.00 wc=0.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=0.002 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=8.54 busy=0.00 wc=1.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=0.001 batt=12.36 phi=0.11 pref=0.00 wref=0.00 z=8.69 busy=0.00 wc=-0.54
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=-0.002 batt=12.36 phi=0.37 pref=0.00 wref=0.00 z=8.81 busy=0.00 wc=-1.32
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=-0.000 batt=12.36 phi=0.30 pref=0.00 wref=0.00 z=8.90 busy=0.00 wc=1.68
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=0.001 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=9.03 busy=0.00 wc=0.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=0.000 batt=12.36 phi=0.20 pref=0.00 wref=0.00 z=9.17 busy=0.00 wc=-1.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=-0.001 batt=12.36 phi=0.38 pref=0.00 wref=0.00 z=9.24 busy=0.00 wc=0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=0.001 batt=12.36 phi=0.10 pref=0.00 wref=0.00 z=9.34 busy=0.00 wc=0.94
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.001 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=9.45 busy=0.00 wc=-0.55
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=-0.003 batt=12.36 phi=0.32 pref=0.00 wref=0.00 z=9.54 busy=0.00 wc=-1.27
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=-0.001 batt=12.36 phi=0.24 pref=0.00 wref=0.00 z=9.60 busy=0.00 wc=1.63
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=0.000 batt=12.36 phi=0.04 pref=0.00 wref=0.00 z=9.70 busy=0.00 wc=0.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=-0.000 batt=12.36 phi=0.11 pref=0.00 wref=0.00 z=9.80 busy=0.00 wc=-0.99
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=-0.001 batt=12.36 phi=0.34 pref=0.00 wref=0.00 z=9.86 busy=0.00 wc=-0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=0.002 batt=12.36 phi=0.04 pref=0.00 wref=0.00 z=9.92 busy=0.00 wc=1.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.000 psi=0.001 batt=12.36 phi=0.01 pref=0.00 wref=0.00 z=10.01 busy=0.00 wc=-0.55
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.009 psi=-0.002 batt=12.36 phi=0.25 pref=0.00 wref=0.00 z=10.07 busy=0.00 wc=-1.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=0.001 batt=12.36 phi=0.20 pref=0.00 wref=0.00 z=10.09 busy=0.00 wc=1.76
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.002 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=10.17 busy=0.00 wc=0.14
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.001 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=10.24 busy=0.00 wc=-1.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.009 psi=-0.001 batt=12.36 phi=0.26 pref=0.00 wref=0.00 z=10.25 busy=0.00 wc=0.34
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=0.003 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=10.29 busy=0.00 wc=0.78
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.001 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=10.36 busy=0.00 wc=-0.68
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=-0.001 batt=12.36 phi=0.20 pref=0.00 wref=0.00 z=10.39 busy=0.00 wc=-1.33
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.000 batt=12.36 phi=0.07 pref=0.00 wref=0.00 z=10.39 busy=0.00 wc=1.94
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=0.001 batt=12.36 phi=-0.09 pref=0.00 wref=0.00 z=10.43 busy=0.00 wc=0.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=0.001 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=10.47 busy=0.00 wc=-0.97
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=-0.001 batt=12.36 phi=0.22 pref=0.00 wref=0.00 z=10.47 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.001 batt=12.36 phi=-0.02 pref=0.00 wref=0.00 z=10.47 busy=0.00 wc=1.41
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=0.002 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=10.50 busy=0.00 wc=-0.31
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.000 batt=12.36 phi=0.05 pref=0.00 wref=0.00 z=10.52 busy=0.00 wc=-1.50
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=-0.002 batt=12.36 phi=0.12 pref=0.00 wref=0.00 z=10.48 busy=0.00 wc=1.35
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=-0.001 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=10.49 busy=0.00 wc=0.70
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.000 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=10.51 busy=0.00 wc=-1.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.001 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=10.49 busy=0.00 wc=-0.90
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.000 batt=12.36 phi=-0.02 pref=0.00 wref=0.00 z=10.45 busy=0.00 wc=2.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.000 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=10.47 busy=0.00 wc=-0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=0.001 batt=12.36 phi=-0.00 pref=0.00 wref=0.00 z=10.47 busy=0.00 wc=-1.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.001 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=10.43 busy=0.00 wc=0.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.001 batt=12.36 phi=-0.17 pref=0.00 wref=0.00 z=10.41 busy=0.00 wc=0.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.000 batt=12.36 phi=-0.14 pref=0.00 wref=0.00 z=10.41 busy=0.00 wc=-0.89
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=-0.001 batt=12.36 phi=0.12 pref=0.00 wref=0.00 z=10.38 busy=0.00 wc=-1.00
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.000 batt=12.36 phi=-0.03 pref=0.00 wref=0.00 z=10.33 busy=0.00 wc=2.11
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.002 batt=12.36 phi=-0.18 pref=0.00 wref=0.00 z=10.33 busy=0.00 wc=-0.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=0.001 batt=12.36 phi=-0.06 pref=0.00 wref=0.00 z=10.31 busy=0.00 wc=-1.42
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=-0.001 batt=12.36 phi=0.11 pref=0.00 wref=0.00 z=10.25 busy=0.00 wc=0.31
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.001 batt=12.36 phi=-0.18 pref=0.00 wref=0.00 z=10.21 busy=0.00 wc=0.85
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=0.001 batt=12.36 phi=-0.20 pref=0.00 wref=0.00 z=10.19 busy=0.00 wc=-0.69
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.001 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=10.15 busy=0.00 wc=-1.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.06 pref=0.00 wref=0.00 z=10.08 busy=0.00 wc=1.95
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.002 batt=12.36 phi=-0.24 pref=0.00 wref=0.00 z=10.05 busy=0.00 wc=0.06
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.001 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=10.02 busy=0.00 wc=-1.37
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.002 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=9.93 busy=0.00 wc=0.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.000 batt=12.36 phi=-0.24 pref=0.00 wref=0.00 z=9.87 busy=0.00 wc=0.58
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.001 batt=12.36 phi=-0.23 pref=0.00 wref=0.00 z=9.83 busy=0.00 wc=-0.82
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.001 batt=12.36 phi=0.03 pref=0.00 wref=0.00 z=9.74 busy=0.00 wc=-0.51
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=0.002 batt=12.36 phi=-0.20 pref=0.00 wref=0.00 z=9.65 busy=0.00 wc=1.50
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=0.002 batt=12.36 phi=-0.29 pref=0.00 wref=0.00 z=9.58 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.000 batt=12.36 phi=-0.14 pref=0.00 wref=0.00 z=9.52 busy=0.00 wc=-1.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.000 psi=-0.001 batt=12.36 phi=0.01 pref=0.00 wref=0.00 z=9.42 busy=0.00 wc=0.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.001 batt=12.36 phi=-0.27 pref=0.00 wref=0.00 z=9.34 busy=0.00 wc=0.88
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.002 batt=12.36 phi=-0.26 pref=0.00 wref=0.00 z=9.29 busy=0.00 wc=-0.81
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.002 batt=12.36 phi=0.03 pref=0.00 wref=0.00 z=9.21 busy=0.00 wc=-0.66
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.002 batt=12.36 phi=-0.25 pref=0.00 wref=0.00 z=9.09 busy=0.00 wc=1.48
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=0.001 batt=12.36 phi=-0.30 pref=0.00 wref=0.00 z=9.03 busy=0.00 wc=-0.52
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.001 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=8.95 busy=0.00 wc=-1.73
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.000 batt=12.36 phi=-0.08 pref=0.00 wref=0.00 z=8.81 busy=0.00 wc=1.39
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=0.001 batt=12.36 phi=-0.33 pref=0.00 wref=0.00 z=8.74 busy=0.00 wc=0.13
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=0.001 batt=12.36 phi=-0.20 pref=0.00 wref=0.00 z=8.67 busy=0.00 wc=-1.36
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.000 psi=-0.001 batt=12.36 phi=0.00 pref=0.00 wref=0.00 z=8.54 busy=0.00 wc=0.41
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.001 batt=12.36 phi=-0.35 pref=0.00 wref=0.00 z=8.44 busy=0.00 wc=0.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.003 batt=12.36 phi=-0.25 pref=0.00 wref=0.00 z=8.37 busy=0.00 wc=-1.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=-0.001 batt=12.37 phi=-0.02 pref=0.00 wref=0.00 z=8.24 busy=0.00 wc=-0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=0.001 batt=12.37 phi=-0.32 pref=0.00 wref=0.00 z=8.11 busy=0.00 wc=1.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=0.002 batt=12.36 phi=-0.32 pref=0.00 wref=0.00 z=8.03 busy=0.00 wc=-0.74
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=7.92 busy=0.00 wc=-0.80
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=-0.001 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=7.78 busy=0.00 wc=2.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.002 batt=12.36 phi=-0.36 pref=0.00 wref=0.00 z=7.71 busy=0.00 wc=-0.44
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=-0.001 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=7.60 busy=0.00 wc=-1.71
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.000 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=7.45 busy=0.00 wc=1.61
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.003 batt=12.36 phi=-0.39 pref=0.00 wref=0.00 z=7.35 busy=0.00 wc=-0.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.000 batt=12.36 phi=-0.22 pref=0.00 wref=0.00 z=7.24 busy=0.00 wc=-1.33
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=7.09 busy=0.00 wc=0.36
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.003 batt=12.36 phi=-0.38 pref=0.00 wref=0.00 z=6.98 busy=0.00 wc=0.39
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=0.000 batt=12.36 phi=-0.28 pref=0.00 wref=0.00 z=6.89 busy=0.00 wc=-1.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=-0.003 batt=12.36 phi=-0.02 pref=0.00 wref=0.00 z=6.75 busy=0.00 wc=-0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.001 batt=12.36 phi=-0.36 pref=0.00 wref=0.00 z=6.62 busy=0.00 wc=1.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=0.001 batt=12.36 phi=-0.31 pref=0.00 wref=0.00 z=6.54 busy=0.00 wc=-0.92
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=6.41 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=-0.000 batt=12.36 phi=-0.33 pref=0.00 wref=0.00 z=6.27 busy=0.00 wc=1.47
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.001 batt=12.36 phi=-0.34 pref=0.00 wref=0.00 z=6.19 busy=0.00 wc=-0.80
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.002 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=6.07 busy=0.00 wc=-0.42
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=-0.001 batt=12.36 phi=-0.29 pref=0.00 wref=0.00 z=5.94 busy=0.00 wc=1.82
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.002 batt=12.36 phi=-0.37 pref=0.00 wref=0.00 z=5.86 busy=0.00 wc=-0.80
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.002 batt=12.36 phi=-0.07 pref=0.00 wref=0.00 z=5.74 busy=0.00 wc=-0.37
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.000 batt=12.36 phi=-0.23 pref=0.00 wref=0.00 z=5.60 busy=0.00 wc=2.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.001 batt=12.36 phi=-0.38 pref=0.00 wref=0.00 z=5.51 busy=0.00 wc=-0.44
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.002 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=5.42 busy=0.00 wc=-0.65
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=-0.000 batt=12.36 phi=-0.22 pref=0.00 wref=0.00 z=5.27 busy=0.00 wc=2.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.000 batt=12.36 phi=-0.36 pref=0.00 wref=0.00 z=5.19 busy=0.00 wc=-0.35
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.002 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=5.09 busy=0.00 wc=-1.63
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.000 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=4.94 busy=0.00 wc=1.63
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.000 batt=12.36 phi=-0.36 pref=0.00 wref=0.00 z=4.86 busy=0.00 wc=-0.25
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.002 batt=12.37 phi=-0.10 pref=0.00 wref=0.00 z=4.76 busy=0.00 wc=-1.50
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.002 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=4.62 busy=0.00 wc=1.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=-0.000 batt=12.36 phi=-0.37 pref=0.00 wref=0.00 z=4.54 busy=0.00 wc=-0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.07 pref=0.00 wref=0.00 z=4.45 busy=0.00 wc=-1.06
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=4.31 busy=0.00 wc=1.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.001 batt=12.36 phi=-0.38 pref=0.00 wref=0.00 z=4.23 busy=0.00 wc=-0.36
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.002 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=4.13 busy=0.00 wc=-1.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.12 pref=0.00 wref=0.00 z=3.98 busy=0.00 wc=1.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.001 batt=12.36 phi=-0.39 pref=0.00 wref=0.00 z=3.90 busy=0.00 wc=-0.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=3.80 busy=0.00 wc=-1.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.000 batt=12.36 phi=-0.12 pref=0.00 wref=0.00 z=3.64 busy=0.00 wc=1.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.014 psi=0.001 batt=12.36 phi=-0.40 pref=0.00 wref=0.00 z=3.54 busy=0.00 wc=0.01
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.002 batt=12.36 phi=-0.08 pref=0.00 wref=0.00 z=3.46 busy=0.00 wc=-0.94
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.002 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=3.31 busy=0.00 wc=1.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=-0.001 batt=12.36 phi=-0.35 pref=0.00 wref=0.00 z=3.24 busy=0.00 wc=-0.25
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.003 batt=12.36 phi=-0.08 pref=0.00 wref=0.00 z=3.15 busy=0.00 wc=-1.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.002 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=3.01 busy=0.00 wc=1.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=0.000 batt=12.36 phi=-0.37 pref=0.00 wref=0.00 z=2.93 busy=0.00 wc=-0.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.002 batt=12.36 phi=-0.12 pref=0.00 wref=0.00 z=2.84 busy=0.00 wc=-1.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.001 batt=12.36 phi=-0.08 pref=0.00 wref=0.00 z=2.70 busy=0.00 wc=0.86
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=0.001 batt=12.36 phi=-0.34 pref=0.00 wref=0.00 z=2.61 busy=0.00 wc=0.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.000 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=2.54 busy=0.00 wc=-1.83
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.000 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=2.41 busy=0.00 wc=0.48
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=0.000 batt=12.36 phi=-0.33 pref=0.00 wref=0.00 z=2.31 busy=0.00 wc=0.44
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.002 batt=12.36 phi=-0.26 pref=0.00 wref=0.00 z=2.23 busy=0.00 wc=-1.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.000 batt=12.36 phi=-0.02 pref=0.00 wref=0.00 z=2.12 busy=0.00 wc=0.13
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=-0.003 batt=12.36 phi=-0.31 pref=0.00 wref=0.00 z=2.01 busy=0.00 wc=0.84
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.001 batt=12.36 phi=-0.23 pref=0.00 wref=0.00 z=1.96 busy=0.00 wc=-1.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.000 batt=12.36 phi=-0.00 pref=0.00 wref=0.00 z=1.85 busy=0.00 wc=0.14
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.002 batt=12.36 phi=-0.27 pref=0.00 wref=0.00 z=1.76 busy=0.00 wc=0.72
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.001 batt=12.36 phi=-0.27 pref=0.00 wref=0.00 z=1.70 busy=0.00 wc=-0.53
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=0.001 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=1.62 busy=0.00 wc=-0.36
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=1.50 busy=0.00 wc=1.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=-0.001 batt=12.36 phi=-0.32 pref=0.00 wref=0.00 z=1.45 busy=0.00 wc=-0.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=1.38 busy=0.00 wc=-0.89
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=1.27 busy=0.00 wc=0.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.004 batt=12.36 phi=-0.28 pref=0.00 wref=0.00 z=1.20 busy=0.00 wc=0.78
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.001 batt=12.36 phi=-0.17 pref=0.00 wref=0.00 z=1.15 busy=0.00 wc=-1.65
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.001 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=1.06 busy=0.00 wc=0.01
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=-0.000 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=0.97 busy=0.00 wc=1.69
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.000 batt=12.36 phi=-0.25 pref=0.00 wref=0.00 z=0.94 busy=0.00 wc=-0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=-0.000 batt=12.36 phi=-0.02 pref=0.00 wref=0.00 z=0.88 busy=0.00 wc=-0.65
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.001 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=0.80 busy=0.00 wc=0.47
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=-0.003 batt=12.36 phi=-0.24 pref=0.00 wref=0.00 z=0.75 busy=0.00 wc=0.62
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=0.001 batt=12.36 phi=-0.14 pref=0.00 wref=0.00 z=0.72 busy=0.00 wc=-1.54
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.000 batt=12.36 phi=0.04 pref=0.00 wref=0.00 z=0.65 busy=0.00 wc=0.13
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=-0.000 batt=12.36 phi=-0.14 pref=0.00 wref=0.00 z=0.59 busy=0.00 wc=1.51
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.001 batt=12.36 phi=-0.23 pref=0.00 wref=0.00 z=0.57 busy=0.00 wc=-0.40
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.000 psi=-0.001 batt=12.36 phi=0.01 pref=0.00 wref=0.00 z=0.53 busy=0.00 wc=-0.55
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.001 batt=12.36 phi=-0.00 pref=0.00 wref=0.00 z=0.46 busy=0.00 wc=0.74
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=-0.003 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=0.43 busy=0.00 wc=0.38
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=0.000 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=0.41 busy=0.00 wc=-1.58
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.001 batt=12.36 phi=0.05 pref=0.00 wref=0.00 z=0.36 busy=0.00 wc=0.00
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=-0.000 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=0.31 busy=0.00 wc=1.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=0.001 batt=12.36 phi=-0.22 pref=0.00 wref=0.00 z=0.30 busy=0.00 wc=0.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.001 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=0.28 busy=0.00 wc=-1.76
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.000 batt=12.36 phi=0.05 pref=0.00 wref=0.00 z=0.22 busy=0.00 wc=0.39
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=-0.002 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=0.18 busy=0.00 wc=1.34
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.001 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=0.18 busy=0.00 wc=-0.68
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.002 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=0.15 busy=0.00 wc=-0.48
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.002 batt=12.36 phi=0.02 pref=0.00 wref=0.00 z=0.10 busy=0.00 wc=0.90
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=-0.002 batt=12.36 phi=-0.18 pref=0.00 wref=0.00 z=0.09 busy=0.00 wc=0.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=0.001 batt=12.36 phi=-0.01 pref=0.00 wref=0.00 z=0.09 busy=0.00 wc=-1.91
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.000 batt=12.36 phi=0.09 pref=0.00 wref=0.00 z=0.05 busy=0.00 wc=0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=0.02 busy=0.00 wc=1.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=0.000 batt=12.36 phi=-0.13 pref=0.00 wref=0.00 z=0.04 busy=0.00 wc=-0.69
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.001 batt=12.36 phi=0.10 pref=0.00 wref=0.00 z=0.03 busy=0.00 wc=-0.34
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.001 batt=12.36 phi=0.07 pref=0.00 wref=0.00 z=-0.00 busy=0.00 wc=0.88
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.000 batt=12.36 phi=-0.12 pref=0.00 wref=0.00 z=0.02 busy=0.00 wc=0.13
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=0.001 batt=12.36 phi=0.02 pref=0.00 wref=0.00 z=0.04 busy=0.00 wc=-1.66
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.002 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=0.04 busy=0.00 wc=-0.12
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.001 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=0.04 busy=0.00 wc=0.83
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=0.06 busy=0.00 wc=0.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.001 batt=12.36 phi=0.07 pref=0.00 wref=0.00 z=0.09 busy=0.00 wc=-1.87
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.000 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=0.10 busy=0.00 wc=0.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.001 batt=12.36 phi=0.04 pref=0.00 wref=0.00 z=0.10 busy=0.00 wc=1.34
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.004 psi=-0.001 batt=12.36 phi=-0.11 pref=0.00 wref=0.00 z=0.14 busy=0.00 wc=-0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.006 psi=-0.003 batt=12.36 phi=0.18 pref=0.00 wref=0.00 z=0.17 busy=0.00 wc=-0.72
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.001 batt=12.36 phi=0.16 pref=0.00 wref=0.00 z=0.19 busy=0.00 wc=0.54
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.002 batt=12.36 phi=-0.06 pref=0.00 wref=0.00 z=0.23 busy=0.00 wc=0.59
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.000 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=0.30 busy=0.00 wc=-1.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=-0.000 batt=12.36 phi=0.24 pref=0.00 wref=0.00 z=0.34 busy=0.00 wc=-0.04
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.000 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=0.39 busy=0.00 wc=1.25
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.000 psi=-0.002 batt=12.36 phi=-0.00 pref=0.00 wref=0.00 z=0.47 busy=0.00 wc=0.11
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=0.001 batt=12.36 phi=0.21 pref=0.00 wref=0.00 z=0.56 busy=0.00 wc=-1.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=-0.001 batt=12.36 phi=0.29 pref=0.00 wref=0.00 z=0.62 busy=0.00 wc=0.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.004 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=0.69 busy=0.00 wc=0.95
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=0.000 batt=12.36 phi=0.10 pref=0.00 wref=0.00 z=0.81 busy=0.00 wc=-0.70
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.009 psi=-0.001 batt=12.36 phi=0.28 pref=0.00 wref=0.00 z=0.90 busy=0.00 wc=-0.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=-0.001 batt=12.36 phi=0.29 pref=0.00 wref=0.00 z=0.97 busy=0.00 wc=0.72
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.001 batt=12.36 phi=0.05 pref=0.00 wref=0.00 z=1.08 busy=0.00 wc=0.29
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.006 psi=-0.001 batt=12.36 phi=0.19 pref=0.00 wref=0.00 z=1.20 busy=0.00 wc=-1.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=-0.002 batt=12.36 phi=0.37 pref=0.00 wref=0.00 z=1.29 busy=0.00 wc=0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.006 psi=-0.002 batt=12.36 phi=0.17 pref=0.00 wref=0.00 z=1.40 busy=0.00 wc=1.90
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.004 psi=0.001 batt=12.36 phi=0.11 pref=0.00 wref=0.00 z=1.54 busy=0.00 wc=-0.77
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=-0.000 batt=12.36 phi=0.39 pref=0.00 wref=0.00 z=1.66 busy=0.00 wc=-0.35
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=-0.001 batt=12.36 phi=0.31 pref=0.00 wref=0.00 z=1.76 busy=0.00 wc=1.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=0.001 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=1.91 busy=0.00 wc=0.00
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=-0.001 batt=12.36 phi=0.31 pref=0.00 wref=0.00 z=2.05 busy=0.00 wc=-2.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=0.000 batt=12.36 phi=0.38 pref=0.00 wref=0.00 z=2.14 busy=0.00 wc=0.72
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.000 batt=12.36 phi=0.10 pref=0.00 wref=0.00 z=2.27 busy=0.00 wc=0.33
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=0.000 batt=12.36 phi=0.22 pref=0.00 wref=0.00 z=2.43 busy=0.00 wc=-1.62
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.001 batt=12.36 phi=0.41 pref=0.00 wref=0.00 z=2.53 busy=0.00 wc=0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=-0.002 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=2.64 busy=0.00 wc=1.34
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=0.001 batt=12.36 phi=0.14 pref=0.00 wref=0.00 z=2.81 busy=0.00 wc=-0.86
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.000 batt=12.36 phi=0.42 pref=0.00 wref=0.00 z=2.93 busy=0.00 wc=-0.26
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=-0.001 batt=12.36 phi=0.20 pref=0.00 wref=0.00 z=3.03 busy=0.00 wc=2.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=0.000 batt=12.36 phi=0.10 pref=0.00 wref=0.00 z=3.19 busy=0.00 wc=-0.43
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.001 batt=12.36 phi=0.40 pref=0.00 wref=0.00 z=3.33 busy=0.00 wc=-1.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.011 psi=-0.001 batt=12.36 phi=0.31 pref=0.00 wref=0.00 z=3.41 busy=0.00 wc=1.41
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.000 batt=12.36 phi=0.07 pref=0.00 wref=0.00 z=3.56 busy=0.00 wc=0.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.010 psi=-0.001 batt=12.36 phi=0.28 pref=0.00 wref=0.00 z=3.70 busy=0.00 wc=-1.99
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.001 batt=12.36 phi=0.40 pref=0.00 wref=0.00 z=3.79 busy=0.00 wc=0.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=0.001 batt=12.36 phi=0.05 pref=0.00 wref=0.00 z=3.90 busy=0.00 wc=0.44
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.007 psi=-0.000 batt=12.36 phi=0.20 pref=0.00 wref=0.00 z=4.04 busy=0.00 wc=-1.79
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.003 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=5.10 busy=0.00 wc=0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.003 batt=12.36 phi=0.08 pref=0.00 wref=0.00 z=5.10 busy=0.00 wc=0.17
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.003 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=5.11 busy=0.00 wc=-0.66
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=0.000 batt=12.36 phi=-0.08 pref=0.00 wref=0.00 z=5.11 busy=0.00 wc=-1.69
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=-0.000 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=5.09 busy=0.00 wc=-0.78
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.001 batt=12.36 phi=-0.25 pref=0.00 wref=0.00 z=5.07 busy=0.00 wc=0.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=-0.004 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=5.04 busy=0.00 wc=1.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.002 batt=12.36 phi=-0.05 pref=0.00 wref=0.00 z=5.03 busy=0.00 wc=1.56
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.002 batt=12.36 phi=0.07 pref=0.00 wref=0.00 z=5.03 busy=0.00 wc=0.35
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.003 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=5.04 busy=0.00 wc=-0.41
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.04 pref=0.00 wref=0.00 z=5.04 busy=0.00 wc=-1.80
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=0.000 batt=12.36 phi=-0.20 pref=0.00 wref=0.00 z=5.03 busy=0.00 wc=-0.88
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.001 batt=12.36 phi=-0.25 pref=0.00 wref=0.00 z=5.01 busy=0.00 wc=-0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=-0.003 batt=12.36 phi=-0.23 pref=0.00 wref=0.00 z=4.98 busy=0.00 wc=0.71
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=-0.001 batt=12.36 phi=-0.10 pref=0.00 wref=0.00 z=4.96 busy=0.00 wc=1.91
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=-0.002 batt=12.36 phi=0.06 pref=0.00 wref=0.00 z=4.96 busy=0.00 wc=0.69
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.003 psi=-0.001 batt=12.36 phi=0.09 pref=0.00 wref=0.00 z=4.97 busy=0.00 wc=-0.12
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.001 psi=-0.002 batt=12.36 phi=0.02 pref=0.00 wref=0.00 z=4.98 busy=0.00 wc=-1.68
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=0.001 batt=12.36 phi=-0.16 pref=0.00 wref=0.00 z=4.97 busy=0.00 wc=-1.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=-0.000 batt=12.36 phi=-0.26 pref=0.00 wref=0.00 z=4.94 busy=0.00 wc=-0.54
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=0.000 batt=12.36 phi=-0.27 pref=0.00 wref=0.00 z=4.92 busy=0.00 wc=0.30
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=-0.003 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=4.89 busy=0.00 wc=1.60
+ok
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.007 psi=-0.003 batt=12.36 phi=-0.21 pref=0.00 wref=0.00 z=4.89 busy=0.00 wc=1.70
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.05 pref=0.01 wref=0.15 z=4.88 busy=0.00 wc=0.84
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.000 psi=-0.001 batt=12.36 phi=0.00 pref=0.03 wref=0.31 z=4.88 busy=0.00 wc=0.18
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.000 psi=-0.001 batt=12.36 phi=-0.00 pref=0.07 wref=0.46 z=4.87 busy=0.00 wc=-0.44
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.003 psi=0.001 batt=12.36 phi=-0.10 pref=0.13 wref=0.61 z=4.86 busy=0.00 wc=-1.47
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.007 psi=0.001 batt=12.36 phi=-0.21 pref=0.20 wref=0.77 z=4.82 busy=0.00 wc=-0.18
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.007 psi=-0.001 batt=12.36 phi=-0.19 pref=0.28 wref=0.91 z=4.78 busy=0.00 wc=0.56
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.003 psi=-0.000 batt=12.36 phi=-0.08 pref=0.38 wref=1.06 z=4.73 busy=0.00 wc=1.68
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.002 psi=-0.001 batt=12.36 phi=0.06 pref=0.50 wref=1.22 z=4.69 busy=0.00 wc=0.73
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.003 psi=-0.001 batt=12.36 phi=0.10 pref=0.64 wref=1.38 z=4.63 busy=0.00 wc=0.16
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.003 psi=-0.002 batt=12.36 phi=0.08 pref=0.78 wref=1.46 z=4.57 busy=0.00 wc=-0.22
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.001 psi=-0.002 batt=12.36 phi=0.04 pref=0.92 wref=1.46 z=4.50 busy=0.00 wc=-1.30
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.004 psi=0.001 batt=12.36 phi=-0.11 pref=1.07 wref=1.46 z=4.39 busy=0.00 wc=-0.84
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.005 psi=-0.000 batt=12.36 phi=-0.14 pref=1.22 wref=1.46 z=4.26 busy=0.00 wc=0.36
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.001 psi=-0.001 batt=12.36 phi=-0.04 pref=1.37 wref=1.46 z=4.11 busy=0.00 wc=1.66
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.004 psi=-0.001 batt=12.36 phi=0.11 pref=1.53 wref=1.46 z=3.96 busy=0.00 wc=0.83
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.005 psi=-0.001 batt=12.36 phi=0.16 pref=1.66 wref=1.46 z=3.83 busy=0.00 wc=0.28
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.006 psi=-0.003 batt=12.36 phi=0.16 pref=1.81 wref=1.46 z=3.67 busy=0.00 wc=-0.08
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.004 psi=-0.002 batt=12.36 phi=0.13 pref=1.96 wref=1.46 z=3.48 busy=0.00 wc=-0.85
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.000 psi=0.001 batt=12.36 phi=0.00 pref=2.00 wref=1.46 z=3.29 busy=0.00 wc=-1.34
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.002 psi=-0.001 batt=12.36 phi=-0.06 pref=1.94 wref=1.46 z=3.08 busy=0.00 wc=0.59
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.002 psi=0.001 batt=12.36 phi=0.07 pref=2.06 wref=1.46 z=2.87 busy=0.00 wc=1.44
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.006 psi=-0.001 batt=12.36 phi=0.18 pref=2.18 wref=1.46 z=2.69 busy=0.00 wc=0.85
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.008 psi=-0.001 batt=12.36 phi=0.24 pref=2.24 wref=1.46 z=2.48 busy=0.00 wc=0.33
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.009 psi=-0.002 batt=12.36 phi=0.25 pref=2.25 wref=1.46 z=2.28 busy=0.00 wc=-0.15
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.008 psi=-0.002 batt=12.36 phi=0.22 pref=2.22 wref=1.46 z=2.07 busy=0.00 wc=-0.77
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.004 psi=-0.000 batt=12.36 phi=0.11 pref=2.11 wref=1.46 z=1.86 busy=0.00 wc=-1.07
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.002 psi=-0.000 batt=12.36 phi=0.05 pref=2.05 wref=1.46 z=1.68 busy=0.00 wc=0.26
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.005 psi=-0.000 batt=12.36 phi=0.15 pref=2.15 wref=1.46 z=1.47 busy=0.00 wc=1.49
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.010 psi=-0.001 batt=12.36 phi=0.28 pref=2.28 wref=1.46 z=1.26 busy=0.00 wc=0.80
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.012 psi=-0.001 batt=12.36 phi=0.34 pref=2.34 wref=1.46 z=1.06 busy=0.00 wc=0.24
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.012 psi=-0.001 batt=12.36 phi=0.34 pref=2.34 wref=1.46 z=0.85 busy=0.00 wc=-0.10
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.011 psi=-0.001 batt=12.36 phi=0.32 pref=2.32 wref=1.46 z=0.66 busy=0.00 wc=-0.45
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.009 psi=-0.004 batt=12.36 phi=0.26 pref=2.26 wref=1.46 z=0.46 busy=0.00 wc=-1.01
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.006 psi=-0.001 batt=12.36 phi=0.17 pref=2.17 wref=1.46 z=0.25 busy=0.00 wc=-0.02
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.009 psi=-0.001 batt=12.36 phi=0.25 pref=2.25 wref=1.46 z=0.04 busy=0.00 wc=1.64
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.013 psi=-0.001 batt=12.36 phi=0.39 pref=2.39 wref=1.46 z=-0.17 busy=0.00 wc=0.75
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.015 psi=-0.002 batt=12.36 phi=0.44 pref=2.44 wref=1.46 z=-0.35 busy=0.00 wc=0.34
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.016 psi=-0.002 batt=12.36 phi=0.46 pref=2.46 wref=1.46 z=-0.56 busy=0.00 wc=0.12
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=0.015 psi=-0.002 batt=12.36 phi=0.45 pref=2.45 wref=1.46 z=-0.76 busy=0.00 wc=-0.17
+ok
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.001 batt=12.36 phi=0.42 pref=2.42 wref=1.46 z=-0.97 busy=0.00 wc=-0.53
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.014 psi=-0.001 batt=12.36 phi=0.42 pref=2.42 wref=1.46 z=-0.97 busy=0.00 wc=-0.53
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.013 psi=-0.003 batt=12.36 phi=0.37 pref=2.37 wref=1.50 z=-1.18 busy=0.00 wc=-0.47
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=-0.004 batt=12.36 phi=0.36 pref=2.36 wref=1.50 z=-1.38 busy=0.00 wc=0.78
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.016 psi=-0.001 batt=12.36 phi=0.48 pref=2.48 wref=1.41 z=-1.59 busy=0.00 wc=1.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.020 psi=0.000 batt=12.36 phi=0.59 pref=2.59 wref=1.29 z=-1.80 busy=0.00 wc=0.59
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.021 psi=-0.000 batt=12.36 phi=0.62 pref=2.62 wref=1.24 z=-2.00 busy=0.00 wc=-0.08
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.021 psi=0.001 batt=12.36 phi=0.61 pref=2.61 wref=1.25 z=-2.19 busy=0.00 wc=-0.55
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.018 psi=-0.002 batt=12.36 phi=0.54 pref=2.54 wref=1.34 z=-2.40 busy=0.00 wc=-0.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.017 psi=-0.003 batt=12.36 phi=0.51 pref=2.51 wref=1.37 z=-2.60 busy=0.00 wc=0.42
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.020 psi=-0.000 batt=12.36 phi=0.59 pref=2.59 wref=1.28 z=-2.81 busy=0.00 wc=1.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.023 psi=0.000 batt=12.36 phi=0.69 pref=2.69 wref=1.16 z=-3.01 busy=0.00 wc=0.60
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.025 psi=-0.000 batt=12.36 phi=0.72 pref=2.72 wref=1.11 z=-3.20 busy=0.00 wc=-0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.024 psi=-0.000 batt=12.36 phi=0.71 pref=2.71 wref=1.13 z=-3.41 busy=0.00 wc=-0.50
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.022 psi=-0.001 batt=12.36 phi=0.64 pref=2.64 wref=1.21 z=-3.61 busy=0.00 wc=-0.66
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.020 psi=-0.003 batt=12.36 phi=0.59 pref=2.59 wref=1.27 z=-3.82 busy=0.00 wc=0.14
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.023 psi=0.000 batt=12.36 phi=0.67 pref=2.67 wref=1.18 z=-4.03 busy=0.00 wc=1.38
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.027 psi=-0.000 batt=12.36 phi=0.80 pref=2.78 wref=1.03 z=-4.23 busy=0.00 wc=0.91
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.030 psi=-0.000 batt=12.36 phi=0.86 pref=2.86 wref=0.90 z=-4.42 busy=0.00 wc=0.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=0.000 batt=12.36 phi=0.86 pref=2.86 wref=0.90 z=-4.63 busy=0.00 wc=-0.04
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=0.000 batt=12.36 phi=0.85 pref=2.85 wref=0.92 z=-4.83 busy=0.00 wc=-0.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=-0.000 batt=12.36 phi=0.85 pref=2.85 wref=0.92 z=-5.04 busy=0.00 wc=-0.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=-0.000 batt=12.36 phi=0.84 pref=2.84 wref=0.93 z=-5.25 busy=0.00 wc=-0.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=0.001 batt=12.36 phi=0.85 pref=2.85 wref=0.92 z=-5.43 busy=0.00 wc=0.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.031 psi=0.000 batt=12.36 phi=0.92 pref=2.91 wref=0.82 z=-5.64 busy=0.00 wc=0.77
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.034 psi=-0.000 batt=12.36 phi=0.98 pref=2.98 wref=0.68 z=-5.85 busy=0.00 wc=0.40
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.034 psi=-0.001 batt=12.36 phi=1.01 pref=3.01 wref=0.62 z=-6.05 busy=0.00 wc=0.11
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.034 psi=-0.001 batt=12.36 phi=1.01 pref=3.01 wref=0.62 z=-6.26 busy=0.00 wc=0.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.034 psi=-0.001 batt=12.36 phi=1.01 pref=3.01 wref=0.62 z=-6.45 busy=0.00 wc=0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.035 psi=0.000 batt=12.36 phi=1.02 pref=3.02 wref=0.58 z=-6.65 busy=0.00 wc=0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.035 psi=-0.001 batt=12.36 phi=1.03 pref=3.03 wref=0.56 z=-6.86 busy=0.00 wc=0.12
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.036 psi=-0.002 batt=12.36 phi=1.05 pref=3.05 wref=0.51 z=-7.07 busy=0.00 wc=0.19
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.037 psi=-0.001 batt=12.36 phi=1.07 pref=3.07 wref=0.44 z=-7.28 busy=0.00 wc=0.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.037 psi=0.001 batt=12.36 phi=1.09 pref=3.09 wref=0.37 z=-7.46 busy=0.00 wc=0.14
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.038 psi=0.001 batt=12.36 phi=1.11 pref=3.11 wref=0.30 z=-7.67 busy=0.00 wc=0.28
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.039 psi=-0.001 batt=12.36 phi=1.14 pref=3.13 wref=0.14 z=-7.88 busy=0.00 wc=0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.040 psi=-0.000 batt=12.36 phi=1.16 pref=3.13 wref=-0.01 z=-8.08 busy=0.00 wc=0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.040 psi=-0.001 batt=12.36 phi=1.16 pref=3.13 wref=0.00 z=-8.28 busy=0.00 wc=0.00
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.040 psi=-0.001 batt=12.36 phi=1.16 pref=3.13 wref=-0.00 z=-8.47 busy=0.00 wc=0.06
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.040 psi=-0.002 batt=12.36 phi=1.17 pref=3.13 wref=-0.00 z=-8.67 busy=0.00 wc=0.31
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.041 psi=-0.002 batt=12.36 phi=1.20 pref=3.13 wref=0.00 z=-8.87 busy=0.00 wc=0.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.042 psi=-0.002 batt=12.36 phi=1.23 pref=3.13 wref=-0.00 z=-9.07 busy=0.00 wc=0.27
+ok
+status bal=1 drv=0 v=0.000 turn=0.50 src=0 x=0.042 psi=-0.002 batt=12.36 phi=1.23 pref=3.13 wref=-0.00 z=-9.07 busy=0.00 wc=0.27
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.043 psi=0.005 batt=12.36 phi=1.26 pref=3.13 wref=0.00 z=-9.27 busy=0.00 wc=0.44
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.045 psi=0.026 batt=12.36 phi=1.30 pref=3.13 wref=0.00 z=-9.46 busy=0.00 wc=0.10
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.045 psi=0.067 batt=12.36 phi=1.32 pref=3.13 wref=-0.00 z=-9.65 busy=0.00 wc=0.59
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.048 psi=0.114 batt=12.36 phi=1.40 pref=3.13 wref=-0.00 z=-9.83 busy=0.00 wc=1.14
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.053 psi=0.165 batt=12.36 phi=1.54 pref=3.13 wref=0.00 z=-10.00 busy=0.00 wc=1.54
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.058 psi=0.214 batt=12.36 phi=1.71 pref=3.13 wref=-0.00 z=-10.14 busy=0.00 wc=2.13
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.067 psi=0.266 batt=12.36 phi=1.95 pref=3.13 wref=-0.00 z=-10.28 busy=0.00 wc=2.69
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.078 psi=0.326 batt=12.36 phi=2.27 pref=3.13 wref=0.00 z=-10.38 busy=0.00 wc=3.44
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.090 psi=0.380 batt=12.36 phi=2.62 pref=3.13 wref=-0.00 z=-10.45 busy=0.00 wc=2.98
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.100 psi=0.429 batt=12.36 phi=2.92 pref=3.13 wref=-0.00 z=-10.49 busy=0.00 wc=2.86
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.109 psi=0.478 batt=12.36 phi=3.18 pref=3.13 wref=0.00 z=-10.50 busy=0.00 wc=2.64
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.118 psi=0.531 batt=12.36 phi=3.45 pref=3.13 wref=-0.00 z=-10.48 busy=0.00 wc=2.52
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.127 psi=0.579 batt=12.36 phi=3.70 pref=3.13 wref=-0.00 z=-10.43 busy=0.00 wc=2.43
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.135 psi=0.629 batt=12.36 phi=3.95 pref=3.13 wref=0.00 z=-10.36 busy=0.00 wc=2.16
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.143 psi=0.680 batt=12.36 phi=4.16 pref=3.13 wref=-0.00 z=-10.26 busy=0.00 wc=2.00
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.150 psi=0.730 batt=12.36 phi=4.37 pref=3.13 wref=0.00 z=-10.14 busy=0.00 wc=1.91
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.155 psi=0.770 batt=12.36 phi=4.52 pref=3.13 wref=0.00 z=-10.02 busy=0.00 wc=1.33
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.159 psi=0.818 batt=12.36 phi=4.63 pref=3.13 wref=-0.00 z=-9.87 busy=0.00 wc=0.60
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.160 psi=0.869 batt=12.36 phi=4.67 pref=3.13 wref=0.00 z=-9.71 busy=0.00 wc=0.14
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.160 psi=0.919 batt=12.36 phi=4.68 pref=3.13 wref=0.00 z=-9.55 busy=0.00 wc=0.01
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.160 psi=0.972 batt=12.36 phi=4.67 pref=3.13 wref=-0.00 z=-9.39 busy=0.00 wc=-0.13
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.159 psi=1.017 batt=12.36 phi=4.65 pref=3.13 wref=-0.00 z=-9.26 busy=0.00 wc=-0.14
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.159 psi=1.069 batt=12.36 phi=4.63 pref=3.13 wref=0.00 z=-9.10 busy=0.00 wc=-0.30
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.157 psi=1.121 batt=12.36 phi=4.59 pref=3.13 wref=-0.00 z=-8.94 busy=0.00 wc=-0.46
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.155 psi=1.169 batt=12.36 phi=4.53 pref=3.13 wref=-0.00 z=-8.80 busy=0.00 wc=-0.59
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.153 psi=1.221 batt=12.36 phi=4.46 pref=3.13 wref=0.00 z=-8.66 busy=0.00 wc=-0.85
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.150 psi=1.268 batt=12.36 phi=4.37 pref=3.13 wref=-0.00 z=-8.54 busy=0.00 wc=-0.86
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.147 psi=1.320 batt=12.36 phi=4.29 pref=3.13 wref=0.00 z=-8.41 busy=0.00 wc=-0.78
+ok
+status bal=1 drv=1 v=0.000 turn=0.50 src=0 x=0.144 psi=1.371 batt=12.36 phi=4.22 pref=3.13 wref=0.00 z=-8.30 busy=0.00 wc=-0.64
+ok
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.142 psi=1.426 batt=12.36 phi=4.16 pref=3.13 wref=-0.00 z=-8.19 busy=0.00 wc=-0.48
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.142 psi=1.426 batt=12.36 phi=4.16 pref=3.13 wref=-0.00 z=-8.19 busy=0.00 wc=-0.48
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.141 psi=1.470 batt=12.36 phi=4.12 pref=3.13 wref=-0.00 z=-8.09 busy=0.00 wc=-0.32
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.140 psi=1.495 batt=12.36 phi=4.09 pref=3.13 wref=0.00 z=-7.99 busy=0.00 wc=-0.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.140 psi=1.501 batt=12.36 phi=4.08 pref=3.13 wref=0.00 z=-7.89 busy=0.00 wc=0.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.140 psi=1.501 batt=12.36 phi=4.09 pref=3.13 wref=-0.00 z=-7.79 busy=0.00 wc=0.31
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.141 psi=1.505 batt=12.36 phi=4.12 pref=3.13 wref=0.00 z=-7.69 busy=0.00 wc=0.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.510 batt=12.36 phi=4.13 pref=3.13 wref=-0.00 z=-7.59 busy=0.00 wc=0.18
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.512 batt=12.36 phi=4.14 pref=3.13 wref=-0.00 z=-7.49 busy=0.00 wc=0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.512 batt=12.36 phi=4.14 pref=3.13 wref=0.00 z=-7.39 busy=0.00 wc=-0.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.513 batt=12.36 phi=4.13 pref=3.13 wref=-0.00 z=-7.28 busy=0.00 wc=-0.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.141 psi=1.514 batt=12.36 phi=4.12 pref=3.13 wref=-0.00 z=-7.18 busy=0.00 wc=-0.57
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.140 psi=1.518 batt=12.36 phi=4.09 pref=3.13 wref=0.00 z=-7.09 busy=0.00 wc=-0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.140 psi=1.519 batt=12.36 phi=4.09 pref=3.13 wref=-0.00 z=-6.99 busy=0.00 wc=0.40
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.519 batt=12.36 phi=4.13 pref=3.13 wref=-0.00 z=-6.89 busy=0.00 wc=0.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.143 psi=1.521 batt=12.36 phi=4.16 pref=3.13 wref=0.00 z=-6.79 busy=0.00 wc=-0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.521 batt=12.36 phi=4.13 pref=3.13 wref=-0.00 z=-6.68 busy=0.00 wc=-0.73
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.139 psi=1.524 batt=12.36 phi=4.07 pref=3.13 wref=0.00 z=-6.59 busy=0.00 wc=-0.77
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.137 psi=1.529 batt=12.36 phi=4.00 pref=3.13 wref=-0.00 z=-6.49 busy=0.00 wc=-0.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.137 psi=1.527 batt=12.36 phi=4.01 pref=3.13 wref=-0.00 z=-6.41 busy=0.00 wc=0.64
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.141 psi=1.529 batt=12.36 phi=4.13 pref=3.13 wref=0.00 z=-6.31 busy=0.00 wc=1.32
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.144 psi=1.525 batt=12.36 phi=4.21 pref=3.13 wref=-0.00 z=-6.21 busy=0.00 wc=0.20
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.144 psi=1.522 batt=12.36 phi=4.19 pref=3.13 wref=-0.00 z=-6.10 busy=0.00 wc=-0.66
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.139 psi=1.530 batt=12.36 phi=4.07 pref=3.13 wref=0.00 z=-6.00 busy=0.00 wc=-1.63
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.135 psi=1.530 batt=12.36 phi=3.95 pref=3.13 wref=-0.00 z=-5.91 busy=0.00 wc=-0.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.135 psi=1.530 batt=12.36 phi=3.93 pref=3.13 wref=-0.00 z=-5.83 busy=0.00 wc=0.07
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.136 psi=1.528 batt=12.36 phi=3.96 pref=3.13 wref=0.00 z=-5.75 busy=0.00 wc=1.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.141 psi=1.528 batt=12.36 phi=4.12 pref=3.13 wref=-0.00 z=-5.66 busy=0.00 wc=1.28
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.144 psi=1.525 batt=12.36 phi=4.19 pref=3.13 wref=-0.00 z=-5.55 busy=0.00 wc=-0.06
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.142 psi=1.523 batt=12.36 phi=4.14 pref=3.13 wref=0.00 z=-5.44 busy=0.00 wc=-1.35
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.136 psi=1.529 batt=12.36 phi=3.97 pref=3.13 wref=-0.00 z=-5.35 busy=0.00 wc=-1.21
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.133 psi=1.528 batt=12.36 phi=3.89 pref=3.13 wref=-0.00 z=-5.27 busy=0.00 wc=-0.30
+ok
+status bal=1 drv=0 v=-0.050 turn=0.00 src=0 x=0.133 psi=1.528 batt=12.36 phi=3.88 pref=3.13 wref=0.00 z=-5.26 busy=0.00 wc=-0.28
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.133 psi=1.527 batt=12.36 phi=3.89 pref=3.13 wref=-0.15 z=-5.19 busy=0.00 wc=0.60
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.137 psi=1.526 batt=12.36 phi=4.01 pref=3.10 wref=-0.30 z=-5.10 busy=0.00 wc=1.61
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.141 psi=1.524 batt=12.36 phi=4.13 pref=3.06 wref=-0.45 z=-5.00 busy=0.00 wc=-0.06
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.139 psi=1.523 batt=12.36 phi=4.06 pref=3.01 wref=-0.61 z=-4.89 busy=0.00 wc=-1.44
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.134 psi=1.527 batt=12.36 phi=3.90 pref=2.93 wref=-0.77 z=-4.78 busy=0.00 wc=-1.23
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.131 psi=1.527 batt=12.36 phi=3.81 pref=2.86 wref=-0.90 z=-4.70 busy=0.00 wc=-0.60
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.129 psi=1.527 batt=12.36 phi=3.78 pref=2.76 wref=-1.06 z=-4.59 busy=0.00 wc=-0.01
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.130 psi=1.525 batt=12.36 phi=3.79 pref=2.64 wref=-1.22 z=-4.48 busy=0.00 wc=0.48
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.133 psi=1.524 batt=12.36 phi=3.87 pref=2.51 wref=-1.37 z=-4.35 busy=0.00 wc=1.25
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.136 psi=1.522 batt=12.36 phi=3.96 pref=2.36 wref=-1.46 z=-4.20 busy=0.00 wc=-0.33
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.132 psi=1.524 batt=12.36 phi=3.86 pref=2.22 wref=-1.46 z=-4.04 busy=0.00 wc=-1.76
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.127 psi=1.525 batt=12.36 phi=3.72 pref=2.07 wref=-1.46 z=-3.88 busy=0.00 wc=-0.88
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.125 psi=1.526 batt=12.36 phi=3.66 pref=1.92 wref=-1.46 z=-3.70 busy=0.00 wc=-0.33
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.124 psi=1.525 batt=12.36 phi=3.63 pref=1.76 wref=-1.46 z=-3.51 busy=0.00 wc=-0.10
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.124 psi=1.523 batt=12.36 phi=3.63 pref=1.63 wref=-1.46 z=-3.32 busy=0.00 wc=0.09
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.125 psi=1.522 batt=12.36 phi=3.64 pref=1.64 wref=-1.46 z=-3.11 busy=0.00 wc=0.22
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.125 psi=1.521 batt=12.36 phi=3.65 pref=1.65 wref=-1.46 z=-2.92 busy=0.00 wc=0.13
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.125 psi=1.521 batt=12.36 phi=3.64 pref=1.64 wref=-1.46 z=-2.72 busy=0.00 wc=-0.27
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.123 psi=1.523 batt=12.36 phi=3.60 pref=1.60 wref=-1.46 z=-2.51 busy=0.00 wc=-0.76
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.121 psi=1.524 batt=12.36 phi=3.54 pref=1.54 wref=-1.46 z=-2.30 busy=0.00 wc=-0.40
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.120 psi=1.524 batt=12.36 phi=3.50 pref=1.50 wref=-1.46 z=-2.10 busy=0.00 wc=-0.48
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.119 psi=1.524 batt=12.36 phi=3.46 pref=1.46 wref=-1.46 z=-1.91 busy=0.00 wc=-0.47
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.117 psi=1.524 batt=12.36 phi=3.41 pref=1.41 wref=-1.46 z=-1.70 busy=0.00 wc=-0.62
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.114 psi=1.524 batt=12.36 phi=3.34 pref=1.34 wref=-1.46 z=-1.50 busy=0.00 wc=-0.71
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.112 psi=1.523 batt=12.36 phi=3.26 pref=1.26 wref=-1.46 z=-1.29 busy=0.00 wc=-0.88
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.108 psi=1.524 batt=12.36 phi=3.17 pref=1.17 wref=-1.46 z=-1.08 busy=0.00 wc=-0.89
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.105 psi=1.523 batt=12.36 phi=3.07 pref=1.07 wref=-1.46 z=-0.88 busy=0.00 wc=-0.98
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.102 psi=1.523 batt=12.36 phi=2.98 pref=0.98 wref=-1.46 z=-0.69 busy=0.00 wc=-1.02
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.098 psi=1.523 batt=12.36 phi=2.87 pref=0.87 wref=-1.46 z=-0.48 busy=0.00 wc=-1.05
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.095 psi=1.523 batt=12.36 phi=2.76 pref=0.76 wref=-1.46 z=-0.28 busy=0.00 wc=-1.11
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.091 psi=1.524 batt=12.36 phi=2.65 pref=0.65 wref=-1.46 z=-0.07 busy=0.00 wc=-1.08
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.087 psi=1.524 batt=12.36 phi=2.53 pref=0.53 wref=-1.46 z=0.14 busy=0.00 wc=-1.07
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.083 psi=1.524 batt=12.36 phi=2.43 pref=0.43 wref=-1.46 z=0.32 busy=0.00 wc=-1.15
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.079 psi=1.525 batt=12.36 phi=2.30 pref=0.30 wref=-1.46 z=0.53 busy=0.00 wc=-1.31
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.074 psi=1.524 batt=12.36 phi=2.15 pref=0.16 wref=-1.46 z=0.74 busy=0.00 wc=-1.61
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.068 psi=1.524 batt=12.36 phi=1.98 pref=0.01 wref=-1.46 z=0.94 busy=0.00 wc=-1.90
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.061 psi=1.525 batt=12.36 phi=1.79 pref=-0.13 wref=-1.46 z=1.13 busy=0.00 wc=-2.03
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.054 psi=1.524 batt=12.36 phi=1.57 pref=-0.28 wref=-1.46 z=1.32 busy=0.00 wc=-2.26
+ok
+status bal=1 drv=1 v=-0.050 turn=0.00 src=0 x=0.046 psi=1.525 batt=12.36 phi=1.33 pref=-0.43 wref=-1.46 z=1.50 busy=0.00 wc=-2.44
+ok
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.037 psi=1.524 batt=12.36 phi=1.07 pref=-0.58 wref=-1.46 z=1.68 busy=0.00 wc=-2.37
+status bal=1 drv=1 v=0.000 turn=0.00 src=0 x=0.037 psi=1.524 batt=12.36 phi=1.07 pref=-0.58 wref=-1.46 z=1.68 busy=0.00 wc=-2.37
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.029 psi=1.525 batt=12.36 phi=0.85 pref=-0.72 wref=-1.32 z=1.84 busy=0.00 wc=-2.14
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.022 psi=1.524 batt=12.36 phi=0.64 pref=-0.85 wref=-1.16 z=2.00 busy=0.00 wc=-1.68
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.016 psi=1.524 batt=12.36 phi=0.47 pref=-0.96 wref=-1.00 z=2.16 busy=0.00 wc=-1.37
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=1.524 batt=12.36 phi=0.35 pref=-1.05 wref=-0.85 z=2.30 busy=0.00 wc=-1.12
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.009 psi=1.524 batt=12.36 phi=0.25 pref=-1.14 wref=-0.69 z=2.45 busy=0.00 wc=-0.76
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.006 psi=1.524 batt=12.36 phi=0.19 pref=-1.19 wref=-0.55 z=2.58 busy=0.00 wc=-0.54
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=1.525 batt=12.36 phi=0.15 pref=-1.24 wref=-0.40 z=2.72 busy=0.00 wc=-0.29
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=1.522 batt=12.36 phi=0.13 pref=-1.28 wref=-0.24 z=2.86 busy=0.00 wc=-0.15
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=1.522 batt=12.36 phi=0.13 pref=-1.29 wref=-0.09 z=3.01 busy=0.00 wc=0.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.005 psi=1.521 batt=12.36 phi=0.15 pref=-1.29 wref=0.06 z=3.15 busy=0.00 wc=0.45
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=1.523 batt=12.36 phi=0.23 pref=-1.29 wref=0.00 z=3.29 busy=0.00 wc=1.82
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.012 psi=1.522 batt=12.36 phi=0.36 pref=-1.29 wref=-0.00 z=3.46 busy=0.00 wc=-0.40
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.008 psi=1.526 batt=12.36 phi=0.22 pref=-1.29 wref=-0.00 z=3.62 busy=0.00 wc=-1.89
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=0.002 psi=1.527 batt=12.36 phi=0.06 pref=-1.29 wref=0.00 z=3.77 busy=0.00 wc=-1.03
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.001 psi=1.527 batt=12.36 phi=-0.04 pref=-1.29 wref=-0.00 z=3.91 busy=0.00 wc=-0.75
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.003 psi=1.527 batt=12.36 phi=-0.10 pref=-1.29 wref=-0.00 z=4.02 busy=0.00 wc=-0.49
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.005 psi=1.525 batt=12.36 phi=-0.13 pref=-1.29 wref=-0.00 z=4.14 busy=0.00 wc=-0.33
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=1.524 batt=12.36 phi=-0.17 pref=-1.29 wref=0.00 z=4.26 busy=0.00 wc=-0.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=1.523 batt=12.36 phi=-0.17 pref=-1.29 wref=-0.00 z=4.38 busy=0.00 wc=-0.04
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=1.523 batt=12.36 phi=-0.18 pref=-1.29 wref=0.00 z=4.48 busy=0.00 wc=-0.10
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.006 psi=1.523 batt=12.36 phi=-0.18 pref=-1.29 wref=0.00 z=4.59 busy=0.00 wc=-0.26
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=1.524 batt=12.36 phi=-0.20 pref=-1.29 wref=-0.00 z=4.71 busy=0.00 wc=-0.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=1.523 batt=12.36 phi=-0.20 pref=-1.29 wref=0.00 z=4.82 busy=0.00 wc=-0.05
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.007 psi=1.523 batt=12.36 phi=-0.21 pref=-1.29 wref=-0.00 z=4.93 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=1.523 batt=12.36 phi=-0.23 pref=-1.29 wref=-0.00 z=5.04 busy=0.00 wc=-0.06
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.008 psi=1.524 batt=12.36 phi=-0.24 pref=-1.29 wref=0.00 z=5.15 busy=0.00 wc=-0.09
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=1.524 batt=12.36 phi=-0.25 pref=-1.29 wref=-0.00 z=5.26 busy=0.00 wc=-0.32
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.009 psi=1.523 batt=12.36 phi=-0.27 pref=-1.29 wref=0.00 z=5.36 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=1.524 batt=12.36 phi=-0.29 pref=-1.29 wref=0.00 z=5.46 busy=0.00 wc=-0.16
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=1.524 batt=12.36 phi=-0.30 pref=-1.29 wref=-0.00 z=5.56 busy=0.00 wc=0.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.010 psi=1.524 batt=12.36 phi=-0.30 pref=-1.29 wref=-0.00 z=5.66 busy=0.00 wc=-0.01
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=1.523 batt=12.36 phi=-0.31 pref=-1.29 wref=0.00 z=5.76 busy=0.00 wc=-0.22
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=1.523 batt=12.36 phi=-0.33 pref=-1.29 wref=-0.00 z=5.86 busy=0.00 wc=-0.12
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.011 psi=1.524 batt=12.36 phi=-0.33 pref=-1.29 wref=-0.00 z=5.96 busy=0.00 wc=-0.27
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=1.524 batt=12.36 phi=-0.37 pref=-1.29 wref=0.00 z=6.05 busy=0.00 wc=0.02
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=1.524 batt=12.36 phi=-0.36 pref=-1.29 wref=-0.00 z=6.15 busy=0.00 wc=0.23
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=1.522 batt=12.36 phi=-0.35 pref=-1.29 wref=-0.00 z=6.24 busy=0.00 wc=0.24
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.012 psi=1.524 batt=12.36 phi=-0.35 pref=-1.29 wref=0.00 z=6.34 busy=0.00 wc=-0.31
+status bal=1 drv=0 v=0.000 turn=0.00 src=0 x=-0.013 psi=1.523 batt=12.36 phi=-0.39 pref=-1.29 wref=-0.00 z=6.44 busy=0.00 wc=-0.64
+ok
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.015 psi=1.525 batt=12.36 phi=-0.44 pref=-1.29 wref=0.00 z=6.52 busy=0.00 wc=-0.34
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.015 psi=1.525 batt=12.36 phi=-0.44 pref=-1.29 wref=0.00 z=6.52 busy=0.00 wc=-0.34
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.016 psi=1.524 batt=12.36 phi=-0.47 pref=-1.28 wref=0.15 z=6.60 busy=0.00 wc=-0.21
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.016 psi=1.523 batt=12.36 phi=-0.47 pref=-1.26 wref=0.31 z=6.69 busy=0.00 wc=-0.13
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.016 psi=1.523 batt=12.36 phi=-0.47 pref=-1.22 wref=0.46 z=6.76 busy=0.00 wc=0.19
+status bal=1 drv=1 v=0.050 turn=0.00 src=0 x=-0.015 psi=1.520 batt=12.36 phi=-0.44 pref=-1.16 wref=0.62 z=6.84 busy=0.00 wc=0.98
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.011 psi=1.522 batt=12.36 phi=-0.31 pref=-1.09 wref=0.72 z=6.92 busy=0.00 wc=1.03
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.009 psi=1.521 batt=12.36 phi=-0.26 pref=-1.03 wref=0.59 z=6.99 busy=0.00 wc=-0.46
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.014 psi=1.524 batt=12.36 phi=-0.40 pref=-0.98 wref=0.43 z=7.06 busy=0.00 wc=-2.00
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.020 psi=1.525 batt=12.36 phi=-0.57 pref=-0.94 wref=0.28 z=7.11 busy=0.00 wc=-1.23
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.023 psi=1.525 batt=12.36 phi=-0.68 pref=-0.92 wref=0.12 z=7.14 busy=0.00 wc=-0.88
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.026 psi=1.524 batt=12.36 phi=-0.76 pref=-0.92 wref=-0.03 z=7.16 busy=0.00 wc=-0.65
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.028 psi=1.524 batt=12.36 phi=-0.82 pref=-0.92 wref=-0.01 z=7.17 busy=0.00 wc=-0.54
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.029 psi=1.524 batt=12.36 phi=-0.86 pref=-0.92 wref=-0.00 z=7.18 busy=0.00 wc=-0.21
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.030 psi=1.523 batt=12.36 phi=-0.88 pref=-0.92 wref=-0.00 z=7.18 busy=0.00 wc=-0.10
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.030 psi=1.522 batt=12.36 phi=-0.88 pref=-0.92 wref=-0.00 z=7.18 busy=0.00 wc=0.12
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.030 psi=1.521 batt=12.36 phi=-0.87 pref=-0.92 wref=-0.00 z=7.19 busy=0.00 wc=0.23
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.029 psi=1.519 batt=12.36 phi=-0.85 pref=-0.92 wref=0.00 z=7.19 busy=0.00 wc=0.32
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.029 psi=1.519 batt=12.36 phi=-0.83 pref=-0.92 wref=-0.00 z=7.20 busy=0.00 wc=-0.17
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.030 psi=1.523 batt=12.36 phi=-0.88 pref=-0.92 wref=-0.00 z=7.21 busy=0.00 wc=-0.92
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.033 psi=1.524 batt=12.36 phi=-0.95 pref=-0.92 wref=0.00 z=7.21 busy=0.00 wc=-0.41
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.034 psi=1.525 batt=12.36 phi=-0.98 pref=-0.92 wref=-0.00 z=7.20 busy=0.00 wc=-0.18
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.034 psi=1.523 batt=12.36 phi=-1.00 pref=-0.92 wref=-0.00 z=7.19 busy=0.00 wc=-0.38
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.035 psi=1.524 batt=12.36 phi=-1.03 pref=-0.92 wref=-0.00 z=7.18 busy=0.00 wc=0.01
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.035 psi=1.525 batt=12.36 phi=-1.02 pref=-0.92 wref=-0.00 z=7.17 busy=0.00 wc=0.08
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.035 psi=1.524 batt=12.36 phi=-1.02 pref=-0.92 wref=-0.00 z=7.16 busy=0.00 wc=0.06
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.035 psi=1.524 batt=12.36 phi=-1.03 pref=-0.92 wref=-0.00 z=7.15 busy=0.00 wc=-0.09
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.035 psi=1.525 batt=12.36 phi=-1.04 pref=-0.92 wref=-0.00 z=7.14 busy=0.00 wc=-0.27
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.036 psi=1.524 batt=12.36 phi=-1.06 pref=-0.92 wref=0.00 z=7.13 busy=0.00 wc=-0.31
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.037 psi=1.524 batt=12.36 phi=-1.08 pref=-0.92 wref=-0.00 z=7.11 busy=0.00 wc=-0.06
+status bal=1 drv=0 v=0.050 turn=0.00 src=0 x=-0.037 psi=1.522 batt=12.36 phi=-1.09 pref=-0.92 wref=-0.00 z=7.09 busy=0.00 wc=-0.11
+LOG_BEGIN rate=200 n=1000 total=60937 balanced_s=304.69 diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid gbias=-0.00944 batt=12.36
+59937 -0.0020 0.0874 -0.7485 -1.5278 -1.2732 -0.6366 -0.0208 0.0780 -0.0074 1.5252 1.7410 0.0000
+59938 -0.0017 0.0726 -0.7317 -1.5310 -0.6366 -1.2732 -0.0018 0.0632 -0.0062 1.5252 1.7404 0.0000
+59939 -0.0013 0.0726 -0.7005 -1.5342 -0.6366 -0.6366 -0.0018 0.0632 -0.0052 1.5252 1.7404 0.0000
+59940 -0.0011 0.0548 -0.6621 -1.5406 -1.2732 -0.6366 -0.0154 0.0454 -0.0070 1.5252 1.7404 0.0000
+59941 -0.0009 0.0548 -0.6507 -1.5437 -0.6366 -0.6366 -0.0154 0.0454 -0.0084 1.5252 1.7410 0.0000
+59942 -0.0007 0.0474 -0.6141 -1.5469 -0.6366 -0.6366 -0.0105 0.0380 -0.0086 1.5252 1.7404 0.0000
+59943 -0.0006 0.0452 -0.6057 -1.5533 -0.6366 -0.6366 -0.0190 0.0358 -0.0104 1.5250 1.7404 0.0000
+59944 -0.0004 0.0452 -0.5691 -1.5533 -0.6366 -0.6366 -0.0190 0.0358 -0.0118 1.5250 1.7404 0.0000
+59945 -0.0003 0.0560 -0.5535 -1.5565 -0.6366 -0.6366 -0.0209 0.0464 -0.0134 1.5248 1.7410 0.0000
+59946 0.0000 0.0590 -0.5088 -1.5597 -0.6366 -0.6366 -0.0124 0.0496 -0.0132 1.5246 1.7404 0.0000
+59947 0.0002 0.0590 -0.4893 -1.5597 0.0000 0.0000 -0.0124 0.0496 -0.0128 1.5246 1.7404 0.0000
+59948 0.0004 0.0464 -0.4473 -1.5628 -0.6366 -0.6366 0.0006 0.0370 -0.0104 1.5244 1.7404 0.0000
+59949 0.0007 0.0464 -0.4314 -1.5660 -0.6366 -0.6366 0.0006 0.0370 -0.0084 1.5244 1.7404 0.0000
+59950 0.0008 0.0166 -0.4026 -1.5660 0.0000 0.0000 0.0145 0.0070 -0.0042 1.5244 1.7404 0.0000
+59951 0.0006 -0.0062 -0.4092 -1.5660 -0.6366 0.0000 -0.0279 -0.0156 -0.0084 1.5244 1.7404 0.0000
+59952 0.0005 -0.0062 -0.3942 -1.5724 0.0000 -1.2732 -0.0279 -0.0156 -0.0118 1.5244 1.7404 0.0000
+59953 0.0005 0.0236 -0.3906 -1.5724 -0.6366 0.0000 -0.0213 0.0142 -0.0136 1.5246 1.7404 0.0000
+59954 0.0006 0.0512 -0.3597 -1.5724 0.0000 0.0000 -0.0291 0.0416 -0.0162 1.5244 1.7404 0.0000
+59955 0.0007 0.0512 -0.3123 -1.5756 -0.6366 -1.2732 -0.0291 0.0416 -0.0184 1.5242 1.7410 0.0000
+59956 0.0009 0.0620 -0.2862 -1.5788 -0.6366 0.0000 -0.0153 0.0524 -0.0178 1.5238 1.7404 0.0000
+59957 0.0012 0.0620 -0.2307 -1.5788 0.0000 -0.6366 -0.0153 0.0524 -0.0172 1.5238 1.7410 0.0000
+59958 0.0013 0.0584 -0.2037 -1.5819 0.0000 -0.6366 -0.0250 0.0490 -0.0186 1.5238 1.7410 0.0000
+59959 0.0016 0.0612 -0.1458 -1.5851 -0.6366 0.0000 0.0079 0.0516 -0.0138 1.5240 1.7410 0.0000
+59960 0.0020 0.0612 -0.1140 -1.5851 0.0000 0.0000 0.0079 0.0516 -0.0098 1.5242 1.7410 0.0000
+59961 0.0022 0.0490 -0.0606 -1.5851 -0.6366 0.0000 -0.0058 0.0396 -0.0090 1.5244 1.7404 0.0000
+59962 0.0024 0.0348 -0.0396 -1.5851 0.0000 0.0000 0.0002 0.0254 -0.0072 1.5244 1.7404 0.0000
+59963 0.0025 0.0348 0.0102 -1.5883 0.0000 -0.6366 0.0002 0.0254 -0.0058 1.5244 1.7410 0.0000
+59964 0.0024 0.0212 0.0258 -1.5883 0.0000 0.0000 -0.0342 0.0118 -0.0108 1.5244 1.7410 0.0000
+59965 0.0024 0.0212 0.0690 -1.5883 0.0000 0.0000 -0.0342 0.0118 -0.0150 1.5242 1.7410 0.0000
+59966 0.0024 0.0292 0.0936 -1.5883 0.0000 0.0000 -0.0153 0.0198 -0.0150 1.5242 1.7414 0.0000
+59967 0.0026 0.0320 0.1431 -1.5851 0.6366 0.0000 0.0032 0.0226 -0.0118 1.5244 1.7414 0.0000
+59968 0.0027 0.0320 0.1671 -1.5851 0.0000 0.6366 0.0032 0.0226 -0.0090 1.5246 1.7410 0.0000
+59969 0.0029 0.0242 0.2001 -1.5851 0.0000 0.0000 0.0045 0.0148 -0.0066 1.5248 1.7410 0.0000
+59970 0.0028 0.0118 0.2430 -1.5819 0.6366 0.0000 -0.0203 0.0024 -0.0090 1.5248 1.7414 0.0000
+59971 0.0028 0.0118 0.2580 -1.5819 0.0000 0.0000 -0.0203 0.0024 -0.0110 1.5246 1.7414 0.0000
+59972 0.0027 0.0192 0.3054 -1.5819 0.0000 0.0000 -0.0276 0.0098 -0.0138 1.5246 1.7414 0.0000
+59973 0.0027 0.0192 0.3249 -1.5819 0.0000 0.0000 -0.0276 0.0098 -0.0162 1.5244 1.7414 0.0000
+59974 0.0028 0.0386 0.3828 -1.5788 0.6366 0.0000 -0.0129 0.0292 -0.0156 1.5244 1.7418 0.0000
+59975 0.0030 0.0458 0.4188 -1.5788 0.0000 0.0000 0.0083 0.0364 -0.0114 1.5246 1.7424 0.0000
+59976 0.0033 0.0458 0.4824 -1.5756 0.6366 0.6366 0.0083 0.0364 -0.0078 1.5246 1.7414 0.0000
+59977 0.0035 0.0420 0.5196 -1.5756 0.0000 0.6366 0.0104 0.0326 -0.0044 1.5248 1.7418 0.0000
+59978 0.0037 0.0358 0.5832 -1.5724 0.6366 0.6366 0.0099 0.0264 -0.0018 1.5246 1.7414 0.0000
+59979 0.0039 0.0358 0.6204 -1.5692 0.6366 0.6366 0.0099 0.0264 0.0002 1.5244 1.7414 0.0000
+59980 0.0041 0.0260 0.6813 -1.5692 0.0000 0.0000 0.0012 0.0166 0.0006 1.5242 1.7414 0.0000
+59981 0.0042 0.0260 0.7200 -1.5660 0.6366 0.6366 0.0012 0.0166 0.0008 1.5238 1.7410 0.0000
+59982 0.0043 0.0230 0.7806 -1.5628 0.6366 0.6366 0.0005 0.0136 0.0008 1.5234 1.7414 0.0000
+59983 0.0043 0.0244 0.8163 -1.5597 0.0000 1.2732 -0.0188 0.0150 -0.0028 1.5230 1.7410 0.0000
+59984 0.0043 0.0244 0.8649 -1.5565 1.2732 0.0000 -0.0188 0.0150 -0.0056 1.5226 1.7410 0.0000
+59985 0.0044 0.0344 0.9357 -1.5533 0.6366 1.2732 -0.0014 0.0250 -0.0048 1.5220 1.7410 0.0000
+59986 0.0045 0.0378 0.9813 -1.5469 0.6366 1.2732 -0.0206 0.0284 -0.0076 1.5216 1.7404 0.0000
+59987 0.0045 0.0378 1.0563 -1.5437 0.6366 0.6366 -0.0206 0.0284 -0.0098 1.5212 1.7404 0.0000
+59988 0.0047 0.0480 1.1100 -1.5374 1.2732 1.2732 -0.0040 0.0384 -0.0086 1.5208 1.7404 0.0000
+59989 0.0049 0.0480 1.1931 -1.5342 0.6366 0.6366 -0.0040 0.0384 -0.0078 1.5204 1.7404 0.0000
+59990 0.0051 0.0480 1.2507 -1.5278 1.2732 1.2732 -0.0040 0.0386 -0.0070 1.5200 1.7400 0.0000
+59991 0.0052 0.0448 1.3344 -1.5215 0.6366 1.2732 -0.0270 0.0352 -0.0104 1.5198 1.7400 0.0000
+59992 0.0053 0.0448 1.3929 -1.5183 1.2732 1.2732 -0.0270 0.0352 -0.0134 1.5196 1.7396 0.0000
+59993 0.0055 0.0392 1.4790 -1.5087 1.2732 1.2732 0.0202 0.0296 -0.0074 1.5194 1.7396 0.0000
+59994 0.0056 0.0054 1.5210 -1.5055 0.6366 1.2732 0.0093 -0.0042 -0.0042 1.5196 1.7396 0.0000
+59995 0.0056 0.0054 1.5918 -1.4992 1.2732 1.2732 0.0093 -0.0042 -0.0018 1.5200 1.7396 0.0000
+59996 0.0057 -0.0334 1.6200 -1.4896 1.9098 1.2732 0.0457 -0.0428 0.0066 1.5202 1.7400 0.0000
+59997 0.0055 -0.0876 1.6428 -1.4833 1.2732 1.9098 0.0645 -0.0970 0.0168 1.5210 1.7396 0.0000
+59998 0.0054 -0.0876 1.6386 -1.4737 1.9098 1.9098 0.0645 -0.0970 0.0252 1.5214 1.7396 0.0000
+59999 0.0049 -0.1480 1.6143 -1.4673 1.2732 1.2732 0.0630 -0.1576 0.0318 1.5220 1.7400 0.0000
+60000 0.0045 -0.1480 1.6038 -1.4610 1.2732 1.2732 0.0630 -0.1576 0.0370 1.5222 1.7396 0.0000
+60001 0.0034 -0.1990 1.5351 -1.4514 1.9098 1.9098 -0.0077 -0.2084 0.0288 1.5224 1.7396 0.0000
+60002 0.0024 -0.1936 1.4928 -1.4419 1.9098 1.9098 -0.0063 -0.2030 0.0224 1.5220 1.7396 0.0000
+60003 0.0014 -0.1936 1.4184 -1.4355 1.2732 1.2732 -0.0063 -0.2030 0.0168 1.5218 1.7390 0.0000
+60004 0.0007 -0.1780 1.3764 -1.4260 1.2732 1.9098 0.0311 -0.1874 0.0190 1.5218 1.7390 0.0000
+60005 -0.0001 -0.1886 1.2978 -1.4196 1.2732 1.2732 0.0277 -0.1980 0.0202 1.5218 1.7390 0.0000
+60006 -0.0009 -0.1886 1.2420 -1.4132 1.2732 1.9098 0.0277 -0.1980 0.0212 1.5218 1.7390 0.0000
+60007 -0.0019 -0.1850 1.1574 -1.4069 1.9098 1.2732 -0.0025 -0.1944 0.0168 1.5220 1.7396 0.0000
+60008 -0.0028 -0.1850 1.0968 -1.4005 1.2732 1.2732 -0.0025 -0.1944 0.0130 1.5216 1.7396 0.0000
+60009 -0.0036 -0.1736 1.0101 -1.3910 1.2732 1.2732 0.0086 -0.1830 0.0118 1.5214 1.7390 0.0000
+60010 -0.0045 -0.1734 0.9477 -1.3878 1.2732 1.2732 -0.0038 -0.1828 0.0088 1.5214 1.7386 0.0000
+60011 -0.0053 -0.1734 0.8574 -1.3814 0.6366 1.2732 -0.0038 -0.1828 0.0062 1.5214 1.7390 0.0000
+60012 -0.0058 -0.1580 0.7947 -1.3750 1.2732 1.2732 0.0511 -0.1674 0.0140 1.5214 1.7390 0.0000
+60013 -0.0066 -0.1540 0.7035 -1.3687 1.2732 1.2732 -0.0015 -0.1636 0.0110 1.5214 1.7386 0.0000
+60014 -0.0073 -0.1540 0.6210 -1.3655 0.6366 0.6366 -0.0015 -0.1636 0.0084 1.5212 1.7386 0.0000
+60015 -0.0080 -0.1316 0.5619 -1.3623 0.6366 0.6366 -0.0174 -0.1410 0.0036 1.5210 1.7386 0.0000
+60016 -0.0087 -0.1316 0.4716 -1.3559 1.2732 1.2732 -0.0174 -0.1410 -0.0004 1.5206 1.7386 0.0000
+60017 -0.0094 -0.1084 0.4179 -1.3528 0.6366 0.6366 -0.0314 -0.1178 -0.0062 1.5202 1.7386 0.0000
+60018 -0.0096 -0.0824 0.3480 -1.3496 0.6366 0.6366 0.0321 -0.0918 0.0004 1.5202 1.7386 0.0000
+60019 -0.0098 -0.0824 0.3042 -1.3464 0.6366 0.6366 0.0321 -0.0918 0.0060 1.5204 1.7386 0.0000
+60020 -0.0099 -0.0824 0.2313 -1.3432 0.6366 0.6366 0.0466 -0.0918 0.0130 1.5208 1.7386 0.0000
+60021 -0.0104 -0.0890 0.1788 -1.3432 0.0000 0.0000 -0.0155 -0.0986 0.0078 1.5210 1.7386 0.0000
+60022 -0.0108 -0.0890 0.0972 -1.3432 0.0000 0.6366 -0.0155 -0.0986 0.0036 1.5208 1.7386 0.0000
+60023 -0.0112 -0.0602 0.0564 -1.3368 0.6366 0.6366 -0.0177 -0.0696 -0.0004 1.5204 1.7382 0.0000
+60024 -0.0115 -0.0602 -0.0141 -1.3368 0.6366 0.0000 -0.0177 -0.0696 -0.0036 1.5202 1.7386 0.0000
+60025 -0.0116 -0.0382 -0.0465 -1.3368 0.0000 0.0000 0.0152 -0.0476 -0.0004 1.5200 1.7386 0.0000
+60026 -0.0117 -0.0564 -0.1131 -1.3368 0.0000 0.0000 0.0228 -0.0658 0.0038 1.5200 1.7386 0.0000
+60027 -0.0118 -0.0564 -0.1587 -1.3368 0.6366 0.0000 0.0228 -0.0658 0.0070 1.5202 1.7390 0.0000
+60028 -0.0121 -0.0524 -0.2307 -1.3368 -0.6366 -0.6366 -0.0162 -0.0620 0.0028 1.5204 1.7396 0.0000
+60029 -0.0119 -0.0086 -0.2682 -1.3400 0.0000 -0.6366 0.0289 -0.0180 0.0074 1.5206 1.7396 0.0000
+60030 -0.0117 -0.0086 -0.2901 -1.3400 0.0000 0.0000 0.0289 -0.0180 0.0112 1.5208 1.7396 0.0000
+60031 -0.0117 0.0058 -0.3327 -1.3432 0.0000 -0.6366 -0.0070 -0.0036 0.0078 1.5210 1.7396 0.0000
+60032 -0.0116 0.0058 -0.3480 -1.3432 -0.6366 -0.6366 -0.0070 -0.0036 0.0052 1.5208 1.7400 0.0000
+60033 -0.0114 0.0088 -0.3894 -1.3464 -0.6366 0.0000 0.0321 -0.0006 0.0100 1.5208 1.7396 0.0000
+60034 -0.0113 -0.0046 -0.4101 -1.3496 0.0000 -0.6366 0.0130 -0.0140 0.0106 1.5206 1.7404 0.0000
+60035 -0.0112 -0.0046 -0.4587 -1.3496 0.0000 -0.6366 0.0130 -0.0140 0.0110 1.5206 1.7404 0.0000
+60036 -0.0111 -0.0190 -0.4887 -1.3496 0.0000 0.0000 0.0241 -0.0284 0.0134 1.5204 1.7404 0.0000
+60037 -0.0111 -0.0368 -0.5550 -1.3528 -0.6366 -0.6366 0.0170 -0.0462 0.0140 1.5202 1.7404 0.0000
+60038 -0.0112 -0.0368 -0.5946 -1.3559 -0.6366 -0.6366 0.0170 -0.0462 0.0144 1.5202 1.7404 0.0000
+60039 -0.0114 -0.0578 -0.6741 -1.3623 -0.6366 -1.2732 0.0129 -0.0672 0.0142 1.5200 1.7404 0.0000
+60040 -0.0115 -0.0578 -0.7278 -1.3623 -0.6366 0.0000 0.0129 -0.0672 0.0138 1.5200 1.7410 0.0000
+60041 -0.0118 -0.0752 -0.8160 -1.3687 -0.6366 -1.2732 0.0084 -0.0846 0.0128 1.5198 1.7404 0.0000
+60042 -0.0122 -0.0902 -0.8925 -1.3687 -0.6366 -0.6366 -0.0098 -0.0998 0.0086 1.5198 1.7410 0.0000
+60043 -0.0127 -0.0902 -0.9987 -1.3750 -0.6366 -0.6366 -0.0098 -0.0998 0.0052 1.5198 1.7410 0.0000
+60044 -0.0131 -0.0834 -1.0920 -1.3814 -1.2732 -1.2732 -0.0214 -0.0928 0.0004 1.5200 1.7414 0.0000
+60045 -0.0135 -0.0702 -1.1661 -1.3846 -0.6366 -1.2732 -0.0256 -0.0796 -0.0044 1.5200 1.7410 0.0000
+60046 -0.0140 -0.0702 -1.2708 -1.3910 -1.2732 -1.2732 -0.0256 -0.0796 -0.0082 1.5202 1.7414 0.0000
+60047 -0.0143 -0.0392 -1.3341 -1.3941 -0.6366 -0.6366 -0.0461 -0.0488 -0.0152 1.5204 1.7414 0.0000
+60048 -0.0147 -0.0392 -1.4283 -1.4005 -1.2732 -1.2732 -0.0461 -0.0488 -0.0206 1.5208 1.7414 0.0000
+60049 -0.0146 0.0048 -1.4730 -1.4069 -1.2732 -1.2732 -0.0086 -0.0046 -0.0186 1.5212 1.7414 0.0000
+60050 -0.0145 0.0162 -1.5402 -1.4132 -1.9098 -1.2732 -0.0067 0.0066 -0.0166 1.5220 1.7414 0.0000
+60051 -0.0144 0.0162 -1.5813 -1.4196 -1.2732 -1.2732 -0.0067 0.0066 -0.0148 1.5226 1.7414 0.0000
+60052 -0.0143 0.0512 -1.6317 -1.4292 -1.2732 -1.9098 -0.0484 0.0416 -0.0208 1.5234 1.7414 0.0000
+60053 -0.0136 0.1304 -1.6113 -1.4355 -1.2732 -1.2732 -0.0026 0.1210 -0.0174 1.5238 1.7414 0.0000
+60054 -0.0129 0.1304 -1.6161 -1.4419 -1.2732 -1.2732 -0.0026 0.1210 -0.0146 1.5240 1.7418 0.0000
+60055 -0.0120 0.1722 -1.5687 -1.4514 -1.9098 -2.5464 -0.0134 0.1628 -0.0142 1.5242 1.7414 0.0000
+60056 -0.0112 0.1722 -1.5417 -1.4610 -1.9098 -1.2732 -0.0134 0.1628 -0.0138 1.5242 1.7418 0.0000
+60057 -0.0102 0.1800 -1.4844 -1.4673 -1.2732 -1.2732 -0.0005 0.1706 -0.0110 1.5240 1.7418 0.0000
+60058 -0.0093 0.1802 -1.4505 -1.4769 -1.2732 -1.9098 -0.0133 0.1708 -0.0112 1.5240 1.7418 0.0000
+60059 -0.0085 0.1802 -1.4004 -1.4833 -1.9098 -1.9098 -0.0133 0.1708 -0.0112 1.5240 1.7414 0.0000
+60060 -0.0075 0.1806 -1.3308 -1.4928 -1.9098 -1.2732 0.0081 0.1712 -0.0074 1.5240 1.7418 0.0000
+60061 -0.0066 0.1688 -1.2912 -1.4992 -1.2732 -1.2732 -0.0044 0.1594 -0.0066 1.5240 1.7418 0.0000
+60062 -0.0058 0.1688 -1.2201 -1.5087 -1.2732 -1.9098 -0.0044 0.1594 -0.0060 1.5240 1.7418 0.0000
+60063 -0.0051 0.1534 -1.1820 -1.5151 -1.2732 -1.2732 -0.0154 0.1440 -0.0072 1.5240 1.7418 0.0000
+60064 -0.0044 0.1534 -1.1130 -1.5183 -1.2732 -1.2732 -0.0154 0.1440 -0.0084 1.5240 1.7418 0.0000
+60065 -0.0038 0.1314 -1.0800 -1.5278 -1.2732 -1.9098 -0.0163 0.1220 -0.0096 1.5240 1.7418 0.0000
+60066 -0.0032 0.1222 -1.0230 -1.5310 -1.2732 -0.6366 -0.0079 0.1128 -0.0090 1.5240 1.7418 0.0000
+60067 -0.0026 0.1222 -0.9897 -1.5406 -1.2732 -1.2732 -0.0079 0.1128 -0.0086 1.5240 1.7418 0.0000
+60068 -0.0020 0.1094 -0.9327 -1.5437 -1.2732 -1.2732 0.0073 0.0998 -0.0056 1.5242 1.7418 0.0000
+60069 -0.0015 0.0954 -0.9081 -1.5501 -1.2732 -0.6366 -0.0066 0.0858 -0.0056 1.5242 1.7418 0.0000
+60070 -0.0011 0.0954 -0.8541 -1.5565 -0.6366 -1.2732 -0.0066 0.0858 -0.0056 1.5240 1.7414 0.0000
+60071 -0.0008 0.0862 -0.8268 -1.5597 -1.2732 -1.2732 -0.0288 0.0768 -0.0094 1.5240 1.7418 0.0000
+60072 -0.0004 0.0914 -0.7725 -1.5628 -0.6366 -0.6366 -0.0098 0.0820 -0.0094 1.5238 1.7414 0.0000
+60073 0.0000 0.0914 -0.7428 -1.5692 -1.2732 -0.6366 -0.0098 0.0820 -0.0092 1.5236 1.7414 0.0000
+60074 0.0004 0.0776 -0.7059 -1.5724 -0.6366 -1.2732 0.0084 0.0682 -0.0060 1.5234 1.7418 0.0000
+60075 0.0009 0.0776 -0.6516 -1.5756 -0.6366 0.0000 0.0084 0.0682 -0.0032 1.5234 1.7418 0.0000
+60076 0.0010 0.0478 -0.6396 -1.5788 -0.6366 -1.2732 -0.0279 0.0384 -0.0076 1.5232 1.7414 0.0000
+60077 0.0011 0.0500 -0.5979 -1.5851 -0.6366 -0.6366 -0.0181 0.0404 -0.0092 1.5232 1.7424 0.0000
+60078 0.0013 0.0500 -0.5829 -1.5883 -0.6366 -0.6366 -0.0181 0.0404 -0.0108 1.5234 1.7418 0.0000
+60079 0.0015 0.0640 -0.5322 -1.5915 -0.6366 -0.6366 -0.0246 0.0546 -0.0132 1.5234 1.7424 0.0000
+60080 0.0017 0.0688 -0.5052 -1.5915 -0.6366 -0.6366 -0.0099 0.0592 -0.0124 1.5234 1.7418 0.0000
+60081 0.0020 0.0688 -0.4503 -1.5979 -0.6366 -0.6366 -0.0099 0.0592 -0.0118 1.5234 1.7418 0.0000
+60082 0.0023 0.0592 -0.4251 -1.5979 0.0000 -0.6366 -0.0037 0.0496 -0.0104 1.5234 1.7418 0.0000
+60083 0.0026 0.0592 -0.3705 -1.6010 -0.6366 0.0000 -0.0037 0.0496 -0.0090 1.5236 1.7414 0.0000
+60084 0.0028 0.0454 -0.3489 -1.6010 -0.6366 0.0000 0.0126 0.0360 -0.0050 1.5236 1.7414 0.0000
+60085 0.0029 0.0288 -0.3078 -1.6042 -0.6366 -0.6366 -0.0137 0.0194 -0.0066 1.5238 1.7414 0.0000
+60086 0.0030 0.0288 -0.2895 -1.6042 0.0000 0.0000 -0.0137 0.0194 -0.0078 1.5236 1.7414 0.0000
+60087 0.0030 0.0288 -0.2484 -1.6074 -0.6366 -0.6366 -0.0119 0.0194 -0.0084 1.5232 1.7414 0.0000
+60088 0.0030 0.0224 -0.2370 -1.6074 0.0000 0.0000 -0.0207 0.0130 -0.0106 1.5230 1.7414 0.0000
+60089 0.0030 0.0224 -0.2127 -1.6074 0.0000 0.0000 -0.0207 0.0130 -0.0124 1.5226 1.7414 0.0000
+60090 0.0030 0.0130 -0.1773 -1.6106 -0.6366 -0.6366 -0.0112 0.0036 -0.0120 1.5224 1.7414 0.0000
+60091 0.0030 0.0130 -0.1695 -1.6106 0.0000 0.0000 -0.0112 0.0036 -0.0118 1.5224 1.7418 0.0000
+60092 0.0030 0.0140 -0.1332 -1.6106 0.0000 -0.6366 -0.0193 0.0046 -0.0132 1.5224 1.7418 0.0000
+60093 0.0031 0.0238 -0.1191 -1.6106 0.0000 0.0000 -0.0018 0.0144 -0.0112 1.5226 1.7418 0.0000
+60094 0.0032 0.0238 -0.0765 -1.6106 0.0000 0.0000 -0.0018 0.0144 -0.0094 1.5228 1.7418 0.0000
+60095 0.0032 0.0138 -0.0663 -1.6106 0.0000 0.0000 -0.0041 0.0042 -0.0084 1.5230 1.7418 0.0000
+60096 0.0032 0.0066 -0.0330 -1.6106 0.0000 0.0000 -0.0050 -0.0030 -0.0078 1.5230 1.7418 0.0000
+60097 0.0032 0.0066 -0.0261 -1.6106 0.0000 0.0000 -0.0050 -0.0030 -0.0072 1.5232 1.7418 0.0000
+60098 0.0031 0.0126 0.0123 -1.6106 0.0000 0.0000 -0.0198 0.0030 -0.0094 1.5232 1.7418 0.0000
+60099 0.0031 0.0126 0.0231 -1.6106 0.0000 0.0000 -0.0198 0.0030 -0.0112 1.5232 1.7418 0.0000
+60100 0.0031 0.0244 0.0684 -1.6106 0.6366 0.0000 -0.0117 0.0150 -0.0114 1.5232 1.7424 0.0000
+60101 0.0032 0.0252 0.0912 -1.6106 0.0000 0.0000 -0.0078 0.0158 -0.0106 1.5232 1.7424 0.0000
+60102 0.0033 0.0252 0.1371 -1.6106 0.0000 0.0000 -0.0078 0.0158 -0.0102 1.5232 1.7424 0.0000
+60103 0.0033 0.0216 0.1551 -1.6106 0.0000 0.0000 -0.0051 0.0122 -0.0092 1.5232 1.7424 0.0000
+60104 0.0034 0.0180 0.1845 -1.6074 0.0000 0.6366 -0.0050 0.0086 -0.0084 1.5232 1.7418 0.0000
+60105 0.0034 0.0180 0.2298 -1.6074 0.6366 0.0000 -0.0050 0.0086 -0.0078 1.5232 1.7418 0.0000
+60106 0.0035 0.0178 0.2481 -1.6042 0.0000 0.6366 -0.0073 0.0084 -0.0076 1.5232 1.7418 0.0000
+60107 0.0035 0.0178 0.2946 -1.6042 0.6366 0.0000 -0.0073 0.0084 -0.0076 1.5232 1.7424 0.0000
+60108 0.0035 0.0176 0.3138 -1.6042 0.0000 0.0000 -0.0143 0.0082 -0.0088 1.5232 1.7424 0.0000
+60109 0.0035 0.0254 0.3651 -1.6042 0.0000 0.0000 -0.0111 0.0160 -0.0092 1.5230 1.7418 0.0000
+60110 0.0036 0.0254 0.3897 -1.6010 0.6366 0.6366 -0.0111 0.0160 -0.0094 1.5228 1.7424 0.0000
+60111 0.0037 0.0404 0.4497 -1.6010 0.0000 0.6366 -0.0123 0.0310 -0.0098 1.5228 1.7418 0.0000
+60112 0.0040 0.0508 0.4902 -1.5979 0.6366 0.0000 0.0070 0.0414 -0.0068 1.5226 1.7424 0.0000
+60113 0.0043 0.0508 0.5604 -1.5979 0.0000 0.0000 0.0070 0.0414 -0.0042 1.5226 1.7418 0.0000
+60114 0.0044 0.0464 0.6021 -1.5947 0.0000 1.2732 -0.0036 0.0368 -0.0040 1.5224 1.7414 0.0000
+60115 0.0046 0.0464 0.6732 -1.5915 0.6366 0.0000 -0.0036 0.0368 -0.0040 1.5222 1.7414 0.0000
+60116 0.0048 0.0452 0.7218 -1.5883 0.6366 1.2732 0.0007 0.0356 -0.0030 1.5220 1.7414 0.0000
+60117 0.0050 0.0452 0.7941 -1.5883 0.0000 0.0000 -0.0077 0.0356 -0.0038 1.5218 1.7414 0.0000
+60118 0.0052 0.0452 0.8412 -1.5851 0.6366 1.2732 -0.0077 0.0356 -0.0044 1.5214 1.7414 0.0000
+60119 0.0054 0.0482 0.9039 -1.5788 0.6366 0.6366 -0.0009 0.0388 -0.0036 1.5212 1.7410 0.0000
+60120 0.0056 0.0524 0.9861 -1.5756 1.2732 0.6366 -0.0081 0.0430 -0.0044 1.5208 1.7410 0.0000
+60121 0.0058 0.0524 1.0425 -1.5724 0.6366 1.2732 -0.0081 0.0430 -0.0050 1.5206 1.7414 0.0000
+60122 0.0060 0.0598 1.1325 -1.5660 0.6366 0.6366 -0.0003 0.0504 -0.0040 1.5202 1.7410 0.0000
+60123 0.0063 0.0598 1.1964 -1.5628 1.2732 0.6366 -0.0003 0.0504 -0.0032 1.5200 1.7410 0.0000
+60124 0.0065 0.0632 1.2918 -1.5597 0.6366 1.2732 -0.0210 0.0536 -0.0064 1.5196 1.7410 0.0000
+60125 0.0068 0.0692 1.3653 -1.5533 1.2732 1.2732 -0.0027 0.0596 -0.0056 1.5194 1.7414 0.0000
+60126 0.0071 0.0692 1.4673 -1.5437 1.2732 1.2732 -0.0027 0.0596 -0.0050 1.5192 1.7410 0.0000
+60127 0.0075 0.0544 1.5384 -1.5406 0.6366 1.2732 0.0348 0.0450 0.0022 1.5192 1.7410 0.0000
+60128 0.0075 0.0110 1.6164 -1.5342 1.2732 1.2732 0.0037 0.0014 0.0026 1.5192 1.7410 0.0000
+60129 0.0075 0.0110 1.6677 -1.5278 1.2732 1.2732 0.0037 0.0014 0.0028 1.5194 1.7404 0.0000
+60130 0.0077 -0.0364 1.7241 -1.5183 1.9098 1.2732 0.0800 -0.0460 0.0166 1.5198 1.7410 0.0000
+60131 0.0079 -0.0364 1.7586 -1.5119 1.2732 1.9098 0.0800 -0.0460 0.0278 1.5204 1.7404 0.0000
+60132 0.0077 -0.1098 1.7772 -1.5024 1.9098 1.9098 0.0736 -0.1194 0.0358 1.5210 1.7404 0.0000
+60133 0.0070 -0.1810 1.7301 -1.4960 1.2732 1.2732 0.0556 -0.1904 0.0392 1.5216 1.7410 0.0000
+60134 0.0064 -0.1810 1.6929 -1.4896 1.9098 1.2732 0.0556 -0.1904 0.0418 1.5216 1.7410 0.0000
+60135 0.0051 -0.2142 1.6494 -1.4769 1.9098 1.9098 -0.0303 -0.2236 0.0288 1.5216 1.7410 0.0000
+60136 0.0042 -0.1966 1.5828 -1.4705 1.2732 1.9098 0.0135 -0.2062 0.0256 1.5214 1.7404 0.0000
+60137 0.0032 -0.1966 1.5405 -1.4642 1.9098 1.2732 0.0135 -0.2062 0.0232 1.5212 1.7404 0.0000
+60138 0.0023 -0.2014 1.4637 -1.4514 1.9098 2.5464 0.0088 -0.2108 0.0202 1.5212 1.7404 0.0000
+60139 0.0013 -0.2014 1.4103 -1.4451 1.2732 1.2732 0.0088 -0.2108 0.0178 1.5212 1.7404 0.0000
+60140 0.0005 -0.2032 1.3245 -1.4387 1.2732 1.2732 0.0441 -0.2126 0.0222 1.5214 1.7400 0.0000
+60141 -0.0006 -0.2138 1.2552 -1.4292 1.9098 1.9098 0.0006 -0.2234 0.0180 1.5216 1.7404 0.0000
+60142 -0.0016 -0.2138 1.1544 -1.4196 1.2732 1.9098 0.0006 -0.2234 0.0146 1.5214 1.7404 0.0000
+60143 -0.0026 -0.1940 1.0875 -1.4132 1.9098 1.2732 0.0004 -0.2034 0.0116 1.5214 1.7404 0.0000
+60144 -0.0034 -0.1712 1.0008 -1.4069 1.2732 1.2732 -0.0032 -0.1808 0.0086 1.5212 1.7404 0.0000
+60145 -0.0043 -0.1712 0.9375 -1.4005 1.2732 1.2732 -0.0032 -0.1808 0.0062 1.5210 1.7404 0.0000
+60146 -0.0050 -0.1662 0.8499 -1.3941 0.6366 1.2732 0.0204 -0.1756 0.0084 1.5208 1.7404 0.0000
+60147 -0.0058 -0.1664 0.7806 -1.3878 1.2732 1.2732 -0.0017 -0.1760 0.0064 1.5208 1.7404 0.0000
+60148 -0.0066 -0.1664 0.6804 -1.3846 0.6366 1.2732 -0.0017 -0.1760 0.0046 1.5208 1.7400 0.0000
+60149 -0.0072 -0.1370 0.6045 -1.3814 1.2732 0.6366 0.0087 -0.1464 0.0050 1.5208 1.7396 0.0000
+60150 -0.0078 -0.1370 0.5412 -1.3750 1.2732 0.6366 0.0087 -0.1464 0.0054 1.5208 1.7400 0.0000
+60151 -0.0083 -0.1198 0.4560 -1.3719 0.0000 1.2732 0.0240 -0.1294 0.0084 1.5206 1.7400 0.0000
+60152 -0.0089 -0.1208 0.3951 -1.3687 1.2732 0.6366 -0.0206 -0.1302 0.0032 1.5204 1.7396 0.0000
+60153 -0.0096 -0.1208 0.3027 -1.3623 0.6366 0.6366 -0.0206 -0.1302 -0.0012 1.5202 1.7400 0.0000
+60154 -0.0100 -0.1034 0.2442 -1.3623 0.6366 0.6366 0.0107 -0.1128 0.0006 1.5200 1.7400 0.0000
+60155 -0.0105 -0.0890 0.1626 -1.3559 0.0000 0.6366 -0.0300 -0.0986 -0.0050 1.5200 1.7400 0.0000
+60156 -0.0111 -0.0890 0.1047 -1.3559 0.6366 0.0000 -0.0300 -0.0986 -0.0096 1.5200 1.7404 0.0000
+60157 -0.0112 -0.0568 0.0354 -1.3559 0.6366 0.0000 0.0152 -0.0662 -0.0054 1.5200 1.7400 0.0000
+60158 -0.0114 -0.0568 -0.0075 -1.3528 0.0000 0.6366 0.0152 -0.0662 -0.0018 1.5202 1.7400 0.0000
+60159 -0.0114 -0.0420 -0.0714 -1.3528 0.6366 0.0000 0.0167 -0.0514 0.0014 1.5204 1.7404 0.0000
+60160 -0.0116 -0.0400 -0.1080 -1.3528 0.0000 -0.6366 -0.0046 -0.0496 0.0002 1.5206 1.7410 0.0000
+60161 -0.0118 -0.0400 -0.1698 -1.3559 -0.6366 0.0000 -0.0046 -0.0496 -0.0008 1.5206 1.7404 0.0000
+60162 -0.0118 -0.0162 -0.1977 -1.3559 0.0000 -0.6366 -0.0044 -0.0258 -0.0014 1.5208 1.7410 0.0000
+60163 -0.0115 0.0126 -0.2373 -1.3591 0.0000 -0.6366 0.0288 0.0030 0.0038 1.5208 1.7414 0.0000
+60164 -0.0113 0.0126 -0.2640 -1.3623 -0.6366 0.0000 0.0288 0.0030 0.0084 1.5210 1.7414 0.0000
+60165 -0.0111 0.0152 -0.2736 -1.3623 0.0000 -0.6366 0.0070 0.0058 0.0082 1.5210 1.7418 0.0000
+60166 -0.0110 0.0152 -0.3111 -1.3655 -0.6366 -0.6366 0.0070 0.0058 0.0080 1.5208 1.7414 0.0000
+60167 -0.0107 0.0144 -0.3207 -1.3687 0.0000 -0.6366 0.0321 0.0050 0.0122 1.5208 1.7424 0.0000
+60168 -0.0106 0.0016 -0.3648 -1.3687 0.0000 -0.6366 0.0023 -0.0078 0.0106 1.5208 1.7418 0.0000
+60169 -0.0105 0.0016 -0.3816 -1.3719 -0.6366 -0.6366 0.0023 -0.0078 0.0090 1.5206 1.7424 0.0000
+60170 -0.0104 -0.0088 -0.4314 -1.3750 -0.6366 -0.6366 0.0293 -0.0182 0.0126 1.5204 1.7424 0.0000
+60171 -0.0104 -0.0280 -0.4656 -1.3750 0.0000 0.0000 0.0093 -0.0374 0.0122 1.5204 1.7428 0.0000
+60172 -0.0105 -0.0280 -0.5271 -1.3814 -0.6366 -1.2732 0.0093 -0.0374 0.0116 1.5202 1.7428 0.0000
+60173 -0.0105 -0.0450 -0.5706 -1.3814 -0.6366 0.0000 0.0197 -0.0544 0.0130 1.5200 1.7428 0.0000
+60174 -0.0106 -0.0450 -0.6429 -1.3846 0.0000 -1.2732 0.0197 -0.0544 0.0140 1.5200 1.7434 0.0000
+60175 -0.0109 -0.0656 -0.7002 -1.3878 -0.6366 0.0000 -0.0082 -0.0750 0.0100 1.5200 1.7428 0.0000
+60176 -0.0113 -0.0688 -0.7851 -1.3878 -0.6366 -0.6366 -0.0135 -0.0782 0.0058 1.5198 1.7434 0.0000
+60177 -0.0116 -0.0688 -0.8502 -1.3910 -0.6366 -0.6366 -0.0135 -0.0782 0.0022 1.5200 1.7428 0.0000
+60178 -0.0119 -0.0708 -0.9450 -1.4005 -1.2732 -1.2732 0.0107 -0.0802 0.0036 1.5200 1.7428 0.0000
+60179 -0.0123 -0.0722 -1.0311 -1.4005 -0.6366 -0.6366 -0.0205 -0.0816 -0.0008 1.5202 1.7434 0.0000
+60180 -0.0127 -0.0722 -1.1043 -1.4069 -0.6366 -0.6366 -0.0205 -0.0816 -0.0044 1.5204 1.7428 0.0000
+60181 -0.0130 -0.0516 -1.1976 -1.4132 -1.2732 -1.2732 -0.0278 -0.0612 -0.0086 1.5206 1.7428 0.0000
+60182 -0.0133 -0.0516 -1.2651 -1.4164 -0.6366 -1.2732 -0.0278 -0.0612 -0.0122 1.5210 1.7428 0.0000
+60183 -0.0134 -0.0158 -1.3440 -1.4228 -1.2732 -1.2732 -0.0152 -0.0254 -0.0128 1.5212 1.7428 0.0000
+60184 -0.0134 0.0024 -1.3869 -1.4292 -1.2732 -0.6366 -0.0221 -0.0070 -0.0144 1.5216 1.7428 0.0000
+60185 -0.0135 0.0024 -1.4586 -1.4355 -1.2732 -1.2732 -0.0221 -0.0070 -0.0158 1.5222 1.7434 0.0000
+60186 -0.0133 0.0272 -1.4916 -1.4419 -1.2732 -1.9098 -0.0121 0.0178 -0.0152 1.5228 1.7434 0.0000
+60187 -0.0131 0.0652 -1.5315 -1.4483 -1.2732 -1.2732 -0.0281 0.0556 -0.0174 1.5236 1.7434 0.0000
+60188 -0.0128 0.0652 -1.5429 -1.4546 -1.2732 -1.2732 -0.0281 0.0556 -0.0192 1.5240 1.7438 0.0000
+60189 -0.0123 0.1290 -1.5477 -1.4610 -1.2732 -1.2732 -0.0316 0.1196 -0.0214 1.5244 1.7438 0.0000
+60190 -0.0117 0.1290 -1.5228 -1.4705 -1.2732 -1.9098 -0.0316 0.1196 -0.0230 1.5244 1.7438 0.0000
+60191 -0.0109 0.1590 -1.5030 -1.4769 -1.9098 -1.9098 0.0024 0.1496 -0.0182 1.5246 1.7434 0.0000
+60192 -0.0102 0.1632 -1.4562 -1.4833 -1.2732 -1.2732 -0.0358 0.1538 -0.0210 1.5246 1.7438 0.0000
+60193 -0.0095 0.1632 -1.4331 -1.4928 -1.9098 -1.2732 -0.0358 0.1538 -0.0234 1.5244 1.7438 0.0000
+60194 -0.0086 0.1722 -1.3896 -1.5024 -1.2732 -1.9098 0.0050 0.1628 -0.0180 1.5242 1.7438 0.0000
+60195 -0.0078 0.1674 -1.3296 -1.5087 -1.2732 -1.2732 -0.0166 0.1580 -0.0176 1.5244 1.7438 0.0000
+60196 -0.0070 0.1674 -1.2942 -1.5183 -1.9098 -1.9098 -0.0166 0.1580 -0.0170 1.5244 1.7434 0.0000
+60197 -0.0062 0.1520 -1.2357 -1.5215 -1.2732 -1.2732 -0.0039 0.1424 -0.0144 1.5242 1.7434 0.0000
+60198 -0.0055 0.1520 -1.2021 -1.5278 -1.2732 -1.2732 -0.0039 0.1424 -0.0122 1.5244 1.7434 0.0000
+60199 -0.0049 0.1316 -1.1484 -1.5342 -1.2732 -1.2732 -0.0155 0.1222 -0.0126 1.5244 1.7438 0.0000
+60200 -0.0042 0.1220 -1.1247 -1.5406 -1.2732 -1.2732 0.0048 0.1126 -0.0092 1.5244 1.7438 0.0000
+60201 -0.0035 0.1220 -1.0722 -1.5469 -1.2732 -1.2732 0.0048 0.1126 -0.0066 1.5246 1.7434 0.0000
+60202 -0.0031 0.1074 -1.0512 -1.5565 -1.2732 -1.2732 -0.0221 0.0978 -0.0090 1.5246 1.7434 0.0000
+60203 -0.0026 0.1090 -0.9996 -1.5597 -1.2732 -1.2732 -0.0169 0.0996 -0.0102 1.5246 1.7434 0.0000
+60204 -0.0022 0.1090 -0.9735 -1.5660 -1.2732 -1.2732 -0.0169 0.0996 -0.0112 1.5244 1.7438 0.0000
+60205 -0.0016 0.1118 -0.9156 -1.5724 -0.6366 -0.6366 0.0022 0.1024 -0.0086 1.5244 1.7442 0.0000
+60206 -0.0010 0.1118 -0.8787 -1.5756 -1.2732 -0.6366 0.0022 0.1024 -0.0066 1.5244 1.7438 0.0000
+60207 -0.0006 0.1010 -0.8232 -1.5788 -0.6366 -1.2732 -0.0169 0.0916 -0.0082 1.5242 1.7434 0.0000
+60208 -0.0002 0.0864 -0.8001 -1.5851 -0.6366 -1.2732 -0.0121 0.0770 -0.0086 1.5240 1.7438 0.0000
+60209 0.0002 0.0864 -0.7626 -1.5915 -1.2732 -0.6366 -0.0121 0.0770 -0.0092 1.5240 1.7442 0.0000
+60210 0.0004 0.0726 -0.7155 -1.5915 -0.6366 -0.6366 -0.0259 0.0632 -0.0120 1.5240 1.7434 0.0000
+60211 0.0009 0.0832 -0.6888 -1.5979 -0.6366 -0.6366 0.0098 0.0738 -0.0080 1.5240 1.7438 0.0000
+60212 0.0013 0.0832 -0.6321 -1.6010 -1.2732 -0.6366 0.0098 0.0738 -0.0046 1.5242 1.7438 0.0000
+60213 0.0017 0.0760 -0.6054 -1.6042 -0.6366 -1.2732 -0.0009 0.0666 -0.0038 1.5242 1.7438 0.0000
+60214 0.0020 0.0760 -0.5490 -1.6074 -0.6366 -0.6366 -0.0009 0.0666 -0.0032 1.5242 1.7438 0.0000
+60215 0.0022 0.0596 -0.5274 -1.6106 -0.6366 -0.6366 -0.0211 0.0500 -0.0062 1.5240 1.7438 0.0000
+60216 0.0024 0.0626 -0.4770 -1.6138 -0.6366 0.0000 -0.0161 0.0532 -0.0078 1.5240 1.7438 0.0000
+60217 0.0027 0.0626 -0.4515 -1.6138 0.0000 -0.6366 -0.0161 0.0532 -0.0092 1.5238 1.7442 0.0000
+60218 0.0030 0.0632 -0.3957 -1.6169 -0.6366 -0.6366 0.0058 0.0538 -0.0064 1.5238 1.7438 0.0000
+60219 0.0031 0.0420 -0.3780 -1.6201 -0.6366 0.0000 -0.0101 0.0324 -0.0070 1.5238 1.7434 0.0000
+60220 0.0033 0.0420 -0.3312 -1.6233 0.0000 -0.6366 -0.0101 0.0324 -0.0074 1.5236 1.7438 0.0000
+60221 0.0033 0.0216 -0.3183 -1.6233 -0.6366 -0.6366 -0.0143 0.0122 -0.0086 1.5236 1.7438 0.0000
+60222 0.0033 0.0212 -0.2826 -1.6265 -0.6366 0.0000 -0.0156 0.0118 -0.0098 1.5236 1.7434 0.0000
+60223 0.0033 0.0212 -0.2733 -1.6297 0.0000 -0.6366 -0.0156 0.0118 -0.0108 1.5238 1.7438 0.0000
+60224 0.0034 0.0448 -0.2391 -1.6297 -0.6366 0.0000 -0.0245 0.0354 -0.0132 1.5238 1.7438 0.0000
+60225 0.0035 0.0448 -0.1881 -1.6329 -0.6366 -0.6366 -0.0245 0.0354 -0.0152 1.5238 1.7434 0.0000
+60226 0.0037 0.0616 -0.1554 -1.6329 0.0000 0.0000 -0.0108 0.0522 -0.0142 1.5236 1.7434 0.0000
+60227 0.0039 0.0558 -0.0963 -1.6360 0.0000 -0.6366 -0.0176 0.0464 -0.0148 1.5234 1.7438 0.0000
+60228 0.0041 0.0558 -0.0636 -1.6360 0.0000 0.0000 -0.0176 0.0464 -0.0152 1.5234 1.7438 0.0000
+60229 0.0042 0.0478 -0.0066 -1.6360 -0.6366 -0.6366 -0.0100 0.0384 -0.0142 1.5234 1.7438 0.0000
+60230 0.0044 0.0392 0.0198 -1.6360 0.0000 0.0000 -0.0089 0.0298 -0.0132 1.5234 1.7438 0.0000
+60231 0.0045 0.0392 0.0735 -1.6360 0.0000 0.0000 -0.0089 0.0298 -0.0122 1.5236 1.7442 0.0000
+60232 0.0046 0.0344 0.0993 -1.6360 0.6366 0.0000 -0.0038 0.0250 -0.0108 1.5238 1.7442 0.0000
+60233 0.0048 0.0344 0.1542 -1.6360 0.0000 0.0000 -0.0038 0.0250 -0.0094 1.5240 1.7442 0.0000
+60234 0.0049 0.0258 0.1779 -1.6360 0.0000 0.0000 -0.0022 0.0164 -0.0080 1.5242 1.7442 0.0000
+60235 0.0049 0.0162 0.2250 -1.6360 0.6366 0.0000 0.0008 0.0066 -0.0064 1.5244 1.7448 0.0000
+60236 0.0050 0.0162 0.2496 -1.6360 0.0000 0.0000 0.0008 0.0066 -0.0052 1.5244 1.7448 0.0000
+60237 0.0049 0.0086 0.2925 -1.6329 0.6366 0.0000 -0.0220 -0.0010 -0.0080 1.5244 1.7452 0.0000
+60238 0.0049 0.0148 0.3126 -1.6297 0.0000 0.6366 -0.0080 0.0054 -0.0080 1.5244 1.7448 0.0000
+60239 0.0049 0.0148 0.3456 -1.6297 0.0000 0.6366 -0.0080 0.0054 -0.0080 1.5244 1.7442 0.0000
+60240 0.0050 0.0226 0.3990 -1.6297 0.0000 0.0000 -0.0021 0.0132 -0.0070 1.5244 1.7442 0.0000
+60241 0.0051 0.0226 0.4254 -1.6297 0.6366 0.0000 -0.0021 0.0132 -0.0060 1.5242 1.7448 0.0000
+60242 0.0051 0.0248 0.4818 -1.6297 0.0000 0.0000 -0.0083 0.0154 -0.0064 1.5242 1.7442 0.0000
+60243 0.0052 0.0344 0.5157 -1.6265 0.0000 0.6366 -0.0188 0.0250 -0.0086 1.5240 1.7442 0.0000
+60244 0.0052 0.0344 0.5787 -1.6233 0.6366 0.6366 -0.0188 0.0250 -0.0104 1.5238 1.7442 0.0000
+60245 0.0054 0.0440 0.6201 -1.6233 0.0000 0.6366 0.0065 0.0346 -0.0072 1.5236 1.7438 0.0000
+60246 0.0056 0.0374 0.6861 -1.6201 0.0000 0.6366 -0.0100 0.0280 -0.0076 1.5234 1.7438 0.0000
+60247 0.0057 0.0374 0.7269 -1.6169 0.6366 0.0000 -0.0100 0.0280 -0.0080 1.5230 1.7438 0.0000
+60248 0.0058 0.0388 0.7977 -1.6138 0.6366 1.2732 0.0028 0.0294 -0.0060 1.5228 1.7438 0.0000
+60249 0.0060 0.0388 0.8427 -1.6074 1.2732 0.6366 0.0028 0.0294 -0.0044 1.5226 1.7434 0.0000
+60250 0.0061 0.0420 0.9183 -1.6042 0.6366 0.6366 -0.0135 0.0326 -0.0060 1.5222 1.7434 0.0000
+60251 0.0063 0.0500 0.9762 -1.6010 0.6366 1.2732 -0.0054 0.0406 -0.0058 1.5220 1.7434 0.0000
+60252 0.0065 0.0500 1.0578 -1.5979 0.6366 1.2732 -0.0054 0.0406 -0.0056 1.5216 1.7434 0.0000
+60253 0.0067 0.0538 1.1169 -1.5915 0.6366 0.6366 -0.0101 0.0444 -0.0064 1.5212 1.7428 0.0000
+60254 0.0069 0.0584 1.1922 -1.5883 1.2732 0.6366 -0.0158 0.0488 -0.0080 1.5210 1.7428 0.0000
+60255 0.0071 0.0584 1.2852 -1.5819 1.2732 1.2732 -0.0158 0.0488 -0.0092 1.5206 1.7428 0.0000
+60256 0.0074 0.0648 1.3560 -1.5756 0.6366 1.2732 0.0133 0.0552 -0.0052 1.5204 1.7428 0.0000
+60257 0.0078 0.0648 1.4574 -1.5724 1.2732 1.2732 0.0133 0.0552 -0.0018 1.5202 1.7428 0.0000
+60258 0.0081 0.0480 1.5246 -1.5628 1.2732 1.2732 0.0204 0.0386 0.0022 1.5200 1.7428 0.0000
+60259 0.0082 0.0158 1.6047 -1.5597 1.2732 1.2732 0.0213 0.0064 0.0058 1.5200 1.7424 0.0000
+60260 0.0083 0.0158 1.6587 -1.5501 1.2732 1.9098 0.0213 0.0064 0.0086 1.5204 1.7424 0.0000
+60261 0.0083 -0.0478 1.7073 -1.5406 1.9098 1.2732 0.0481 -0.0572 0.0156 1.5206 1.7424 0.0000
+60262 0.0081 -0.1098 1.6971 -1.5342 1.2732 1.9098 0.0762 -0.1192 0.0264 1.5212 1.7428 0.0000
+60263 0.0079 -0.1098 1.7145 -1.5278 1.2732 1.2732 0.0762 -0.1192 0.0350 1.5216 1.7424 0.0000
+60264 0.0071 -0.1738 1.6686 -1.5183 1.9098 1.2732 0.0258 -0.1832 0.0332 1.5220 1.7428 0.0000
+60265 0.0063 -0.1738 1.6473 -1.5087 1.9098 1.9098 0.0258 -0.1832 0.0316 1.5220 1.7424 0.0000
+60266 0.0053 -0.2018 1.5840 -1.5024 1.2732 1.9098 -0.0052 -0.2114 0.0248 1.5220 1.7424 0.0000
+60267 0.0042 -0.2106 1.5339 -1.4928 1.9098 1.9098 -0.0115 -0.2200 0.0180 1.5216 1.7424 0.0000
+60268 0.0030 -0.2106 1.4526 -1.4833 1.9098 1.9098 -0.0115 -0.2200 0.0124 1.5216 1.7424 0.0000
+60269 0.0021 -0.2134 1.3776 -1.4769 1.2732 1.2732 0.0298 -0.2230 0.0152 1.5214 1.7424 0.0000
+60270 0.0009 -0.2074 1.3164 -1.4705 1.9098 1.2732 -0.0306 -0.2170 0.0066 1.5216 1.7428 0.0000
+60271 -0.0003 -0.2074 1.2222 -1.4610 1.2732 1.9098 -0.0306 -0.2170 -0.0004 1.5214 1.7424 0.0000
+60272 -0.0012 -0.1850 1.1634 -1.4514 1.9098 1.9098 0.0100 -0.1944 0.0012 1.5212 1.7424 0.0000
+60273 -0.0020 -0.1850 1.0728 -1.4451 1.2732 1.2732 0.0100 -0.1944 0.0024 1.5214 1.7424 0.0000
+60274 -0.0028 -0.1762 1.0101 -1.4387 1.2732 1.2732 0.0097 -0.1856 0.0034 1.5214 1.7424 0.0000
+60275 -0.0036 -0.1720 0.9186 -1.4323 1.2732 1.2732 0.0190 -0.1816 0.0058 1.5214 1.7424 0.0000
+60276 -0.0043 -0.1720 0.8496 -1.4260 1.2732 1.2732 0.0190 -0.1816 0.0078 1.5214 1.7424 0.0000
+60277 -0.0051 -0.1580 0.7578 -1.4196 0.6366 1.2732 0.0030 -0.1674 0.0066 1.5214 1.7424 0.0000
+60278 -0.0057 -0.1338 0.7029 -1.4132 1.2732 1.2732 -0.0031 -0.1432 0.0046 1.5214 1.7424 0.0000
+60279 -0.0064 -0.1338 0.6174 -1.4101 1.2732 0.6366 -0.0031 -0.1432 0.0030 1.5212 1.7418 0.0000
+60280 -0.0070 -0.1194 0.5637 -1.4069 0.6366 0.6366 -0.0074 -0.1290 0.0010 1.5210 1.7418 0.0000
+60281 -0.0076 -0.1194 0.4836 -1.4005 0.6366 1.2732 -0.0074 -0.1290 -0.0008 1.5210 1.7424 0.0000
+60282 -0.0080 -0.1122 0.4266 -1.4005 0.6366 0.6366 0.0147 -0.1216 0.0018 1.5210 1.7418 0.0000
+60283 -0.0085 -0.0994 0.3474 -1.3941 0.6366 0.6366 0.0067 -0.1090 0.0024 1.5212 1.7424 0.0000
+60284 -0.0089 -0.0994 0.2778 -1.3910 0.6366 0.6366 0.0067 -0.1090 0.0030 1.5210 1.7418 0.0000
+60285 -0.0092 -0.0756 0.2340 -1.3878 0.6366 0.6366 -0.0037 -0.0850 0.0016 1.5210 1.7418 0.0000
+60286 -0.0096 -0.0592 0.1686 -1.3878 0.6366 0.0000 -0.0171 -0.0688 -0.0018 1.5208 1.7418 0.0000
+60287 -0.0099 -0.0592 0.1293 -1.3878 0.0000 0.6366 -0.0171 -0.0688 -0.0046 1.5208 1.7414 0.0000
+60288 -0.0100 -0.0414 0.0702 -1.3846 0.0000 0.6366 0.0144 -0.0508 -0.0014 1.5206 1.7414 0.0000
+60289 -0.0099 -0.0310 0.0435 -1.3814 0.6366 0.0000 0.0327 -0.0404 0.0046 1.5208 1.7414 0.0000
+60290 -0.0099 -0.0310 -0.0111 -1.3814 0.0000 0.6366 0.0327 -0.0404 0.0096 1.5206 1.7414 0.0000
+60291 -0.0099 -0.0328 -0.0411 -1.3814 0.0000 0.6366 0.0187 -0.0422 0.0112 1.5206 1.7410 0.0000
+60292 -0.0099 -0.0328 -0.0984 -1.3814 0.0000 -0.6366 0.0187 -0.0422 0.0124 1.5202 1.7414 0.0000
+60293 -0.0101 -0.0332 -0.1290 -1.3814 0.0000 0.0000 -0.0136 -0.0426 0.0078 1.5200 1.7418 0.0000
+60294 -0.0102 -0.0090 -0.1761 -1.3846 -0.6366 -0.6366 -0.0225 -0.0186 0.0024 1.5196 1.7414 0.0000
+60295 -0.0103 -0.0090 -0.1965 -1.3846 0.0000 0.0000 -0.0225 -0.0186 -0.0020 1.5194 1.7414 0.0000
+60296 -0.0101 0.0154 -0.2274 -1.3878 0.0000 -0.6366 0.0224 0.0058 0.0022 1.5194 1.7418 0.0000
+60297 -0.0099 0.0180 -0.2343 -1.3878 0.0000 0.0000 0.0106 0.0086 0.0038 1.5196 1.7418 0.0000
+60298 -0.0097 0.0180 -0.2679 -1.3878 -0.6366 -0.6366 0.0106 0.0086 0.0050 1.5196 1.7418 0.0000
+60299 -0.0095 0.0160 -0.2895 -1.3910 -0.6366 0.0000 0.0186 0.0066 0.0074 1.5196 1.7414 0.0000
+60300 -0.0092 0.0160 -0.2952 -1.3910 0.0000 0.0000 0.0186 0.0066 0.0094 1.5198 1.7418 0.0000
+60301 -0.0091 0.0090 -0.3321 -1.3910 0.0000 -0.6366 0.0168 -0.0004 0.0108 1.5198 1.7418 0.0000
+60302 -0.0089 -0.0014 -0.3465 -1.3941 -0.6366 -0.6366 0.0197 -0.0108 0.0124 1.5198 1.7418 0.0000
+60303 -0.0088 -0.0014 -0.3891 -1.4005 -0.6366 -0.6366 0.0197 -0.0108 0.0136 1.5198 1.7424 0.0000
+60304 -0.0087 -0.0166 -0.4119 -1.4005 0.0000 -0.6366 0.0216 -0.0260 0.0152 1.5198 1.7424 0.0000
+60305 -0.0088 -0.0340 -0.4725 -1.4005 0.0000 -0.6366 0.0108 -0.0434 0.0144 1.5198 1.7428 0.0000
+60306 -0.0089 -0.0340 -0.5076 -1.4069 -0.6366 -0.6366 0.0108 -0.0434 0.0136 1.5198 1.7428 0.0000
+60307 -0.0090 -0.0516 -0.5793 -1.4069 -0.6366 -0.6366 0.0242 -0.0612 0.0156 1.5196 1.7428 0.0000
+60308 -0.0090 -0.0516 -0.6246 -1.4101 0.0000 -0.6366 0.0242 -0.0612 0.0170 1.5196 1.7434 0.0000
+60309 -0.0093 -0.0718 -0.7098 -1.4132 -0.6366 0.0000 0.0058 -0.0812 0.0150 1.5196 1.7434 0.0000
+60310 -0.0097 -0.0818 -0.7746 -1.4164 -0.6366 -1.2732 0.0062 -0.0912 0.0132 1.5194 1.7434 0.0000
+60311 -0.0100 -0.0818 -0.8655 -1.4196 -0.6366 -0.6366 0.0062 -0.0912 0.0118 1.5194 1.7434 0.0000
+60312 -0.0103 -0.0782 -0.9348 -1.4228 -0.6366 -0.6366 0.0047 -0.0876 0.0104 1.5194 1.7434 0.0000
+60313 -0.0105 -0.0680 -1.0278 -1.4292 -1.2732 -1.2732 0.0138 -0.0776 0.0110 1.5196 1.7434 0.0000
+60314 -0.0107 -0.0680 -1.1103 -1.4323 -0.6366 -1.2732 0.0138 -0.0776 0.0114 1.5198 1.7438 0.0000
+60315 -0.0111 -0.0596 -1.1754 -1.4387 -0.6366 -1.2732 -0.0281 -0.0692 0.0042 1.5200 1.7442 0.0000
+60316 -0.0115 -0.0596 -1.2714 -1.4419 -0.6366 -0.6366 -0.0281 -0.0692 -0.0016 1.5202 1.7442 0.0000
+60317 -0.0118 -0.0194 -1.3206 -1.4483 -1.2732 -1.2732 -0.0433 -0.0288 -0.0092 1.5204 1.7442 0.0000
+60318 -0.0117 0.0160 -1.3803 -1.4546 -1.2732 -1.2732 -0.0110 0.0066 -0.0096 1.5208 1.7442 0.0000
+60319 -0.0116 0.0160 -1.4133 -1.4610 -1.2732 -1.2732 -0.0110 0.0066 -0.0098 1.5216 1.7442 0.0000
+60320 -0.0113 0.0358 -1.4631 -1.4673 -1.2732 -1.2732 0.0161 0.0264 -0.0052 1.5224 1.7442 0.0000
+60321 -0.0111 0.0616 -1.4733 -1.4769 -1.2732 -1.9098 -0.0450 0.0522 -0.0122 1.5232 1.7442 0.0000
+60322 -0.0110 0.0616 -1.5102 -1.4801 -1.2732 -1.2732 -0.0450 0.0522 -0.0180 1.5236 1.7448 0.0000
+60323 -0.0103 0.1328 -1.4802 -1.4896 -1.2732 -1.2732 -0.0087 0.1234 -0.0162 1.5240 1.7448 0.0000
+60324 -0.0095 0.1716 -1.4550 -1.4960 -1.2732 -1.2732 -0.0144 0.1622 -0.0156 1.5240 1.7452 0.0000
+60325 -0.0087 0.1716 -1.3986 -1.5024 -1.2732 -1.9098 -0.0144 0.1622 -0.0152 1.5240 1.7452 0.0000
+60326 -0.0077 0.1790 -1.3581 -1.5119 -1.2732 -1.9098 0.0100 0.1696 -0.0104 1.5238 1.7452 0.0000
+60327 -0.0067 0.1790 -1.2915 -1.5183 -1.9098 -1.2732 0.0100 0.1696 -0.0064 1.5238 1.7452 0.0000
+60328 -0.0059 0.1658 -1.2546 -1.5246 -1.2732 -1.2732 -0.0139 0.1564 -0.0074 1.5238 1.7452 0.0000
+60329 -0.0051 0.1478 -1.2117 -1.5310 -1.2732 -1.2732 0.0143 0.1384 -0.0032 1.5238 1.7452 0.0000
+60330 -0.0042 0.1478 -1.1493 -1.5374 -1.2732 -1.2732 0.0143 0.1384 0.0002 1.5242 1.7456 0.0000
+60331 -0.0037 0.1218 -1.1259 -1.5437 -1.2732 -1.9098 -0.0092 0.1124 -0.0012 1.5244 1.7456 0.0000
+60332 -0.0031 0.1218 -1.0722 -1.5533 -1.2732 -1.2732 -0.0092 0.1124 -0.0024 1.5246 1.7456 0.0000
+60333 -0.0026 0.1154 -1.0476 -1.5565 -1.2732 -0.6366 -0.0295 0.1058 -0.0070 1.5248 1.7456 0.0000
+60334 -0.0020 0.1316 -0.9843 -1.5628 -1.2732 -1.2732 0.0027 0.1222 -0.0050 1.5248 1.7452 0.0000
+60335 -0.0013 0.1316 -0.9456 -1.5692 -1.2732 -1.2732 0.0027 0.1222 -0.0034 1.5248 1.7456 0.0000
+60336 -0.0007 0.1232 -0.8820 -1.5724 -0.6366 -1.2732 -0.0152 0.1138 -0.0054 1.5248 1.7456 0.0000
+60337 -0.0002 0.1210 -0.8439 -1.5788 -1.2732 -1.2732 -0.0124 0.1114 -0.0064 1.5248 1.7456 0.0000
+60338 0.0003 0.1210 -0.7749 -1.5851 -0.6366 -1.2732 -0.0124 0.1114 -0.0072 1.5248 1.7456 0.0000
+60339 0.0009 0.1116 -0.7362 -1.5915 -1.2732 -0.6366 -0.0096 0.1022 -0.0074 1.5246 1.7456 0.0000
+60340 0.0014 0.1116 -0.6669 -1.5915 -0.6366 -0.6366 -0.0096 0.1022 -0.0076 1.5246 1.7452 0.0000
+60341 0.0019 0.0870 -0.6318 -1.5979 -0.6366 -1.2732 0.0186 0.0776 -0.0028 1.5246 1.7456 0.0000
+60342 0.0021 0.0584 -0.5874 -1.6010 -0.6366 0.0000 -0.0080 0.0488 -0.0034 1.5248 1.7456 0.0000
+60343 0.0024 0.0584 -0.5688 -1.6042 -0.6366 -1.2732 -0.0080 0.0488 -0.0042 1.5248 1.7456 0.0000
+60344 0.0025 0.0558 -0.5379 -1.6074 -1.2732 0.0000 -0.0230 0.0464 -0.0074 1.5248 1.7456 0.0000
+60345 0.0027 0.0588 -0.4887 -1.6106 0.0000 -1.2732 -0.0156 0.0492 -0.0088 1.5246 1.7456 0.0000
+60346 0.0029 0.0588 -0.4665 -1.6106 -0.6366 0.0000 -0.0156 0.0492 -0.0098 1.5244 1.7452 0.0000
+60347 0.0031 0.0540 -0.4176 -1.6138 -0.6366 -0.6366 -0.0125 0.0446 -0.0102 1.5244 1.7462 0.0000
+60348 0.0033 0.0540 -0.3954 -1.6169 -0.6366 -0.6366 -0.0125 0.0446 -0.0106 1.5244 1.7456 0.0000
+60349 0.0035 0.0520 -0.3453 -1.6233 -0.6366 -0.6366 0.0008 0.0426 -0.0084 1.5244 1.7456 0.0000
+60350 0.0037 0.0496 -0.3231 -1.6233 0.0000 -0.6366 -0.0164 0.0400 -0.0098 1.5244 1.7462 0.0000
+60351 0.0038 0.0496 -0.2733 -1.6233 0.0000 0.0000 -0.0164 0.0400 -0.0108 1.5244 1.7462 0.0000
+60352 0.0040 0.0444 -0.2517 -1.6265 -0.6366 -0.6366 -0.0131 0.0348 -0.0112 1.5242 1.7462 0.0000
+60353 0.0040 0.0284 -0.2097 -1.6297 0.0000 -0.6366 -0.0162 0.0190 -0.0120 1.5242 1.7466 0.0000
+60354 0.0040 0.0284 -0.1950 -1.6297 0.0000 0.0000 -0.0162 0.0190 -0.0126 1.5242 1.7466 0.0000
+60355 0.0040 0.0150 -0.1590 -1.6297 -0.6366 0.0000 -0.0128 0.0054 -0.0126 1.5244 1.7462 0.0000
+60356 0.0041 0.0184 -0.1443 -1.6297 0.0000 -0.6366 -0.0060 0.0090 -0.0114 1.5248 1.7466 0.0000
+60357 0.0041 0.0184 -0.1068 -1.6297 0.0000 0.0000 -0.0060 0.0090 -0.0104 1.5250 1.7466 0.0000
+60358 0.0042 0.0232 -0.0930 -1.6297 0.0000 0.0000 -0.0132 0.0138 -0.0110 1.5252 1.7466 0.0000
+60359 0.0042 0.0232 -0.0663 -1.6297 0.0000 0.0000 -0.0132 0.0138 -0.0112 1.5252 1.7466 0.0000
+60360 0.0043 0.0280 -0.0207 -1.6329 -0.6366 0.0000 -0.0004 0.0186 -0.0094 1.5254 1.7462 0.0000
+60361 0.0044 0.0260 -0.0036 -1.6329 0.0000 0.0000 0.0002 0.0166 -0.0076 1.5254 1.7462 0.0000
+60362 0.0045 0.0260 0.0426 -1.6360 -0.6366 0.0000 0.0002 0.0166 -0.0062 1.5254 1.7456 0.0000
+60363 0.0045 0.0304 0.0636 -1.6360 0.0000 0.0000 -0.0250 0.0210 -0.0094 1.5252 1.7456 0.0000
+60364 0.0046 0.0366 0.1164 -1.6360 0.0000 0.0000 -0.0102 0.0272 -0.0096 1.5248 1.7456 0.0000
+60365 0.0047 0.0366 0.1425 -1.6329 0.0000 0.6366 -0.0102 0.0272 -0.0096 1.5246 1.7452 0.0000
+60366 0.0048 0.0204 0.1875 -1.6329 0.0000 0.0000 -0.0050 0.0110 -0.0088 1.5244 1.7452 0.0000
+60367 0.0048 0.0204 0.2067 -1.6329 0.0000 0.0000 -0.0050 0.0110 -0.0080 1.5242 1.7452 0.0000
+60368 0.0048 -0.0006 0.2430 -1.6297 0.6366 0.0000 -0.0103 -0.0100 -0.0084 1.5240 1.7456 0.0000
+60369 0.0047 0.0112 0.2580 -1.6297 0.0000 0.0000 -0.0283 0.0018 -0.0120 1.5242 1.7456 0.0000
+60370 0.0045 0.0112 0.3006 -1.6297 0.0000 0.0000 -0.0283 0.0018 -0.0148 1.5240 1.7452 0.0000
+60371 0.0047 0.0392 0.3354 -1.6297 0.0000 0.6366 -0.0028 0.0296 -0.0126 1.5240 1.7452 0.0000
+60372 0.0049 0.0400 0.3939 -1.6297 0.0000 0.0000 0.0001 0.0304 -0.0104 1.5240 1.7452 0.0000
+60373 0.0051 0.0400 0.4275 -1.6265 0.6366 0.6366 0.0001 0.0304 -0.0084 1.5240 1.7452 0.0000
+60374 0.0052 0.0340 0.4713 -1.6265 0.0000 0.0000 -0.0027 0.0246 -0.0074 1.5238 1.7452 0.0000
+60375 0.0053 0.0340 0.5316 -1.6265 0.0000 0.0000 -0.0027 0.0246 -0.0064 1.5238 1.7452 0.0000
+60376 0.0054 0.0366 0.5667 -1.6233 0.6366 0.6366 -0.0082 0.0272 -0.0066 1.5236 1.7452 0.0000
+60377 0.0056 0.0414 0.6336 -1.6201 0.6366 0.6366 -0.0024 0.0320 -0.0058 1.5234 1.7452 0.0000
+60378 0.0058 0.0414 0.6741 -1.6201 0.0000 0.0000 -0.0024 0.0320 -0.0052 1.5232 1.7452 0.0000
+60379 0.0060 0.0460 0.7458 -1.6138 1.2732 0.6366 -0.0001 0.0364 -0.0042 1.5230 1.7452 0.0000
+60380 0.0061 0.0482 0.7926 -1.6106 0.6366 0.6366 -0.0103 0.0388 -0.0052 1.5228 1.7452 0.0000
+60381 0.0063 0.0482 0.8676 -1.6074 0.6366 1.2732 -0.0103 0.0388 -0.0060 1.5226 1.7452 0.0000
+60382 0.0065 0.0540 0.9207 -1.6042 0.6366 0.6366 -0.0048 0.0446 -0.0058 1.5222 1.7452 0.0000
+60383 0.0067 0.0540 1.0038 -1.6010 0.6366 0.6366 -0.0048 0.0446 -0.0054 1.5220 1.7452 0.0000
+60384 0.0069 0.0578 1.0629 -1.5947 1.2732 1.2732 -0.0057 0.0484 -0.0054 1.5218 1.7452 0.0000
+60385 0.0072 0.0652 1.1559 -1.5915 0.6366 1.2732 -0.0038 0.0556 -0.0050 1.5214 1.7452 0.0000
+60386 0.0075 0.0652 1.2273 -1.5851 1.2732 0.6366 -0.0038 0.0556 -0.0048 1.5212 1.7452 0.0000
+60387 0.0077 0.0698 1.3257 -1.5788 0.6366 1.2732 -0.0197 0.0604 -0.0072 1.5210 1.7448 0.0000
+60388 0.0080 0.0702 1.3998 -1.5724 1.2732 1.2732 -0.0069 0.0608 -0.0070 1.5208 1.7448 0.0000
+60389 0.0082 0.0702 1.4889 -1.5660 1.2732 1.2732 -0.0069 0.0608 -0.0070 1.5208 1.7448 0.0000
+60390 0.0086 0.0484 1.5846 -1.5597 1.2732 1.2732 0.0242 0.0388 -0.0012 1.5208 1.7448 0.0000
+60391 0.0089 0.0484 1.6548 -1.5565 1.2732 1.2732 0.0242 0.0388 0.0034 1.5210 1.7448 0.0000
+60392 0.0090 -0.0034 1.7283 -1.5469 1.9098 1.2732 0.0365 -0.0130 0.0094 1.5210 1.7452 0.0000
+60393 0.0089 -0.0812 1.7340 -1.5406 1.2732 1.9098 0.0720 -0.0906 0.0206 1.5214 1.7452 0.0000
+60394 0.0088 -0.0812 1.7676 -1.5310 1.9098 1.2732 0.0720 -0.0906 0.0296 1.5222 1.7448 0.0000
+60395 0.0083 -0.1578 1.7325 -1.5246 1.2732 1.2732 0.0645 -0.1672 0.0356 1.5228 1.7448 0.0000
+60396 0.0072 -0.2134 1.6911 -1.5151 1.9098 1.9098 0.0092 -0.2230 0.0308 1.5232 1.7452 0.0000
+60397 0.0062 -0.2134 1.6191 -1.5055 1.9098 1.9098 0.0092 -0.2230 0.0266 1.5230 1.7448 0.0000
+60398 0.0049 -0.2216 1.5657 -1.4960 1.2732 1.9098 -0.0316 -0.2310 0.0158 1.5228 1.7448 0.0000
+60399 0.0036 -0.2216 1.4793 -1.4896 1.9098 1.9098 -0.0316 -0.2310 0.0070 1.5224 1.7448 0.0000
+60400 0.0028 -0.2136 1.4205 -1.4769 1.9098 1.2732 0.0430 -0.2230 0.0130 1.5220 1.7442 0.0000
+60401 0.0016 -0.2254 1.3275 -1.4737 1.2732 1.9098 -0.0026 -0.2348 0.0098 1.5218 1.7448 0.0000
+60402 0.0005 -0.2254 1.2513 -1.4642 1.9098 1.9098 -0.0026 -0.2348 0.0072 1.5218 1.7452 0.0000
+60403 -0.0006 -0.2146 1.1493 -1.4578 1.2732 1.2732 -0.0021 -0.2242 0.0052 1.5218 1.7448 0.0000
+60404 -0.0016 -0.1872 1.0695 -1.4451 1.9098 1.9098 -0.0029 -0.1966 0.0034 1.5218 1.7442 0.0000
+60405 -0.0025 -0.1872 1.0008 -1.4387 1.2732 1.2732 -0.0029 -0.1966 0.0020 1.5218 1.7442 0.0000
+60406 -0.0032 -0.1658 0.9117 -1.4323 1.2732 1.9098 0.0277 -0.1752 0.0062 1.5218 1.7442 0.0000
+60407 -0.0038 -0.1658 0.8469 -1.4260 1.2732 0.6366 0.0277 -0.1752 0.0096 1.5218 1.7442 0.0000
+60408 -0.0046 -0.1612 0.7530 -1.4228 0.6366 1.2732 0.0003 -0.1708 0.0078 1.5218 1.7442 0.0000
+60409 -0.0054 -0.1520 0.6876 -1.4164 1.2732 1.2732 -0.0012 -0.1616 0.0058 1.5216 1.7442 0.0000
+60410 -0.0061 -0.1520 0.5910 -1.4132 0.6366 0.6366 -0.0012 -0.1616 0.0044 1.5214 1.7442 0.0000
+60411 -0.0068 -0.1388 0.5238 -1.4069 1.2732 1.2732 -0.0043 -0.1482 0.0026 1.5214 1.7442 0.0000
+60412 -0.0073 -0.1118 0.4416 -1.4005 0.6366 1.2732 0.0039 -0.1212 0.0026 1.5212 1.7438 0.0000
+60413 -0.0078 -0.1118 0.3846 -1.4005 0.6366 0.6366 0.0039 -0.1212 0.0026 1.5214 1.7438 0.0000
+60414 -0.0081 -0.0880 0.3099 -1.3941 0.6366 0.6366 0.0220 -0.0974 0.0058 1.5214 1.7438 0.0000
+60415 -0.0084 -0.0880 0.2613 -1.3910 0.6366 0.6366 0.0220 -0.0974 0.0086 1.5212 1.7438 0.0000
+60416 -0.0087 -0.0876 0.1869 -1.3878 0.6366 0.6366 0.0012 -0.0970 0.0070 1.5212 1.7438 0.0000
+60417 -0.0091 -0.0722 0.1404 -1.3878 0.0000 0.0000 -0.0003 -0.0816 0.0056 1.5210 1.7434 0.0000
+60418 -0.0094 -0.0722 0.0657 -1.3878 0.0000 0.6366 -0.0003 -0.0816 0.0044 1.5210 1.7438 0.0000
+60419 -0.0096 -0.0428 0.0165 -1.3846 0.6366 0.6366 -0.0115 -0.0522 0.0014 1.5208 1.7434 0.0000
+60420 -0.0096 -0.0138 -0.0027 -1.3846 0.0000 0.0000 0.0076 -0.0234 0.0024 1.5206 1.7434 0.0000
+60421 -0.0096 -0.0138 -0.0501 -1.3846 0.0000 0.0000 0.0076 -0.0234 0.0034 1.5206 1.7434 0.0000
+60422 -0.0095 0.0030 -0.0612 -1.3878 0.0000 -0.6366 0.0117 -0.0064 0.0048 1.5206 1.7438 0.0000
+60423 -0.0093 0.0030 -0.1005 -1.3878 -0.6366 0.0000 0.0117 -0.0064 0.0060 1.5204 1.7434 0.0000
+60424 -0.0092 0.0146 -0.1059 -1.3878 0.0000 0.0000 0.0034 0.0050 0.0056 1.5204 1.7438 0.0000
+60425 -0.0090 0.0170 -0.1374 -1.3878 0.0000 -0.6366 0.0185 0.0076 0.0078 1.5202 1.7438 0.0000
+60426 -0.0088 0.0170 -0.1419 -1.3910 -0.6366 0.0000 0.0185 0.0076 0.0098 1.5204 1.7438 0.0000
+60427 -0.0085 0.0166 -0.1728 -1.3941 0.0000 -1.2732 0.0189 0.0070 0.0114 1.5204 1.7442 0.0000
+60428 -0.0083 0.0166 -0.1752 -1.3941 -0.6366 0.0000 0.0156 0.0072 0.0122 1.5206 1.7438 0.0000
+60429 -0.0081 0.0166 -0.2049 -1.3973 0.0000 -0.6366 0.0156 0.0072 0.0128 1.5206 1.7442 0.0000
+60430 -0.0079 0.0160 -0.2067 -1.4005 -0.6366 -0.6366 0.0217 0.0066 0.0144 1.5206 1.7442 0.0000
+60431 -0.0078 0.0070 -0.2367 -1.4005 0.0000 0.0000 0.0118 -0.0024 0.0140 1.5206 1.7448 0.0000
+60432 -0.0076 0.0070 -0.2442 -1.4005 0.0000 -0.6366 0.0118 -0.0024 0.0136 1.5204 1.7448 0.0000
+60433 -0.0075 0.0000 -0.2817 -1.4069 -0.6366 -0.6366 0.0276 -0.0094 0.0162 1.5204 1.7448 0.0000
+60434 -0.0073 0.0000 -0.3069 -1.4069 0.0000 0.0000 0.0276 -0.0094 0.0182 1.5204 1.7442 0.0000
+60435 -0.0073 -0.0146 -0.3243 -1.4069 -0.6366 -0.6366 0.0081 -0.0240 0.0164 1.5202 1.7448 0.0000
+60436 -0.0073 -0.0262 -0.3762 -1.4101 0.0000 -0.6366 0.0241 -0.0356 0.0178 1.5202 1.7452 0.0000
+60437 -0.0072 -0.0262 -0.4008 -1.4101 0.0000 0.0000 0.0241 -0.0356 0.0188 1.5200 1.7452 0.0000
+60438 -0.0073 -0.0440 -0.4635 -1.4132 -0.6366 -0.6366 0.0159 -0.0536 0.0184 1.5200 1.7452 0.0000
+60439 -0.0076 -0.0642 -0.5106 -1.4132 0.0000 -0.6366 0.0093 -0.0736 0.0166 1.5198 1.7456 0.0000
+60440 -0.0078 -0.0642 -0.5871 -1.4164 -0.6366 0.0000 0.0093 -0.0736 0.0152 1.5198 1.7456 0.0000
+60441 -0.0081 -0.0792 -0.6474 -1.4196 0.0000 -1.2732 0.0053 -0.0886 0.0134 1.5196 1.7456 0.0000
+60442 -0.0085 -0.0792 -0.7362 -1.4228 -0.6366 -0.6366 0.0053 -0.0886 0.0118 1.5196 1.7456 0.0000
+60443 -0.0089 -0.0836 -0.8019 -1.4260 -0.6366 -0.6366 -0.0085 -0.0930 0.0080 1.5196 1.7456 0.0000
+60444 -0.0092 -0.0742 -0.8931 -1.4323 -1.2732 -1.2732 -0.0026 -0.0836 0.0060 1.5196 1.7462 0.0000
+60445 -0.0096 -0.0742 -0.9591 -1.4323 0.0000 0.0000 -0.0026 -0.0836 0.0044 1.5198 1.7462 0.0000
+60446 -0.0099 -0.0708 -1.0494 -1.4387 -1.2732 -1.2732 -0.0190 -0.0802 0.0000 1.5200 1.7462 0.0000
+60447 -0.0103 -0.0538 -1.1112 -1.4451 -0.6366 -1.2732 -0.0304 -0.0632 -0.0054 1.5202 1.7466 0.0000
+60448 -0.0107 -0.0538 -1.2024 -1.4451 -0.6366 -0.6366 -0.0304 -0.0632 -0.0100 1.5204 1.7472 0.0000
+60449 -0.0108 -0.0238 -1.2672 -1.4514 -1.2732 -0.6366 -0.0091 -0.0332 -0.0100 1.5206 1.7472 0.0000
+60450 -0.0109 -0.0238 -1.3179 -1.4578 -0.6366 -1.2732 -0.0091 -0.0332 -0.0098 1.5212 1.7466 0.0000
+60451 -0.0109 -0.0012 -1.3860 -1.4642 -1.2732 -1.2732 -0.0046 -0.0106 -0.0090 1.5218 1.7472 0.0000
+60452 -0.0109 0.0070 -1.4229 -1.4705 -1.2732 -1.2732 -0.0228 -0.0024 -0.0114 1.5224 1.7472 0.0000
+60453 -0.0109 0.0070 -1.4886 -1.4769 -1.2732 -1.9098 -0.0228 -0.0024 -0.0134 1.5232 1.7472 0.0000
+60454 -0.0107 0.0430 -1.5087 -1.4833 -1.2732 -1.2732 -0.0165 0.0336 -0.0140 1.5238 1.7472 0.0000
+60455 -0.0103 0.0946 -1.5285 -1.4896 -1.2732 -1.2732 -0.0182 0.0850 -0.0146 1.5246 1.7472 0.0000
+60456 -0.0099 0.0946 -1.5210 -1.4960 -1.2732 -1.9098 -0.0182 0.0850 -0.0152 1.5250 1.7472 0.0000
+60457 -0.0090 0.1520 -1.5072 -1.5024 -1.2732 -1.2732 0.0138 0.1426 -0.0098 1.5254 1.7476 0.0000
+60458 -0.0081 0.1520 -1.4622 -1.5119 -1.9098 -1.2732 0.0138 0.1426 -0.0054 1.5256 1.7476 0.0000
+60459 -0.0074 0.1632 -1.4364 -1.5183 -1.2732 -1.9098 -0.0274 0.1536 -0.0090 1.5256 1.7476 0.0000
+60460 -0.0065 0.1708 -1.3755 -1.5278 -1.2732 -1.2732 0.0000 0.1612 -0.0072 1.5254 1.7476 0.0000
+60461 -0.0057 0.1708 -1.3344 -1.5342 -1.2732 -1.9098 0.0000 0.1612 -0.0056 1.5252 1.7476 0.0000
+60462 -0.0050 0.1532 -1.2774 -1.5406 -1.9098 -1.2732 -0.0196 0.1438 -0.0078 1.5250 1.7476 0.0000
+60463 -0.0043 0.1364 -1.2525 -1.5469 -1.2732 -1.2732 -0.0086 0.1270 -0.0076 1.5250 1.7476 0.0000
+60464 -0.0036 0.1364 -1.2129 -1.5565 -1.2732 -1.2732 -0.0086 0.1270 -0.0076 1.5252 1.7476 0.0000
+60465 -0.0030 0.1254 -1.1604 -1.5597 -1.2732 -1.2732 0.0057 0.1160 -0.0050 1.5256 1.7476 0.0000
+60466 -0.0023 0.1254 -1.1328 -1.5660 -1.2732 -1.2732 0.0057 0.1160 -0.0028 1.5258 1.7476 0.0000
+60467 -0.0018 0.1194 -1.0785 -1.5724 -1.2732 -1.2732 -0.0280 0.1100 -0.0070 1.5260 1.7480 0.0000
+60468 -0.0012 0.1380 -1.0398 -1.5788 -1.2732 -1.2732 -0.0076 0.1286 -0.0070 1.5262 1.7476 0.0000
+60469 -0.0005 0.1380 -0.9708 -1.5883 -1.2732 -1.2732 -0.0076 0.1286 -0.0068 1.5260 1.7480 0.0000
+60470 0.0002 0.1420 -0.9237 -1.5915 -0.6366 -1.2732 -0.0060 0.1326 -0.0064 1.5260 1.7476 0.0000
+60471 0.0007 0.1190 -0.8595 -1.5979 -1.2732 -1.2732 0.0000 0.1096 -0.0050 1.5258 1.7480 0.0000
+60472 0.0013 0.1190 -0.8190 -1.6042 -0.6366 -0.6366 0.0000 0.1096 -0.0040 1.5258 1.7480 0.0000
+60473 0.0016 0.0858 -0.7659 -1.6042 -1.2732 -0.6366 -0.0231 0.0764 -0.0072 1.5256 1.7476 0.0000
+60474 0.0019 0.0858 -0.7389 -1.6074 -0.6366 -0.6366 -0.0231 0.0764 -0.0098 1.5256 1.7480 0.0000
+60475 0.0023 0.0698 -0.6909 -1.6138 -1.2732 -0.6366 0.0041 0.0604 -0.0072 1.5256 1.7476 0.0000
+60476 0.0025 0.0640 -0.6678 -1.6169 -0.6366 -1.2732 -0.0181 0.0544 -0.0090 1.5256 1.7476 0.0000
+60477 0.0027 0.0640 -0.6216 -1.6233 -0.6366 -0.6366 -0.0181 0.0544 -0.0104 1.5256 1.7480 0.0000
+60478 0.0030 0.0728 -0.5961 -1.6233 -0.6366 -0.6366 -0.0221 0.0634 -0.0124 1.5254 1.7480 0.0000
+60479 0.0032 0.0762 -0.5550 -1.6297 -0.6366 -1.2732 -0.0210 0.0668 -0.0138 1.5254 1.7480 0.0000
+60480 0.0035 0.0762 -0.4971 -1.6297 -0.6366 0.0000 -0.0210 0.0668 -0.0150 1.5252 1.7480 0.0000
+60481 0.0038 0.0710 -0.4680 -1.6360 -0.6366 -1.2732 -0.0087 0.0616 -0.0138 1.5252 1.7480 0.0000
+60482 0.0041 0.0710 -0.4092 -1.6360 0.0000 0.0000 -0.0087 0.0616 -0.0128 1.5252 1.7486 0.0000
+60483 0.0044 0.0572 -0.3840 -1.6392 -0.6366 -0.6366 0.0052 0.0478 -0.0094 1.5252 1.7486 0.0000
+60484 0.0044 0.0372 -0.3408 -1.6424 -0.6366 -0.6366 -0.0267 0.0276 -0.0124 1.5254 1.7480 0.0000
+60485 0.0044 0.0372 -0.3249 -1.6424 0.0000 -0.6366 -0.0267 0.0276 -0.0148 1.5256 1.7480 0.0000
+60486 0.0047 0.0534 -0.2727 -1.6456 -0.6366 0.0000 -0.0008 0.0440 -0.0124 1.5258 1.7476 0.0000
+60487 0.0050 0.0644 -0.2397 -1.6488 -0.6366 0.0000 0.0062 0.0548 -0.0090 1.5260 1.7476 0.0000
+60488 0.0053 0.0644 -0.1767 -1.6488 0.0000 -0.6366 0.0062 0.0548 -0.0062 1.5260 1.7480 0.0000
+60489 0.0056 0.0482 -0.1482 -1.6488 -0.6366 0.0000 0.0198 0.0388 -0.0014 1.5258 1.7476 0.0000
+60490 0.0059 0.0482 -0.0903 -1.6488 0.0000 0.0000 0.0198 0.0388 0.0024 1.5256 1.7476 0.0000
+60491 0.0059 0.0172 -0.0714 -1.6488 0.0000 0.0000 -0.0226 0.0078 -0.0018 1.5254 1.7476 0.0000
+60492 0.0058 0.0046 -0.0363 -1.6488 0.0000 0.0000 -0.0095 -0.0050 -0.0032 1.5250 1.7476 0.0000
+60493 0.0058 0.0046 -0.0279 -1.6488 0.0000 0.0000 -0.0095 -0.0050 -0.0044 1.5250 1.7476 0.0000
+60494 0.0056 -0.0012 -0.0105 -1.6488 0.0000 0.0000 -0.0252 -0.0106 -0.0080 1.5248 1.7476 0.0000
+60495 0.0056 0.0058 0.0264 -1.6488 0.0000 0.0000 -0.0095 -0.0036 -0.0082 1.5248 1.7476 0.0000
+60496 0.0055 0.0058 0.0357 -1.6488 0.0000 0.0000 -0.0095 -0.0036 -0.0084 1.5250 1.7476 0.0000
+60497 0.0055 0.0178 0.0792 -1.6488 0.0000 0.0000 -0.0159 0.0084 -0.0098 1.5250 1.7472 0.0000
+60498 0.0055 0.0178 0.0954 -1.6488 0.0000 0.6366 -0.0159 0.0084 -0.0108 1.5250 1.7476 0.0000
+60499 0.0056 0.0244 0.1431 -1.6456 0.6366 0.6366 -0.0022 0.0150 -0.0094 1.5250 1.7472 0.0000
+60500 0.0056 0.0118 0.1575 -1.6456 0.0000 0.0000 -0.0001 0.0022 -0.0076 1.5250 1.7472 0.0000
+60501 0.0056 0.0118 0.1986 -1.6456 0.0000 0.0000 -0.0001 0.0022 -0.0062 1.5248 1.7472 0.0000
+60502 0.0056 -0.0002 0.2079 -1.6424 0.6366 0.6366 0.0032 -0.0098 -0.0046 1.5248 1.7466 0.0000
+60503 0.0055 -0.0078 0.2409 -1.6392 0.6366 0.6366 -0.0008 -0.0174 -0.0038 1.5246 1.7472 0.0000
+60504 0.0055 -0.0078 0.2466 -1.6392 0.0000 0.0000 -0.0008 -0.0174 -0.0034 1.5244 1.7472 0.0000
+60505 0.0053 -0.0096 0.2790 -1.6360 0.0000 0.6366 -0.0147 -0.0190 -0.0054 1.5242 1.7466 0.0000
+60506 0.0052 -0.0096 0.2874 -1.6360 0.0000 0.6366 -0.0147 -0.0190 -0.0070 1.5240 1.7462 0.0000
+60507 0.0050 0.0042 0.3249 -1.6360 0.0000 0.0000 -0.0363 -0.0054 -0.0122 1.5236 1.7466 0.0000
+60508 0.0051 0.0322 0.3510 -1.6360 0.6366 0.0000 -0.0136 0.0228 -0.0126 1.5234 1.7466 0.0000
+60509 0.0051 0.0322 0.3903 -1.6360 0.0000 0.0000 -0.0136 0.0228 -0.0126 1.5232 1.7466 0.0000
+60510 0.0053 0.0512 0.4560 -1.6329 0.6366 0.0000 -0.0178 0.0418 -0.0136 1.5232 1.7466 0.0000
+60511 0.0056 0.0640 0.5025 -1.6297 0.0000 0.6366 0.0011 0.0546 -0.0108 1.5232 1.7462 0.0000
+60512 0.0059 0.0640 0.5787 -1.6297 0.0000 0.6366 0.0011 0.0546 -0.0086 1.5232 1.7462 0.0000
+60513 0.0061 0.0678 0.6309 -1.6297 0.0000 0.0000 -0.0102 0.0584 -0.0088 1.5232 1.7456 0.0000
+60514 0.0064 0.0720 0.7149 -1.6265 0.6366 0.6366 -0.0003 0.0626 -0.0072 1.5230 1.7456 0.0000
+60515 0.0068 0.0720 0.7737 -1.6233 0.6366 0.6366 -0.0003 0.0626 -0.0058 1.5230 1.7462 0.0000
+60516 0.0071 0.0732 0.8616 -1.6201 0.6366 0.6366 -0.0081 0.0638 -0.0060 1.5228 1.7462 0.0000
+60517 0.0074 0.0732 0.9252 -1.6169 0.6366 0.6366 -0.0081 0.0638 -0.0064 1.5226 1.7462 0.0000
+60518 0.0077 0.0778 1.0215 -1.6138 0.6366 0.6366 -0.0067 0.0684 -0.0062 1.5226 1.7466 0.0000
+60519 0.0080 0.0860 1.0971 -1.6106 0.6366 0.6366 -0.0086 0.0766 -0.0066 1.5224 1.7466 0.0000
+60520 0.0084 0.0860 1.2030 -1.6042 1.2732 0.6366 -0.0086 0.0766 -0.0068 1.5224 1.7466 0.0000
+60521 0.0088 0.0958 1.2933 -1.6010 1.2732 1.2732 -0.0059 0.0864 -0.0064 1.5222 1.7462 0.0000
+60522 0.0093 0.1012 1.4121 -1.5915 1.2732 1.2732 0.0175 0.0918 -0.0020 1.5222 1.7462 0.0000
+60523 0.0099 0.1012 1.5078 -1.5883 0.6366 1.2732 0.0175 0.0918 0.0016 1.5222 1.7462 0.0000
+60524 0.0102 0.0870 1.6116 -1.5819 1.2732 1.2732 -0.0087 0.0776 0.0000 1.5222 1.7462 0.0000
+60525 0.0105 0.0870 1.7340 -1.5756 1.2732 1.2732 -0.0087 0.0776 -0.0014 1.5222 1.7462 0.0000
+60526 0.0110 0.0568 1.8159 -1.5660 1.9098 1.2732 0.0487 0.0472 0.0076 1.5220 1.7462 0.0000
+60527 0.0112 -0.0290 1.8837 -1.5597 1.2732 1.9098 0.0756 -0.0384 0.0198 1.5222 1.7466 0.0000
+60528 0.0114 -0.0290 1.9251 -1.5533 1.2732 1.2732 0.0756 -0.0384 0.0298 1.5226 1.7466 0.0000
+60529 0.0109 -0.1504 1.9308 -1.5437 1.9098 1.9098 0.0754 -0.1600 0.0378 1.5228 1.7462 0.0000
+60530 0.0098 -0.2290 1.8642 -1.5342 1.9098 1.9098 0.0102 -0.2384 0.0328 1.5232 1.7466 0.0000
+60531 0.0087 -0.2290 1.8195 -1.5278 1.9098 1.2732 0.0102 -0.2384 0.0284 1.5230 1.7462 0.0000
+60532 0.0074 -0.2346 1.7406 -1.5151 1.9098 2.5464 -0.0081 -0.2440 0.0214 1.5230 1.7466 0.0000
+60533 0.0062 -0.2346 1.6842 -1.5087 1.9098 1.2732 -0.0081 -0.2440 0.0158 1.5226 1.7462 0.0000
+60534 0.0048 -0.2386 1.5930 -1.4960 1.9098 2.5464 -0.0248 -0.2480 0.0082 1.5224 1.7466 0.0000
+60535 0.0039 -0.2310 1.5291 -1.4896 1.9098 1.2732 0.0604 -0.2404 0.0170 1.5224 1.7462 0.0000
+60536 0.0031 -0.2310 1.4376 -1.4769 1.9098 2.5464 0.0604 -0.2404 0.0244 1.5226 1.7466 0.0000
+60537 0.0019 -0.2390 1.3587 -1.4705 1.2732 1.2732 0.0027 -0.2484 0.0200 1.5226 1.7462 0.0000
+60538 0.0008 -0.2232 1.2567 -1.4610 1.9098 1.9098 0.0090 -0.2326 0.0176 1.5224 1.7462 0.0000
+60539 -0.0003 -0.2232 1.1622 -1.4514 1.2732 1.9098 0.0090 -0.2326 0.0158 1.5222 1.7462 0.0000
+60540 -0.0014 -0.2012 1.0890 -1.4451 1.9098 1.2732 -0.0362 -0.2106 0.0062 1.5220 1.7456 0.0000
+60541 -0.0026 -0.2012 0.9828 -1.4387 1.2732 1.2732 -0.0362 -0.2106 -0.0018 1.5220 1.7452 0.0000
+60542 -0.0032 -0.1650 0.9198 -1.4323 1.2732 1.9098 0.0522 -0.1744 0.0074 1.5218 1.7452 0.0000
+60543 -0.0040 -0.1674 0.8241 -1.4260 1.2732 1.2732 0.0037 -0.1768 0.0066 1.5218 1.7452 0.0000
+60544 -0.0048 -0.1674 0.7518 -1.4196 0.6366 1.2732 0.0037 -0.1768 0.0058 1.5216 1.7452 0.0000
+60545 -0.0054 -0.1592 0.6525 -1.4132 1.2732 1.2732 0.0175 -0.1686 0.0076 1.5214 1.7452 0.0000
+60546 -0.0063 -0.1476 0.5817 -1.4101 0.6366 0.6366 -0.0296 -0.1570 0.0006 1.5212 1.7452 0.0000
+60547 -0.0071 -0.1476 0.4800 -1.4037 1.2732 1.2732 -0.0296 -0.1570 -0.0050 1.5212 1.7452 0.0000
+60548 -0.0075 -0.1050 0.4257 -1.4005 0.6366 1.2732 0.0188 -0.1146 -0.0010 1.5210 1.7452 0.0000
+60549 -0.0079 -0.1050 0.3414 -1.3941 0.6366 0.6366 0.0188 -0.1146 0.0022 1.5210 1.7448 0.0000
+60550 -0.0083 -0.0912 0.2898 -1.3910 0.6366 0.6366 0.0139 -0.1006 0.0042 1.5208 1.7448 0.0000
+60551 -0.0085 -0.0824 0.2175 -1.3878 0.6366 0.6366 0.0258 -0.0918 0.0078 1.5208 1.7448 0.0000
+60552 -0.0088 -0.0824 0.1653 -1.3878 0.0000 0.6366 0.0258 -0.0918 0.0110 1.5208 1.7442 0.0000
+60553 -0.0091 -0.0720 0.0897 -1.3878 0.6366 0.0000 -0.0146 -0.0814 0.0062 1.5206 1.7442 0.0000
+60554 -0.0093 -0.0380 0.0426 -1.3846 0.0000 0.6366 0.0039 -0.0474 0.0056 1.5204 1.7448 0.0000
+60555 -0.0094 -0.0380 0.0102 -1.3814 0.6366 0.0000 0.0039 -0.0474 0.0052 1.5202 1.7448 0.0000
+60556 -0.0095 -0.0248 -0.0447 -1.3814 0.0000 0.6366 -0.0055 -0.0342 0.0034 1.5200 1.7442 0.0000
+60557 -0.0096 -0.0248 -0.0726 -1.3814 0.0000 -0.6366 -0.0055 -0.0342 0.0018 1.5198 1.7448 0.0000
+60558 -0.0096 -0.0218 -0.1275 -1.3814 0.0000 0.0000 0.0127 -0.0312 0.0036 1.5198 1.7452 0.0000
+60559 -0.0096 -0.0042 -0.1464 -1.3846 0.0000 -0.6366 0.0007 -0.0138 0.0030 1.5200 1.7452 0.0000
+60560 -0.0095 -0.0042 -0.1935 -1.3846 0.0000 0.0000 0.0007 -0.0138 0.0026 1.5202 1.7456 0.0000
+60561 -0.0092 0.0264 -0.1977 -1.3878 0.0000 -1.2732 0.0243 0.0170 0.0064 1.5204 1.7462 0.0000
+60562 -0.0090 0.0288 -0.2268 -1.3878 -0.6366 0.0000 0.0028 0.0194 0.0058 1.5204 1.7456 0.0000
+60563 -0.0088 0.0288 -0.2274 -1.3910 0.0000 -0.6366 0.0028 0.0194 0.0054 1.5204 1.7466 0.0000
+60564 -0.0085 0.0266 -0.2559 -1.3910 0.0000 -0.6366 0.0262 0.0172 0.0092 1.5204 1.7462 0.0000
+60565 -0.0082 0.0266 -0.2562 -1.3941 -0.6366 -0.6366 0.0262 0.0172 0.0122 1.5204 1.7466 0.0000
+60566 -0.0080 0.0208 -0.2826 -1.3973 0.0000 -0.6366 0.0127 0.0114 0.0124 1.5206 1.7472 0.0000
+60567 -0.0078 0.0112 -0.2910 -1.3973 0.0000 0.0000 0.0289 0.0018 0.0154 1.5204 1.7472 0.0000
+60568 -0.0075 0.0112 -0.3258 -1.4005 0.0000 -0.6366 0.0289 0.0018 0.0178 1.5206 1.7476 0.0000
+60569 -0.0075 -0.0104 -0.3597 -1.4005 -0.6366 -0.6366 0.0148 -0.0198 0.0172 1.5206 1.7476 0.0000
+60570 -0.0074 -0.0276 -0.3870 -1.4037 -0.6366 0.0000 0.0388 -0.0370 0.0212 1.5206 1.7472 0.0000
+60571 -0.0073 -0.0276 -0.4428 -1.4069 0.0000 -0.6366 0.0388 -0.0370 0.0242 1.5208 1.7480 0.0000
+60572 -0.0074 -0.0444 -0.4806 -1.4069 -0.6366 -0.6366 0.0096 -0.0538 0.0216 1.5208 1.7476 0.0000
+60573 -0.0076 -0.0444 -0.5475 -1.4132 -0.6366 -0.6366 0.0096 -0.0538 0.0194 1.5208 1.7480 0.0000
+60574 -0.0077 -0.0552 -0.5937 -1.4132 -0.6366 -0.6366 0.0240 -0.0648 0.0202 1.5208 1.7476 0.0000
+60575 -0.0080 -0.0662 -0.6753 -1.4196 -0.6366 -1.2732 0.0023 -0.0756 0.0170 1.5208 1.7480 0.0000
+60576 -0.0082 -0.0662 -0.7326 -1.4196 0.0000 0.0000 0.0023 -0.0756 0.0142 1.5206 1.7476 0.0000
+60577 -0.0085 -0.0668 -0.8184 -1.4260 -0.6366 -1.2732 0.0020 -0.0762 0.0120 1.5206 1.7480 0.0000
+60578 -0.0087 -0.0616 -0.8760 -1.4260 -0.6366 -0.6366 0.0103 -0.0712 0.0116 1.5204 1.7486 0.0000
+60579 -0.0089 -0.0616 -0.9630 -1.4323 -1.2732 -0.6366 0.0103 -0.0712 0.0112 1.5206 1.7486 0.0000
+60580 -0.0092 -0.0638 -1.0257 -1.4355 -0.6366 -1.2732 -0.0061 -0.0732 0.0080 1.5208 1.7480 0.0000
+60581 -0.0095 -0.0638 -1.1139 -1.4387 -0.6366 -0.6366 -0.0061 -0.0732 0.0054 1.5210 1.7486 0.0000
+60582 -0.0099 -0.0500 -1.1760 -1.4451 -1.2732 -0.6366 -0.0394 -0.0596 -0.0026 1.5212 1.7486 0.0000
+60583 -0.0100 -0.0108 -1.2453 -1.4483 -0.6366 -1.2732 -0.0086 -0.0202 -0.0038 1.5214 1.7486 0.0000
+60584 -0.0100 -0.0108 -1.3038 -1.4578 -1.2732 -1.2732 -0.0086 -0.0202 -0.0046 1.5220 1.7486 0.0000
+60585 -0.0101 0.0054 -1.3395 -1.4642 -1.2732 -1.2732 -0.0260 -0.0042 -0.0084 1.5224 1.7490 0.0000
+60586 -0.0099 0.0352 -1.3878 -1.4673 -0.6366 -1.2732 -0.0173 0.0258 -0.0100 1.5230 1.7490 0.0000
+60587 -0.0098 0.0352 -1.4085 -1.4737 -1.2732 -1.2732 -0.0173 0.0258 -0.0112 1.5238 1.7490 0.0000
+60588 -0.0094 0.0714 -1.4379 -1.4801 -1.2732 -1.2732 -0.0061 0.0620 -0.0104 1.5244 1.7490 0.0000
+60589 -0.0090 0.1114 -1.4181 -1.4896 -1.9098 -1.9098 -0.0361 0.1018 -0.0148 1.5248 1.7490 0.0000
+60590 -0.0086 0.1114 -1.4241 -1.4960 -1.2732 -1.2732 -0.0361 0.1018 -0.0184 1.5250 1.7490 0.0000
+60591 -0.0078 0.1556 -1.3782 -1.5024 -1.2732 -1.9098 0.0051 0.1460 -0.0140 1.5252 1.7490 0.0000
+60592 -0.0069 0.1556 -1.3557 -1.5087 -1.2732 -1.2732 0.0051 0.1460 -0.0104 1.5252 1.7490 0.0000
+60593 -0.0060 0.1762 -1.2909 -1.5183 -1.9098 -1.2732 -0.0080 0.1668 -0.0096 1.5254 1.7494 0.0000
+60594 -0.0050 0.1624 -1.2567 -1.5246 -1.2732 -1.2732 0.0316 0.1530 -0.0020 1.5252 1.7494 0.0000
+60595 -0.0041 0.1624 -1.1910 -1.5310 -1.2732 -1.2732 0.0316 0.1530 0.0042 1.5250 1.7490 0.0000
+60596 -0.0036 0.1216 -1.1676 -1.5374 -1.2732 -1.2732 -0.0342 0.1122 -0.0022 1.5250 1.7490 0.0000
+60597 -0.0031 0.1100 -1.1259 -1.5437 -1.2732 -1.2732 -0.0108 0.1006 -0.0036 1.5248 1.7494 0.0000
+60598 -0.0026 0.1100 -1.1088 -1.5533 -1.2732 -1.2732 -0.0108 0.1006 -0.0046 1.5250 1.7494 0.0000
+60599 -0.0020 0.1134 -1.0752 -1.5565 -1.2732 -1.2732 -0.0021 0.1038 -0.0040 1.5252 1.7500 0.0000
+60600 -0.0015 0.1134 -1.0236 -1.5628 -1.2732 -1.2732 -0.0021 0.1038 -0.0034 1.5256 1.7494 0.0000
+60601 -0.0009 0.1128 -0.9981 -1.5692 -1.2732 -1.2732 -0.0073 0.1034 -0.0040 1.5258 1.7494 0.0000
+60602 -0.0004 0.1182 -0.9396 -1.5724 -0.6366 -1.2732 -0.0064 0.1086 -0.0042 1.5260 1.7494 0.0000
+60603 0.0002 0.1182 -0.9063 -1.5788 -1.2732 -1.2732 -0.0064 0.1086 -0.0044 1.5260 1.7490 0.0000
+60604 0.0008 0.1136 -0.8451 -1.5883 -1.2732 -1.2732 0.0068 0.1042 -0.0022 1.5262 1.7494 0.0000
+60605 0.0013 0.0954 -0.8187 -1.5915 -0.6366 -0.6366 -0.0020 0.0860 -0.0020 1.5262 1.7494 0.0000
+60606 0.0017 0.0954 -0.7638 -1.5915 -0.6366 -0.6366 -0.0020 0.0860 -0.0018 1.5260 1.7490 0.0000
+60607 0.0021 0.0826 -0.7401 -1.5979 -1.2732 -0.6366 -0.0087 0.0732 -0.0028 1.5258 1.7494 0.0000
+60608 0.0024 0.0826 -0.6867 -1.6010 -0.6366 -0.6366 -0.0087 0.0732 -0.0036 1.5256 1.7494 0.0000
+60609 0.0027 0.0694 -0.6663 -1.6074 -0.6366 -1.2732 -0.0080 0.0600 -0.0044 1.5254 1.7490 0.0000
+60610 0.0029 0.0572 -0.6234 -1.6074 -0.6366 -0.6366 -0.0198 0.0478 -0.0070 1.5254 1.7490 0.0000
+60611 0.0031 0.0572 -0.6030 -1.6138 -1.2732 -0.6366 -0.0198 0.0478 -0.0090 1.5252 1.7490 0.0000
+60612 0.0033 0.0622 -0.5565 -1.6169 -0.6366 -0.6366 -0.0096 0.0528 -0.0090 1.5252 1.7490 0.0000
+60613 0.0036 0.0652 -0.5340 -1.6201 -0.6366 -0.6366 -0.0130 0.0558 -0.0096 1.5252 1.7490 0.0000
+60614 0.0038 0.0652 -0.4977 -1.6233 0.0000 -0.6366 -0.0130 0.0558 -0.0102 1.5252 1.7490 0.0000
+60615 0.0041 0.0632 -0.4455 -1.6265 -1.2732 -0.6366 -0.0077 0.0536 -0.0096 1.5252 1.7490 0.0000
+60616 0.0043 0.0632 -0.4197 -1.6265 0.0000 0.0000 -0.0077 0.0536 -0.0092 1.5252 1.7494 0.0000
+60617 0.0045 0.0590 -0.3669 -1.6297 -0.6366 -1.2732 -0.0083 0.0496 -0.0090 1.5250 1.7494 0.0000
+60618 0.0049 0.0616 -0.3390 -1.6329 -0.6366 0.0000 0.0084 0.0520 -0.0058 1.5252 1.7494 0.0000
+60619 0.0052 0.0616 -0.2817 -1.6360 0.0000 -0.6366 0.0084 0.0520 -0.0032 1.5252 1.7500 0.0000
+60620 0.0054 0.0590 -0.2523 -1.6360 -0.6366 -0.6366 -0.0210 0.0496 -0.0062 1.5252 1.7494 0.0000
+60621 0.0056 0.0572 -0.1959 -1.6360 0.0000 0.0000 0.0024 0.0476 -0.0046 1.5252 1.7494 0.0000
+60622 0.0059 0.0572 -0.1641 -1.6392 -0.6366 0.0000 0.0024 0.0476 -0.0032 1.5252 1.7490 0.0000
+60623 0.0061 0.0344 -0.1149 -1.6392 0.0000 0.0000 0.0128 0.0250 -0.0002 1.5252 1.7490 0.0000
+60624 0.0063 0.0344 -0.0921 -1.6392 0.0000 0.0000 0.0128 0.0250 0.0022 1.5254 1.7490 0.0000
+60625 0.0063 0.0030 -0.0570 -1.6392 0.0000 0.0000 0.0109 -0.0064 0.0038 1.5256 1.7490 0.0000
+60626 0.0062 -0.0080 -0.0516 -1.6424 -0.6366 0.0000 -0.0231 -0.0174 -0.0010 1.5258 1.7486 0.0000
+60627 0.0060 -0.0080 -0.0243 -1.6424 0.0000 0.0000 -0.0231 -0.0174 -0.0050 1.5256 1.7486 0.0000
+60628 0.0059 0.0188 -0.0099 -1.6424 -0.6366 0.0000 -0.0253 0.0094 -0.0086 1.5256 1.7480 0.0000
+60629 0.0059 0.0388 0.0279 -1.6424 0.0000 0.0000 -0.0267 0.0294 -0.0118 1.5252 1.7480 0.0000
+60630 0.0060 0.0388 0.0819 -1.6424 0.0000 0.0000 -0.0267 0.0294 -0.0144 1.5248 1.7480 0.0000
+60631 0.0061 0.0366 0.1080 -1.6424 0.0000 0.0000 -0.0022 0.0272 -0.0122 1.5244 1.7480 0.0000
+60632 0.0063 0.0366 0.1632 -1.6424 0.0000 0.0000 -0.0022 0.0272 -0.0104 1.5244 1.7480 0.0000
+60633 0.0064 0.0224 0.1839 -1.6424 0.0000 0.6366 0.0078 0.0130 -0.0070 1.5244 1.7476 0.0000
+60634 0.0064 0.0046 0.2238 -1.6392 0.0000 0.6366 0.0056 -0.0050 -0.0048 1.5244 1.7472 0.0000
+60635 0.0064 0.0046 0.2364 -1.6392 0.0000 0.0000 0.0056 -0.0050 -0.0028 1.5242 1.7472 0.0000
+60636 0.0063 -0.0050 0.2709 -1.6360 0.6366 0.0000 -0.0010 -0.0144 -0.0026 1.5242 1.7476 0.0000
+60637 0.0061 -0.0084 0.2766 -1.6360 0.0000 0.6366 -0.0258 -0.0178 -0.0066 1.5238 1.7472 0.0000
+60638 0.0059 -0.0084 0.3099 -1.6360 0.0000 0.0000 -0.0258 -0.0178 -0.0102 1.5236 1.7466 0.0000
+60639 0.0058 0.0078 0.3240 -1.6329 0.6366 0.6366 -0.0378 -0.0018 -0.0150 1.5232 1.7472 0.0000
+60640 0.0056 0.0078 0.3651 -1.6329 0.0000 0.0000 -0.0378 -0.0018 -0.0190 1.5230 1.7472 0.0000
+60641 0.0057 0.0338 0.3972 -1.6329 0.0000 0.0000 -0.0074 0.0244 -0.0170 1.5226 1.7472 0.0000
+60642 0.0058 0.0456 0.4590 -1.6329 0.0000 0.0000 -0.0091 0.0360 -0.0156 1.5226 1.7472 0.0000
+60643 0.0060 0.0456 0.4953 -1.6297 0.0000 0.6366 -0.0091 0.0360 -0.0144 1.5226 1.7472 0.0000
+60644 0.0062 0.0508 0.5481 -1.6297 0.6366 0.6366 -0.0061 0.0414 -0.0128 1.5226 1.7472 0.0000
+60645 0.0064 0.0550 0.6201 -1.6265 0.6366 0.0000 -0.0052 0.0456 -0.0114 1.5226 1.7472 0.0000
+60646 0.0066 0.0550 0.6660 -1.6233 0.6366 0.6366 -0.0052 0.0456 -0.0102 1.5224 1.7476 0.0000
+60647 0.0069 0.0604 0.7446 -1.6201 0.6366 0.6366 -0.0044 0.0508 -0.0090 1.5224 1.7472 0.0000
+60648 0.0071 0.0604 0.7968 -1.6169 0.6366 0.0000 -0.0044 0.0508 -0.0082 1.5222 1.7480 0.0000
+60649 0.0073 0.0638 0.8805 -1.6138 0.6366 0.6366 -0.0099 0.0544 -0.0084 1.5220 1.7476 0.0000
+60650 0.0076 0.0706 0.9423 -1.6106 1.2732 0.6366 -0.0056 0.0612 -0.0078 1.5218 1.7480 0.0000
+60651 0.0079 0.0706 1.0326 -1.6042 0.6366 1.2732 -0.0056 0.0612 -0.0072 1.5218 1.7480 0.0000
+60652 0.0082 0.0786 1.1028 -1.6042 0.6366 0.6366 -0.0115 0.0692 -0.0078 1.5216 1.7480 0.0000
+60653 0.0086 0.0898 1.2096 -1.5979 1.2732 0.6366 -0.0096 0.0804 -0.0080 1.5214 1.7476 0.0000
+60654 0.0089 0.0898 1.2915 -1.5915 1.2732 1.2732 -0.0096 0.0804 -0.0082 1.5214 1.7480 0.0000
+60655 0.0095 0.0944 1.4067 -1.5883 0.6366 1.2732 0.0227 0.0850 -0.0026 1.5214 1.7480 0.0000
+60656 0.0100 0.0944 1.5018 -1.5788 1.2732 1.2732 0.0227 0.0850 0.0020 1.5212 1.7480 0.0000
+60657 0.0103 0.0790 1.6143 -1.5724 1.2732 1.2732 0.0005 0.0696 0.0020 1.5212 1.7476 0.0000
+60658 0.0108 0.0488 1.6872 -1.5660 1.2732 1.2732 0.0432 0.0394 0.0094 1.5212 1.7476 0.0000
+60659 0.0112 0.0488 1.7757 -1.5597 1.9098 1.2732 0.0432 0.0394 0.0156 1.5214 1.7476 0.0000
+60660 0.0113 -0.0332 1.8393 -1.5533 1.2732 1.9098 0.0771 -0.0426 0.0266 1.5218 1.7476 0.0000
+60661 0.0110 -0.1464 1.8162 -1.5437 1.2732 1.2732 0.0962 -0.1558 0.0390 1.5220 1.7476 0.0000
+60662 0.0107 -0.1464 1.8198 -1.5342 1.9098 1.9098 0.0962 -0.1558 0.0488 1.5224 1.7476 0.0000
+60663 0.0095 -0.2250 1.7508 -1.5278 1.9098 1.9098 -0.0062 -0.2344 0.0388 1.5228 1.7476 0.0000
+60664 0.0083 -0.2250 1.7043 -1.5183 1.9098 1.9098 -0.0062 -0.2344 0.0306 1.5226 1.7480 0.0000
+60665 0.0072 -0.2194 1.6290 -1.5087 1.9098 1.2732 0.0064 -0.2288 0.0258 1.5224 1.7480 0.0000
+60666 0.0061 -0.2176 1.5762 -1.4992 1.9098 1.9098 0.0053 -0.2270 0.0218 1.5222 1.7480 0.0000
+60667 0.0050 -0.2176 1.4922 -1.4896 1.9098 1.9098 0.0053 -0.2270 0.0186 1.5222 1.7476 0.0000
+60668 0.0040 -0.2168 1.4322 -1.4801 1.2732 1.9098 0.0159 -0.2262 0.0176 1.5222 1.7476 0.0000
+60669 0.0029 -0.2222 1.3371 -1.4769 1.2732 1.2732 0.0064 -0.2318 0.0152 1.5224 1.7480 0.0000
+60670 0.0018 -0.2222 1.2645 -1.4642 1.9098 1.9098 0.0064 -0.2318 0.0134 1.5224 1.7480 0.0000
+60671 0.0007 -0.2094 1.1703 -1.4578 1.9098 1.2732 -0.0141 -0.2188 0.0080 1.5224 1.7476 0.0000
+60672 -0.0003 -0.1828 1.1073 -1.4514 1.2732 1.2732 -0.0187 -0.1922 0.0030 1.5222 1.7476 0.0000
+60673 -0.0013 -0.1828 1.0131 -1.4451 1.2732 1.9098 -0.0187 -0.1922 -0.0012 1.5220 1.7472 0.0000
+60674 -0.0020 -0.1598 0.9396 -1.4355 1.2732 1.2732 0.0095 -0.1692 0.0004 1.5220 1.7476 0.0000
+60675 -0.0028 -0.1598 0.8778 -1.4323 1.2732 1.2732 0.0095 -0.1692 0.0016 1.5220 1.7472 0.0000
+60676 -0.0034 -0.1578 0.7860 -1.4260 1.2732 1.2732 0.0235 -0.1672 0.0052 1.5222 1.7472 0.0000
+60677 -0.0042 -0.1564 0.7191 -1.4196 0.6366 1.2732 0.0029 -0.1658 0.0046 1.5222 1.7472 0.0000
+60678 -0.0049 -0.1564 0.6207 -1.4132 1.2732 0.6366 0.0029 -0.1658 0.0040 1.5220 1.7472 0.0000
+60679 -0.0056 -0.1350 0.5571 -1.4101 0.6366 1.2732 -0.0040 -0.1444 0.0024 1.5220 1.7472 0.0000
+60680 -0.0061 -0.1026 0.4800 -1.4069 0.6366 0.6366 -0.0014 -0.1122 0.0014 1.5218 1.7472 0.0000
+60681 -0.0066 -0.1026 0.4266 -1.4037 0.6366 0.6366 -0.0014 -0.1122 0.0008 1.5216 1.7472 0.0000
+60682 -0.0069 -0.0860 0.3534 -1.4005 0.6366 1.2732 0.0159 -0.0954 0.0032 1.5214 1.7472 0.0000
+60683 -0.0072 -0.0860 0.3063 -1.3973 0.6366 0.0000 0.0159 -0.0954 0.0054 1.5214 1.7466 0.0000
+60684 -0.0075 -0.0712 0.2370 -1.3910 0.6366 1.2732 -0.0019 -0.0806 0.0038 1.5214 1.7466 0.0000
+60685 -0.0076 -0.0524 0.2040 -1.3910 0.6366 0.0000 0.0351 -0.0620 0.0092 1.5214 1.7472 0.0000
+60686 -0.0076 -0.0524 0.1464 -1.3878 0.0000 0.6366 0.0351 -0.0620 0.0138 1.5214 1.7466 0.0000
+60687 -0.0079 -0.0558 0.1080 -1.3878 0.0000 0.6366 0.0025 -0.0652 0.0116 1.5212 1.7462 0.0000
+60688 -0.0080 -0.0536 0.0429 -1.3878 0.6366 0.0000 0.0167 -0.0630 0.0124 1.5210 1.7466 0.0000
+60689 -0.0081 -0.0536 -0.0114 -1.3878 0.0000 0.0000 0.0167 -0.0630 0.0132 1.5210 1.7466 0.0000
+60690 -0.0083 -0.0400 -0.0444 -1.3846 0.6366 0.0000 -0.0031 -0.0494 0.0102 1.5210 1.7472 0.0000
+60691 -0.0085 -0.0400 -0.1065 -1.3846 0.0000 0.0000 -0.0031 -0.0494 0.0078 1.5210 1.7472 0.0000
+60692 -0.0085 -0.0266 -0.1350 -1.3846 0.0000 0.0000 0.0063 -0.0360 0.0074 1.5208 1.7472 0.0000
+60693 -0.0086 -0.0102 -0.1836 -1.3846 0.0000 0.0000 -0.0074 -0.0196 0.0048 1.5208 1.7476 0.0000
+60694 -0.0086 -0.0102 -0.2052 -1.3878 -0.6366 -0.6366 -0.0074 -0.0196 0.0026 1.5210 1.7476 0.0000
+60695 -0.0084 0.0086 -0.2451 -1.3878 0.0000 -0.6366 0.0254 -0.0010 0.0066 1.5210 1.7476 0.0000
+60696 -0.0083 0.0134 -0.2556 -1.3878 0.0000 0.0000 0.0047 0.0038 0.0062 1.5212 1.7480 0.0000
+60697 -0.0082 0.0134 -0.2928 -1.3941 -0.6366 -1.2732 0.0047 0.0038 0.0060 1.5212 1.7480 0.0000
+60698 -0.0079 0.0148 -0.3012 -1.3941 0.0000 0.0000 0.0199 0.0054 0.0086 1.5212 1.7480 0.0000
+60699 -0.0077 0.0148 -0.3366 -1.3941 0.0000 0.0000 0.0199 0.0054 0.0106 1.5212 1.7480 0.0000
+60700 -0.0076 0.0032 -0.3504 -1.3973 -0.6366 -0.6366 0.0107 -0.0062 0.0106 1.5212 1.7480 0.0000
+60701 -0.0075 -0.0028 -0.3909 -1.4005 0.0000 -0.6366 0.0206 -0.0122 0.0124 1.5214 1.7480 0.0000
+60702 -0.0074 -0.0028 -0.4092 -1.4005 -0.6366 0.0000 0.0206 -0.0122 0.0138 1.5214 1.7486 0.0000
+60703 -0.0073 -0.0122 -0.4593 -1.4037 0.0000 -1.2732 0.0115 -0.0216 0.0134 1.5214 1.7490 0.0000
+60704 -0.0073 -0.0194 -0.5016 -1.4069 -0.6366 0.0000 0.0233 -0.0288 0.0152 1.5212 1.7490 0.0000
+60705 -0.0072 -0.0194 -0.5286 -1.4069 0.0000 -1.2732 0.0233 -0.0288 0.0166 1.5210 1.7490 0.0000
+60706 -0.0073 -0.0360 -0.5931 -1.4132 -0.6366 -0.6366 0.0155 -0.0456 0.0164 1.5210 1.7494 0.0000
+60707 -0.0074 -0.0360 -0.6309 -1.4132 -0.6366 -0.6366 0.0155 -0.0456 0.0162 1.5208 1.7490 0.0000
+60708 -0.0075 -0.0528 -0.7065 -1.4196 -0.6366 -1.2732 0.0174 -0.0622 0.0164 1.5206 1.7494 0.0000
+60709 -0.0079 -0.0712 -0.7665 -1.4228 -0.6366 -0.6366 -0.0092 -0.0806 0.0118 1.5204 1.7500 0.0000
+60710 -0.0082 -0.0712 -0.8562 -1.4260 -0.6366 -0.6366 -0.0092 -0.0806 0.0080 1.5202 1.7494 0.0000
+60711 -0.0086 -0.0716 -0.9228 -1.4323 -0.6366 -1.2732 -0.0121 -0.0810 0.0042 1.5200 1.7500 0.0000
+60712 -0.0089 -0.0722 -1.0182 -1.4355 -1.2732 -0.6366 -0.0031 -0.0816 0.0028 1.5200 1.7500 0.0000
+60713 -0.0093 -0.0722 -1.0884 -1.4387 -0.6366 -0.6366 -0.0031 -0.0816 0.0016 1.5202 1.7500 0.0000
+60714 -0.0097 -0.0672 -1.1865 -1.4451 -1.2732 -1.2732 -0.0275 -0.0768 -0.0036 1.5204 1.7500 0.0000
+60715 -0.0101 -0.0672 -1.2597 -1.4483 -0.6366 -0.6366 -0.0275 -0.0768 -0.0080 1.5206 1.7500 0.0000
+60716 -0.0105 -0.0502 -1.3500 -1.4514 -0.6366 -1.2732 -0.0285 -0.0596 -0.0118 1.5210 1.7504 0.0000
+60717 -0.0105 -0.0130 -1.4007 -1.4610 -1.2732 -1.2732 -0.0143 -0.0224 -0.0124 1.5214 1.7504 0.0000
+60718 -0.0106 -0.0130 -1.4793 -1.4642 -1.2732 -1.2732 -0.0143 -0.0224 -0.0128 1.5222 1.7504 0.0000
+60719 -0.0106 0.0098 -1.5351 -1.4737 -1.2732 -1.2732 -0.0143 0.0002 -0.0130 1.5228 1.7504 0.0000
+60720 -0.0104 0.0396 -1.5600 -1.4801 -1.2732 -1.9098 -0.0164 0.0302 -0.0136 1.5236 1.7504 0.0000
+60721 -0.0103 0.0396 -1.6131 -1.4896 -1.9098 -1.2732 -0.0164 0.0302 -0.0140 1.5242 1.7500 0.0000
+60722 -0.0098 0.0924 -1.6101 -1.4960 -1.2732 -1.2732 -0.0152 0.0830 -0.0142 1.5250 1.7504 0.0000
+60723 -0.0094 0.0924 -1.6341 -1.5024 -1.2732 -1.9098 -0.0152 0.0830 -0.0142 1.5256 1.7510 0.0000
+60724 -0.0086 0.1488 -1.5990 -1.5119 -1.9098 -1.9098 -0.0025 0.1392 -0.0120 1.5262 1.7510 0.0000
+60725 -0.0078 0.1802 -1.5720 -1.5183 -1.2732 -1.2732 -0.0205 0.1708 -0.0132 1.5262 1.7510 0.0000
+60726 -0.0069 0.1802 -1.5153 -1.5246 -1.2732 -1.2732 -0.0205 0.1708 -0.0142 1.5260 1.7504 0.0000
+60727 -0.0060 0.1866 -1.4778 -1.5342 -1.9098 -1.9098 -0.0029 0.1772 -0.0118 1.5256 1.7510 0.0000
+60728 -0.0052 0.1782 -1.4133 -1.5437 -1.9098 -1.9098 -0.0150 0.1688 -0.0122 1.5254 1.7510 0.0000
+60729 -0.0043 0.1782 -1.3731 -1.5501 -1.2732 -1.2732 -0.0150 0.1688 -0.0124 1.5254 1.7510 0.0000
+60730 -0.0035 0.1572 -1.3125 -1.5597 -1.9098 -1.2732 0.0056 0.1478 -0.0088 1.5252 1.7514 0.0000
+60731 -0.0027 0.1572 -1.2717 -1.5660 -1.2732 -1.9098 0.0056 0.1478 -0.0060 1.5256 1.7510 0.0000
+60732 -0.0020 0.1484 -1.2105 -1.5724 -1.2732 -1.2732 -0.0174 0.1388 -0.0078 1.5258 1.7510 0.0000
+60733 -0.0012 0.1466 -1.1733 -1.5819 -1.9098 -1.9098 0.0184 0.1372 -0.0028 1.5260 1.7510 0.0000
+60734 -0.0003 0.1466 -1.1205 -1.5883 -1.2732 -1.2732 0.0184 0.1372 0.0012 1.5262 1.7510 0.0000
+60735 0.0003 0.1424 -1.0512 -1.5947 -1.2732 -1.2732 -0.0175 0.1328 -0.0018 1.5266 1.7510 0.0000
+60736 0.0010 0.1490 -1.0032 -1.6010 -1.2732 -0.6366 0.0030 0.1396 -0.0008 1.5264 1.7510 0.0000
+60737 0.0018 0.1490 -0.9240 -1.6042 -0.6366 -1.2732 0.0030 0.1396 0.0002 1.5262 1.7510 0.0000
+60738 0.0024 0.1328 -0.8778 -1.6074 -1.2732 -0.6366 -0.0021 0.1234 0.0000 1.5260 1.7504 0.0000
+60739 0.0031 0.1328 -0.8010 -1.6138 -0.6366 -1.2732 -0.0021 0.1234 0.0000 1.5258 1.7510 0.0000
+60740 0.0035 0.1024 -0.7650 -1.6201 -1.2732 -1.2732 -0.0099 0.0930 -0.0016 1.5256 1.7504 0.0000
+60741 0.0038 0.0858 -0.7095 -1.6265 -1.2732 -1.2732 -0.0224 0.0764 -0.0050 1.5254 1.7510 0.0000
+60742 0.0041 0.0858 -0.6792 -1.6297 -0.6366 -0.6366 -0.0224 0.0764 -0.0080 1.5254 1.7510 0.0000
+60743 0.0045 0.0918 -0.6156 -1.6329 -0.6366 -0.6366 -0.0160 0.0824 -0.0092 1.5256 1.7504 0.0000
+60744 0.0050 0.1046 -0.5706 -1.6392 -1.2732 -1.2732 0.0056 0.0950 -0.0064 1.5256 1.7510 0.0000
+60745 0.0055 0.1046 -0.4953 -1.6424 -0.6366 0.0000 0.0056 0.0950 -0.0042 1.5256 1.7504 0.0000
+60746 0.0060 0.0902 -0.4485 -1.6424 -0.6366 -0.6366 0.0167 0.0806 -0.0002 1.5258 1.7504 0.0000
+60747 0.0065 0.0902 -0.3768 -1.6456 0.0000 -0.6366 0.0167 0.0806 0.0030 1.5256 1.7504 0.0000
+60748 0.0068 0.0502 -0.3507 -1.6488 -0.6366 -0.6366 0.0056 0.0408 0.0036 1.5256 1.7504 0.0000
+60749 0.0067 0.0170 -0.3291 -1.6520 -0.6366 -0.6366 -0.0271 0.0074 -0.0018 1.5254 1.7510 0.0000
+60750 0.0066 0.0170 -0.2919 -1.6551 -0.6366 0.0000 -0.0271 0.0074 -0.0062 1.5254 1.7500 0.0000
+60751 0.0066 0.0286 -0.2763 -1.6551 -0.6366 0.0000 -0.0215 0.0192 -0.0090 1.5254 1.7504 0.0000
+60752 0.0068 0.0568 -0.2172 -1.6551 0.0000 -0.6366 -0.0016 0.0472 -0.0076 1.5254 1.7504 0.0000
+60753 0.0071 0.0568 -0.1842 -1.6615 -0.6366 -0.6366 -0.0016 0.0472 -0.0064 1.5252 1.7504 0.0000
+60754 0.0073 0.0506 -0.1254 -1.6615 0.0000 0.0000 -0.0037 0.0412 -0.0058 1.5252 1.7504 0.0000
+60755 0.0075 0.0506 -0.0930 -1.6615 0.0000 0.0000 -0.0037 0.0412 -0.0054 1.5250 1.7504 0.0000
+60756 0.0075 0.0230 -0.0477 -1.6615 0.0000 0.0000 -0.0155 0.0136 -0.0070 1.5248 1.7504 0.0000
+60757 0.0075 0.0004 -0.0402 -1.6615 0.0000 0.0000 0.0017 -0.0090 -0.0054 1.5246 1.7504 0.0000
+60758 0.0074 0.0004 -0.0045 -1.6615 0.0000 0.0000 0.0017 -0.0090 -0.0042 1.5248 1.7504 0.0000
+60759 0.0073 -0.0100 -0.0021 -1.6615 0.0000 0.0000 -0.01

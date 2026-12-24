@@ -33,6 +33,8 @@ extern volatile uint32_t IMU_reinit_count;        /* IMU auto-recovery count */
 static uint32_t _ka_div = 0;                      /* keepalive divider */
 extern volatile float observer_speed;             /* measured wheel A speed (rad/s) */
 extern volatile float observer_speed_B;           /* measured wheel B speed (rad/s) */
+volatile float    motor_hold_test_v = 0.0f;       /* HOLD_V_TEST voltage (setVoltage)  */
+volatile uint32_t motor_hold_test_seq = 0;        /* bumped by each setVoltage         */
 
 /* Open-loop motor characterization. Set to 1, build, flash, and hold the robot
  * with the WHEELS OFF THE GROUND (free to spin). The balance loop is bypassed;
@@ -46,6 +48,13 @@ extern volatile float observer_speed_B;           /* measured wheel B speed (rad
    callback below. Mutually exclusive with MOTOR_CHAR_TEST; set back to 0 for
    normal balancing. */
 #define VEL_STEP_TEST 0
+
+/* Hold-voltage bench test (2026-12-24, motor fault hunt): WHEELS OFF THE
+   GROUND. Every tick applies motor_hold_test_v (set by `setVoltage V`,
+   0 at boot) to both motors and prints both wheel speeds at 2 Hz. Cuts out
+   by itself 60 s after the last setVoltage. The balance loop is bypassed.
+   Leave 0 for normal balancing. */
+#define HOLD_V_TEST 0
 
 /* Model/estimator diagnostic tests (2026-12-22). Both reuse the RAM log and
  * dump below; both are ONE-SHOT per boot (send `reset` or power-cycle to rerun).
@@ -326,6 +335,25 @@ void observer_timer_callback(void *arg)
         if ((n & 1) == 0)
             printf("n:%lu V:%.1f phi:%f ospeed:%f\n",
                    (unsigned long)n, (double)V, (double)phi, (double)observer_speed);
+        n++;
+        HAL_tick = HAL_tick_new;
+        return;
+    }
+#endif
+
+#if HOLD_V_TEST
+    {
+        static uint32_t n = 0, last_seq = 0, since = 0;
+        if (motor_hold_test_seq != last_seq) { last_seq = motor_hold_test_seq; since = 0; }
+        float v = (since < 12000U) ? motor_hold_test_v : 0.0f;   /* 60 s cut-out */
+        since++;
+        motor_A_apply_voltage(v);
+        motor_B_apply_voltage(v);
+        if ((n % 100U) == 0U)
+            printf("hold v:%.2f wA:%.3f wB:%.3f encA:%ld encB:%ld batt:%.2f\n",
+                   (double)v, (double)observer_speed, (double)observer_speed_B,
+                   (long)motor_encoder_getValue_A(), (long)motor_encoder_getValue_B(),
+                   (double)motor_battery_voltage());
         n++;
         HAL_tick = HAL_tick_new;
         return;

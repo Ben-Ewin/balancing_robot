@@ -106,9 +106,14 @@ void drive_status_cmd(int argc, char *argv[])
     printf("%s", buf);
 }
 
+extern volatile float    motor_hold_test_v;   /* observer_task.c HOLD_V_TEST */
+extern volatile uint32_t motor_hold_test_seq;
+
 void motor_set_voltage(int argc, char *argv[])
 {
-    float V = atof(argv[1]);
+    float V = (argc > 1) ? atof(argv[1]) : 0.0f;
+    motor_hold_test_v = V;
+    motor_hold_test_seq++;
 
     motor_A_apply_voltage(V);
     motor_B_apply_voltage(V);

@@ -647,6 +647,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `DIAG_TEST 2` | held upright on fingertips | ±1.5 V buzz as a release cue, then a ±20 rad/s² wheel-acceleration ramp at 0.25–0.55 s: free-fall λ and coupling c. Keep hands completely off after the buzz |
 | `MOTOR_CHAR_TEST 1` | wheels off the ground | open-loop 0/4/8/12 V staircase: motor V–ω curve |
 | `VEL_STEP_TEST 1` | wheels off the ground | 0/1/3/5/−3 rad/s staircase through the PI loop: speed tracking of both wheels |
+| `HOLD_V_TEST 1` | wheels off the ground | holds the voltage from `setVoltage V` on both motors (0 V at boot), prints both wheel speeds and encoder counts at 2 Hz; cuts out 60 s after the last `setVoltage`. For probing the motor wiring with a meter. 4 V gives about 2.5 rad/s |
 
 `DIAG_TEST` modes run once per boot. Set every switch back to `0` for balancing.
 
@@ -713,62 +714,81 @@ protocol in §8.6.
      - the 0.64 rad/s encoder speed quantum in the per-wheel PI loops.
 
      The sway is ±0.7 cm and harmless, so this is paused.
-2. **Secure the battery.** It is held by friction and shifts by a few mm, which moves the
-   balance point from run to run (mean θ from −0.030 to +0.006 across 2026-12-23) and
-   can park ∫φ at its clamp. Fix it mechanically, or at least mark its position. If
-   `IMU_THETA_OFFSET` (−0.1301) needs re-trimming afterwards, re-run `DIAG_TEST 1`.
-3. **Driving: where it is up to (2026-12-24, paused here).** Three floor tests over the
-   ST-Link serial link, each with the same script: forward `drive 0.05 0` for 4 s, hold,
-   `drive 0 0.5` for 3 s, hold, `drive -0.05 0` for 4 s, hold, then one command to check
-   the watchdog. Logs: `logs/2026-12-24_*_drivetest*`.
+2. **Battery: secured (2026-12-24).** It used to be held by friction and shift by a few mm,
+   which moved the balance point from run to run (mean θ −0.043 to +0.006, z needed to
+   stand still up to 26 and wandering). After it was secured, a 120 s standing run
+   (run 5-4) needed z of only 0–10.5, and the dump's mean θ was −0.0016 rad. No re-trim
+   of `IMU_THETA_OFFSET` (−0.1301) is needed yet (see item 3).
+3. **Driving: where it is up to (2026-12-24 evening, paused here).** Four floor tests
+   over the ST-Link serial link, each with the same script: forward `drive 0.05 0` for
+   4 s, hold 4 s, `drive 0 0.5` for 3 s, hold 3 s, `drive -0.05 0` for 4 s, hold 4 s, then
+   one command to check the watchdog. Logs: `logs/2026-12-24_*_drivetest*`.
    - **Working:** the commands on the serial link, the 1 s arm hold, the 0.5 s watchdog,
      and turning. Each spin turned ψ by 1.52 rad about the robot's centre, with the gyro
      heading loop holding the result.
-   - **Fixed in test 5-1:** the controller's φ was wheel A alone, so a spin read as
-     forward travel. It is now the mean of both wheels.
-   - **Not working: straight driving.** Test 5-2 moved forward ~17 cm but not back; test
-     5-3 moved neither way. The robot sits 2 rad (~7 cm, `MT_E_MAX`) from its target and
-     the target slides along with it.
-   - **Why:** the whole drive command is worth about 10 rad/s² of acceleration demand
-     (5.4 from the capped position error, 4.7 from the 1.46 rad/s speed error). The tilt
-     gain is 674 per rad, so that is less than 0.015 rad (0.85°) of tilt error. The
-     integrator z has to cancel the balance-point offset. Before driving in test 5-3 it
-     sat at 26 (≈ 0.04 rad, 2.2°), and during the test it swung between 7 and 34 while
-     the robot stayed within ±5 cm, so the offset itself moved by about 2°. In the dump,
-     the filtered tilt agrees with the accelerometer tilt, so the filter is not drifting:
-     the real balance point is off and moving. The loose battery (item 2) is the likely
-     cause, but this is not proven.
-   - **Firmware state:** z now integrates while the target slides (test 5-3). It did not
-     cause trouble (peak 34, clamp 40) but is unproven until the offset is fixed.
+   - **Fixed along the way:** φ is the mean of both wheels (test 5-1: it was wheel A only,
+     so a spin read as travel). z integrates while the target slides (test 5-3).
+   - **Tests 5-2 and 5-3 (battery loose):** the robot sat pinned 2 rad (`MT_E_MAX`) from
+     its target. The whole drive command is worth about 10 rad/s² of demand (5.4 from the
+     capped position error, 4.7 from the speed error), less than 0.015 rad (0.85°) of
+     tilt at 674 per rad, and the balance point was off ~2° and moving.
+   - **Test 5-4 (battery secured): backward works, forward lags.**
+     - Standing 120 s first: the robot stayed within ±1.3 cm, |e| ≤ 0.4 rad, never
+       sliding. z swung slowly between 0 and 10.5 (period about 100 s).
+     - Forward 4 s: the target moved +2.4 rad (8 cm), the robot only +0.4 rad, pinned
+       2 rad behind. In the hold it crept on only as z fell to −9.
+     - Spin: with the wheels turning, φ went 1.2 → 4.7 rad: it caught up and overshot.
+     - Back 4 s: the target moved −4.4 rad and the robot followed −4.5 rad (15 cm).
+     - Dump (later, standing): mean θ −0.0016 rad, θ̇ mean 0. z is not in the RAM log and
+       was not polled at the time, so the tilt offset behind z ≈ 5 cannot be pinned down:
+       it is at most ~0.4° and its sign is unconfirmed. **No trim for now.**
+     - So the robot starts backward easily, but forward only once the wheels are already
+       turning. Cause unknown: the 10 Hz status lines are too coarse.
    - **Next, in order:**
-     1. Secure the battery (item 2).
-     2. One standing run: z should settle near 0 and stay there. If it still wanders by
-        tens, something else is moving the balance point.
-     3. Re-trim `IMU_THETA_OFFSET` (−0.1301) from that run.
-     4. Rerun the drive script (`drive 0.05 0` etc.).
-     5. Only if driving is still weak: stop the target sliding while driving, or add the
-        commanded speed straight into wc. Both cost some push softness.
-     6. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
-     7. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after a push test while driving.
+     1. Add z, the target φref/wref and wc to the RAM log (logging only).
+     2. Forward-only run: stand it up, `drive 0.05 0` for 4 s, tip it ~1 s after, so the
+        5 s dump covers the forward phase at 200 Hz.
+     3. From that dump: if the controller is not asking the wheels to move, feed the
+        commanded speed straight into wc (feed-forward). If it asks but they do not
+        move, it is breakaway friction or gearbox play (the stiction / backlash
+        candidates in item 1).
+     4. Rerun the full drive script. Then a push test while driving.
+     5. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
+     6. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after the push test.
 
-   **Pico power (rework in progress, 2026-12-24).** As designed, the Pico's 3V3 pin (36)
-   is tied to the Nucleo's 3.3 V and VSYS (39) is not connected, so the Pico would be
-   powered backwards through its own regulator's output. The plan was to feed VSYS from
-   +5 V through a Schottky diode and cut the 3V3 link. A wire has been soldered from the
-   VSYS pad straight to TP6, with no diode; TP6 is the +5 V rail (AMS1117-5.0 U2 output,
-   the 5 V LED D4/R4, the Nucleo's E5V). After that the 5 V LED stayed off, with and
-   without the Pico fitted, until everything was unplugged and reconnected; then it lit
-   again. Cause unknown. Before running the Pico, check TP6 reads ~5 V with the Pico
-   fitted and that U2 stays cool. The 3V3 link must also be cut before the Pico
-   runs, or its regulator and the Nucleo's fight. Keep GP6 an input: it is wired to
-   PA5, which drives the Nucleo's green LED (the heartbeat).
+   **Pico power rework and the 5 V regulator failure (2026-12-24).** As designed, the
+   Pico's 3V3 pin (36) is tied to the Nucleo's 3.3 V and VSYS (39) is not connected, so
+   the Pico would be powered backwards through its own regulator's output.
+   - **Rework so far:** a wire from the VSYS pad straight to TP6 (+5 V rail: U2
+     AMS1117-5.0 output, the 5 V LED D4/R4, the Nucleo's E5V, encoders, current sensors,
+     IMU header, and the H-bridge's ENA/ENB through J5 pins 1 and 6), with no diode. The
+     trace from C1 to pin 36 has been cut; continuity not yet confirmed (check C1 + pad to
+     pin 36 with the Pico out: should be open).
+   - **What went wrong:** the 5 V LED went out, then came back after reconnecting. Later
+     both motors stopped (`VEL_STEP_TEST` and `HOLD_V_TEST`: full PWM on PA6/PA7/PB0/PB1,
+     read over SWD, but no motion and no sound). TP6 read **7.85 V** (TP3 12.55, TP5 12.23)
+     and U2 was too hot to touch. On the bare PCB, TP5–TP6 read 36 Ω with neither open to
+     GND: U2 had failed with ~36 Ω from input to output. The L298's ENA/ENB inputs
+     (7 V absolute max) were over-voltage, which stopped both motors.
+   - **Fixed:** U2 replaced, TP6 5.0 V. Then checked: the Nucleo (3.26 V, boots, serial,
+     battery sense), the IMU (gyro bias −0.0089 rad/s at boot), the H-bridge and both
+     motors (`HOLD_V_TEST` 4 V: both wheels 2.5 rad/s, encoders within 2%). The current
+     sensors are not checked yet.
+   - **Still to do before the Pico runs:** the replacement U2 is still a linear regulator
+     dropping ~7 V, and runs hot. With the Pico W's extra load it will be near its limit
+     (the earlier LED dropout may have been thermal). A 12 V → 5 V buck module (≥ 1 A) on
+     TP5/TP6/GND is the better fix. Add a Schottky in the VSYS wire, or never plug the
+     Pico's USB in while the robot is powered. Confirm the 3V3 cut. With the Pico fitted,
+     check TP6 ≈ 5 V and that the regulator stays cool. Keep GP6 an input: it is wired to
+     PA5, which drives the Nucleo's green LED (the heartbeat).
 4. **Robustness checks.**
    - **Surfaces:** every run so far was on one floor. Try a hard floor, carpet and a
      slight slope.
    - **Low battery:** the duty cycle compensates for battery voltage, but `K_w` and
      `V_FRICTION` were measured at one voltage (12.4 V).
-   - **`BATT_V_D2`:** measure D2's drop (TP3 − TP5). The 0.4 V in the firmware is a
-     guess.
+   - **`BATT_V_D2`:** D2's drop (TP3 − TP5) measured 0.32 V (12.55 − 12.23, 2026-12-24,
+     with the regulator faulty, so the load was not normal). The firmware uses 0.4 V;
+     re-measure under normal load before changing it.
    - **Pushes:** recovered up to θ̇ ≈ 1.3 rad/s. The limit is set by `U_MAX` (9 rad/s,
      about 12 rad/s at most from the motor), not by the position loop.
 5. **MATLAB simulations.** `run_balancingRobot_sim.m` and `run_balancingRobot_sim_PIL.m`

@@ -470,6 +470,8 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 5-1 | 12-24 00:57 | drive layer, serial drive script | spin about the centre (ψ 1.53); straight moves ~2 cm and 0 | φ was wheel A only; now the mean of both wheels |
 | 5-2 | 12-24 01:06 | + φ mean, extended `status` | ~17 cm forward, not back; spin fine | robot pinned 2 rad from the target with z frozen while sliding |
 | 5-3 | 12-24 01:14 | + z integrates while sliding | no straight travel either way; spin fine | the balance point is off ~2° and moves; the drive command is worth < 1° (paused: secure the battery) |
+| — | 12-24 11:40–21:55 | battery secured; Pico VSYS wired to TP6 | motors dead, TP6 7.85 V | U2 (AMS1117-5.0) failed, ~36 Ω in to out; replaced, all checked |
+| 5-4 | 12-24 22:02 | battery secured, new U2; standing 120 s then the drive script | stood within ±1.3 cm; forward lagged until the spin, back 15 cm worked; 305 s, tipped by hand | balance point fixed; forward breakaway is next |
 
 ## Working method that emerged
 
