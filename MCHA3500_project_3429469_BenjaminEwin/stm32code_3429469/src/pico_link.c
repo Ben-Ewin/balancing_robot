@@ -25,7 +25,9 @@ static osThreadId_t       _thread = NULL;
 static const osThreadAttr_t _attr = {
     .name = "picoLink",
     .priority = osPriorityBelowNormal,
-    .stack_size = 1024
+    .stack_size = 2048   /* bytes. Was 1024: `status` (snprintf of 14 floats) overflowed it
+                            into the RX queue allocated just before -> HardFault in
+                            xQueueReceive (2026-12-25, first status over the Pico link) */
 };
 static volatile uint32_t _rx_errors = 0;
 
@@ -64,7 +66,7 @@ static void pico_handle_line(char *line)
     }
     else if (strcmp(argv[0], "status") == 0)
     {
-        char buf[200];
+        static char buf[200];               /* static: keep it off the 2 kB stack */
         drive_status(buf, sizeof buf);
         pico_write(buf);
     }

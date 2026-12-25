@@ -53,11 +53,12 @@ def cmd_fresh():
 async def rx_task():
     """Store each command the remote writes."""
     while True:
-        _conn, data = await cmd_char.written()
         try:
+            _conn, data = await cmd_char.written()
             v, turn, stop = P.unpack_cmd(data)
-        except Exception:
-            continue                      # wrong length: ignore it
+        except Exception as e:
+            print("rx:", e)               # wrong length, ...: ignore it
+            continue
         if stop:
             v = turn = 0.0
         state["v"], state["turn"] = v, turn
@@ -68,42 +69,63 @@ async def drive_task():
     """Forward the latest command at 10 Hz; stop once when it goes stale."""
     stopped = True
     while True:
-        if state["conn"] is not None and cmd_fresh():
-            bot.drive(state["v"], state["turn"])
-            stopped = False
-        elif not stopped:
-            bot.stop()
-            stopped = True
+        try:
+            if state["conn"] is not None and cmd_fresh():
+                bot.drive(state["v"], state["turn"])
+                stopped = False
+            elif not stopped:
+                bot.stop()
+                stopped = True
+        except Exception as e:
+            print("drive:", e)
+            stopped = False               # retry the stop next tick
         await asyncio.sleep_ms(DRIVE_PERIOD_MS)
 
 
 async def tel_task():
     while True:
         await asyncio.sleep_ms(TEL_PERIOD_MS)
-        st = bot.status()
-        tel_char.write(P.pack_tel(st))     # readable value
-        conn = state["conn"]
-        if conn is not None:
-            try:
-                tel_char.notify(conn)
-            except Exception:
-                pass                       # not subscribed / just dropped
+        try:
+            st = bot.status()
+        except Exception as e:
+            print("status:", e)
+            continue
+        if st is None:
+            continue                       # garbled line: keep the last value
+        # readable value; send_update also notifies a subscribed client
+        # (the remote reads it instead: notify(conn) did not arrive, 2026-12-25)
+        try:
+            tel_char.write(P.pack_tel(st), send_update=True)
+        except Exception as e:
+            print("tel write:", e)
 
 
 async def link_task():
     """Advertise, hold the connection, repeat."""
     while True:
-        led.off()
-        blink = asyncio.create_task(_blink())
         try:
-            conn = await aioble.advertise(ADV_INTERVAL_US, name=P.ROBOT_NAME,
-                                          services=[P.SVC_UUID])
-        finally:
-            blink.cancel()
-        print("remote connected:", conn.device)
-        state["conn"] = conn
-        led.on()
+            await _one_connection()
+        except Exception as e:
+            print("link:", e)
+            state["conn"] = None
+            state["last_ms"] = None
+            await asyncio.sleep_ms(500)
+
+
+async def _one_connection():
+    led.off()
+    blink = asyncio.create_task(_blink())
+    try:
+        conn = await aioble.advertise(ADV_INTERVAL_US, name=P.ROBOT_NAME,
+                                      services=[P.SVC_UUID])
+    finally:
+        blink.cancel()
+    print("remote connected:", conn.device)
+    state["conn"] = conn
+    led.on()
+    try:
         await conn.disconnected(timeout_ms=None)
+    finally:
         print("remote disconnected")
         state["conn"] = None
         state["last_ms"] = None            # drive_task sends "stop"

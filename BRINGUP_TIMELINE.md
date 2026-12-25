@@ -479,6 +479,7 @@ No hardware runs. Started on the README §8.9 to-do list.
 | — | 12-25 | **loose wheel screw found, tightened** | | |
 | 5-12 | 12-25 | `leanff 0` | 22 cm of 20; broke free after 1.2 s, then rolled at 2.2 rad/s; no rocking | the loose wheel was the main cause |
 | — | 12-25 | standing ×3, then joystick-style bursts at `leanff` 0 and 0.8 | standing z −9.3, −4.5, ~0 (trend); held ±7–8 mm. 0.8°: forward 6 of 7.5 cm, back 2.5–3, turns shift ±5 cm | default 0.8°; check cold-start z and wheel friction next |
+| — | 12-25 late | Bluetooth remote on the bench (two Pico Ws, joystick), robot lying flat | all stick directions, press-to-stop and remote-loss stop correct | fixed an STM32 HardFault (Pico-link stack overflow on `status`), dropped bytes on the PIO receive, and a robot-Pico crash on a bad line |
 
 ## Working method that emerged
 

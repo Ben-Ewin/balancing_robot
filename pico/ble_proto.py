@@ -48,11 +48,17 @@ def pack_tel(st):
     if not st:
         return struct.pack(TEL_FMT, 0, 0, 0, 0, 0)
 
+    def num(k):
+        try:
+            return float(st.get(k, 0.0))
+        except (TypeError, ValueError):
+            return 0.0
+
     def clamp16(x):
         return max(-32767, min(32767, int(x)))
-    return struct.pack(TEL_FMT, int(st.get("bal", 0)), int(st.get("drv", 0)),
-                       clamp16(st.get("x", 0.0) * 1000), clamp16(st.get("psi", 0.0) * 1000),
-                       max(0, min(65535, int(st.get("batt", 0.0) * 100))))
+    return struct.pack(TEL_FMT, int(num("bal")) & 1, int(num("drv")) & 1,
+                       clamp16(num("x") * 1000), clamp16(num("psi") * 1000),
+                       max(0, min(65535, int(num("batt") * 100))))
 
 
 def unpack_tel(data):

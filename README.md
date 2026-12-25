@@ -533,12 +533,52 @@ on USART1. The last command wins. The protocol is the same text on both links:
   and PA10 (RX, CN10-33) to Pico GP11 (PCB nets GPIO10/GPIO11). GP10/11 are not RP2040
   UART TX/RX pins, so the Pico runs a PIO UART: [`pico/robot_link.py`](pico/robot_link.py).
   An example drive script is in [`pico/main.py`](pico/main.py).
-  **Bluetooth remote (drafted 2026-12-25, not yet run):** two Pico Ws over BLE.
+  **Bluetooth remote (2026-12-25: works on the bench, robot lying flat; not yet driven):** two Pico Ws over BLE.
   [`pico/robot_ble.py`](pico/robot_ble.py) on the robot (BLE peripheral → `RobotLink`,
   stops after 0.3 s without a command or on disconnect) and [`pico/remote.py`](pico/remote.py)
   in the hand-held one (four buttons or an analog stick → a command at 20 Hz), sharing
   [`pico/ble_proto.py`](pico/ble_proto.py). Each file's header lists what to copy where;
-  both need `aioble` (`mpremote mip install aioble`). The Pico link ignores
+  both need `aioble` (`mpremote mip install aioble`).
+
+  **Remote wiring (dual-potentiometer joystick module, e.g. KY-023; `INPUT = "joystick"`):**
+
+  | Joystick pin | Pico W pin | Pico W GPIO | Notes |
+  |---|---|---|---|
+  | GND | 33 (AGND) | — | analog ground: least ADC noise (any GND pin works) |
+  | +5V / VCC | 36 (3V3(OUT)) | — | **3.3 V, not 5 V**: the ADC reads 0–3.3 V |
+  | VRx | 31 | GP26 / ADC0 | left–right → turn |
+  | VRy | 32 | GP27 / ADC1 | forward–back → speed |
+  | SW | 29 | GP22 | stick pushed in = stop (internal pull-up) |
+  | — (push button) | 20 and 18 (GND) | GP15 | separate stop button, optional |
+  | — (battery) | 39 (VSYS) and 38 (GND) | — | 1.8–5.5 V: a 1S LiPo, 3×AA/AAA, or a USB power bank on the micro-USB instead |
+
+  Keep the stick centred while the remote powers up (that sets the zero). On this
+  module VRx moves with forward–back, so `SWAP_XY = True`; if a direction comes out
+  reversed after that, set `INVERT_Y` / `INVERT_X` in `remote.py`. Full stick is
+  0.08 m/s and 0.6 rad/s (`V_CMD`, `TURN_CMD`). After a restart the remote takes up to
+  ~10 s to reconnect.
+
+  **Bench test (2026-12-25, robot lying flat, read from the STM32's `status`, which shows
+  the last command even when not balancing):** centred 0 / 0; full forward v +0.079;
+  full left turn +0.59; pressed in 0 / 0; full forward + pressed 0 / 0 (the stop wins);
+  remote unplugged while held forward → the robot Pico sent `stop` (v 0). Bugs found and
+  fixed on the way:
+  - **STM32 HardFault on the first `status` over the Pico link:** the Pico-link thread's
+    1 kB stack overflowed (`snprintf` of 14 floats) into its own RX queue, and the next
+    received byte faulted in `xQueueReceive` (read over SWD: precise bus fault,
+    BFAR 0x40008000). `pico_link.c` and `cmd_task.c` stacks are now 2 kB; the status
+    buffer is static.
+  - **The Pico's PIO receiver drops a byte in ~3% of status lines** (150 characters at
+    38400). `RobotLink.status()` accepts a line only if all 14 fields parse;
+    `read_line` drops non-ASCII bytes (MicroPython's `decode` ignores `errors=`).
+  - **One bad status line stopped the whole robot program** while BLE stayed connected,
+    so commands went nowhere. Every loop in `robot_ble.py` now catches and prints its
+    own errors.
+  - Status notifications never arrived (the same dead program); the remote reads the
+    status value every 0.5 s instead.
+  - Both Picos had an existing `main.py`; each is kept on its Pico as `main_old.py`.
+  - **USB power:** the VSYS–TP6 wire has no diode. With the robot Pico's USB plugged in,
+    keep the robot battery on; unplug the USB before switching the battery off. The Pico link ignores
   unknown lines without replying, so a loopback or a floating line cannot start an echo
   loop.
 
@@ -819,9 +859,9 @@ protocol in §8.6.
      2. **Wheels by hand:** power off, robot on its back, turn each wheel through its
         gearbox both ways and compare stiffness, rough spots and play. A difference would
         explain the weak backward and the turn shift. Check both wheel screws again.
-     3. **Bluetooth remote:** two Pico Ws, `pico/robot_ble.py` on the robot (BLE
-        peripheral → `RobotLink`) and `pico/remote.py` in the hand-held one (joystick or
-        buttons → BLE). Bench test with the wheels off the floor first.
+     3. **Bluetooth remote:** bench test passed (2026-12-25, §8.2). Next: drive on the
+        floor with the remote (robot Pico off USB, small stick movements first), with a
+        capture on the ST-Link and the cable held up so a tip still dumps the log.
      4. Push test while driving. Raise `DRIVE_V_MAX` / `DRIVE_TURN_MAX` only after it.
 
    **Pico power rework and the 5 V regulator failure (2026-12-24).** As designed, the

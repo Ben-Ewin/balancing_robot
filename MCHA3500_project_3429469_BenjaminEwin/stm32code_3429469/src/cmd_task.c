@@ -13,7 +13,7 @@ static void CmdTask_function(void *argument);
 
 const osThreadAttr_t cmdTask_attr = {
   .priority = osPriorityNormal,             //Set initial thread priority to Normal   
-  .stack_size = 1024                        //Set stack size to be larger to avoid crashes
+  .stack_size = 2048                        //bytes; 1024 was marginal for `status` (snprintf of 14 floats), see pico_link.c
 };
 
 static uint8_t _is_init = 0;

@@ -10,11 +10,14 @@
 # Wiring (change the pin numbers below to suit):
 #   INPUT = "buttons": four push buttons from GP2..GP5 to GND (internal pull-ups)
 #       GP2 forward, GP3 back, GP4 left, GP5 right.
-#   INPUT = "joystick": a 2-axis analog stick (10k pots), VCC to 3V3 (pin 36),
-#       GND to AGND, X to GP26 (ADC0), Y to GP27 (ADC1). Optional push switch
-#       on GP22 to GND. Keep the stick centred at power-up: that sets the zero.
-#   Either way, GP15 to GND through a push button = STOP (sent as a stop flag;
-#   hold it to keep the robot stopped).
+#   INPUT = "joystick": a 2-axis analog stick (two 10k pots), its +V pin to 3V3
+#       (pin 36, NOT 5 V: the ADC reads 0-3.3 V), GND to AGND (pin 33), X to
+#       GP26/ADC0 (pin 31), Y to GP27/ADC1 (pin 32), the stick's push switch
+#       (SW) to GP22 (pin 29). Keep the stick centred at power-up: that sets
+#       the zero. See README section 8.2 for the full table.
+#   Either way, a push button from GP15 (pin 20) to GND is STOP; in joystick
+#   mode pressing the stick in (SW) is STOP too. A stop is sent as a stop flag;
+#   hold it to keep the robot stopped.
 # Onboard LED: fast blink = scanning, slow blink = connected but the robot is
 # not balancing, on = connected and balancing.
 #
@@ -27,17 +30,20 @@ from machine import ADC, Pin
 
 import ble_proto as P
 
-INPUT = "buttons"          # or "joystick"
+INPUT = "joystick"         # or "buttons"
 
 V_CMD = 0.08               # m/s at full stick / button (robot max 0.10)
 TURN_CMD = 0.6             # rad/s at full stick / button (robot max 0.8)
 SEND_PERIOD_MS = 50        # 20 Hz: the robot stops after 0.3 s of silence
+TEL_PERIOD_MS = 500        # read the robot's status every 0.5 s
 DEADZONE = 0.08            # joystick: fraction of full travel ignored at centre
+SWAP_XY = True             # joystick: this module's VRx is forward/back (tested 2026-12-25)
 INVERT_X = False           # joystick: flip if left/right come out reversed
 INVERT_Y = False           # joystick: flip if forward/back come out reversed
 
 led = Pin("LED", Pin.OUT)
 stop_btn = Pin(15, Pin.IN, Pin.PULL_UP)
+stick_sw = Pin(22, Pin.IN, Pin.PULL_UP)   # joystick push switch (SW)
 
 if INPUT == "buttons":
     b_fwd = Pin(2, Pin.IN, Pin.PULL_UP)
@@ -63,13 +69,15 @@ def _axis(raw, centre):
 
 def read_input():
     """(v m/s, turn rad/s, stop)"""
-    stop = stop_btn.value() == 0
+    stop = stop_btn.value() == 0 or (INPUT == "joystick" and stick_sw.value() == 0)
     if INPUT == "buttons":
         fwd = (b_fwd.value() == 0) - (b_back.value() == 0)
         left = (b_left.value() == 0) - (b_right.value() == 0)
         return fwd * V_CMD, left * TURN_CMD, stop
     x = _axis(ax.read_u16(), x0)
     y = _axis(ay.read_u16(), y0)
+    if SWAP_XY:
+        x, y = y, x     # tested: forward raises GP26 (-> v +), left lowers GP27 (-> turn +)
     if INVERT_X:
         x = -x
     if INVERT_Y:
@@ -102,10 +110,12 @@ async def led_task(status):
 
 
 async def tel_task(tel, status):
+    # Polls the status value with a read every TEL_PERIOD_MS. (Notifications from
+    # the robot did not arrive in the first test, 2026-12-25; reads did.)
     while True:
-        data = await tel.notified()
+        await asyncio.sleep_ms(TEL_PERIOD_MS)
         try:
-            st = P.unpack_tel(data)
+            st = P.unpack_tel(await tel.read(timeout_ms=500))
         except Exception:
             continue
         status["bal"] = st["bal"]
@@ -119,7 +129,6 @@ async def session(device, status):
         svc = await conn.service(P.SVC_UUID)
         cmd = await svc.characteristic(P.CMD_UUID)
         tel = await svc.characteristic(P.TEL_UUID)
-        await tel.subscribe(notify=True)
         status["connected"] = True
         print("connected")
         t = asyncio.create_task(tel_task(tel, status))

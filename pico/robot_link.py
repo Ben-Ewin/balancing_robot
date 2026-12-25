@@ -27,6 +27,7 @@ import rp2
 from machine import Pin
 
 BAUD = 38400
+STATUS_FIELDS = 14   # fields in the STM32's status line (drive.c drive_status)
 RX_PIN = 10   # from STM32 PA9
 TX_PIN = 11   # to   STM32 PA10
 
@@ -89,7 +90,10 @@ class RobotLink:
             self._poll()
             i = self._buf.find(b"\n")
             if i >= 0:
-                line = bytes(self._buf[:i]).decode("ascii", "ignore").strip()
+                # MicroPython ignores decode()'s errors= and raises on a bad byte,
+                # so drop anything non-ASCII (a glitch on the line) first
+                raw = bytes(b for b in self._buf[:i] if 32 <= b < 127)
+                line = raw.decode().strip()
                 self._buf = self._buf[i + 1:]
                 return line
             if time.ticks_diff(time.ticks_ms(), t0) > timeout_ms:
@@ -115,11 +119,13 @@ class RobotLink:
         line = self._cmd("status", timeout_ms=100)
         if not line or not line.startswith("status"):
             return None
+        # The PIO receiver drops a byte now and then (~3% of status lines,
+        # 2026-12-25), so accept a line only if every field parses.
         out = {}
         for kv in line.split()[1:]:
             k, _, v = kv.partition("=")
             try:
                 out[k] = float(v)
             except ValueError:
-                out[k] = v
-        return out
+                return None
+        return out if len(out) == STATUS_FIELDS else None
