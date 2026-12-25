@@ -744,7 +744,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `motor.c` | `BATT_ARM_MIN, BATT_CUTOFF, BATT_V_D2` | 10.5 V (3.5 V/cell) arm block, 9.9 V (3.3 V/cell, 2 s filter) latched cutoff, D2 drop 0.4 V (unmeasured) |
 | `observer_task.c` | `LOG_START_TH, ARM_RATE_TH, ARM_HOLD_N, LOG_N, LOG_RING` | arming gate / log length / ring mode |
 
-### 8.9 What's left (to-do list, as of 2026-12-25)
+### 8.9 What's left (to-do list, as of 2026-12-26)
 
 The robot balances, holds its position and heading, and recovers from pushes. What remains
 is refinement. Open items come first, in priority order; finished items are listed after
@@ -862,20 +862,33 @@ protocol in §8.6.
      **`TH_FF_DEFAULT` is now 0.8°.** Backward being weaker, and the turns moving it
      forward on a left turn and back on a right one, both point at the two wheels or
      gearboxes having different friction.
-   - **Next, in order:**
-     1. **Cold-start reading:** power up cold, stand it up straight away (cable up) and
-        read z. If it starts near −13 and drifts to 0 as it warms, the drift is thermal
-        (the LM7805, which replaced U2 on 2026-12-25, drops ~7 V): move the heat or fit
-        the buck module (item 3 power notes), not a trim. If it starts near 0, it was the
-        wheel bedding in.
-     2. **Wheels by hand:** power off, robot on its back, turn each wheel through its
+   - **Next, in order (as of 2026-12-26; the robot drives by joystick, §8.2):**
+     1. **Untethered drive and standing drift (the last check on the requirement).**
+        The cable shifted the balance point, so test with the ST-Link unplugged. There is
+        no serial log then: watch through the remote, which prints `bal`, `x` and `psi`
+        at 2 Hz on its USB console. First add `z` to the status packet (`ble_proto.py`
+        `TEL_FMT`/`pack_tel`/`unpack_tel`, printed in `remote.py`; reload both Picos), so
+        the effort to stay put is visible too. Power the remote from a battery or power
+        bank (wiring table, §8.2) if it should leave the PC. Stand it 2–3 minutes with
+        the stick centred, then drive.
+     2. **Regulator heat:** the LM7805 now also feeds the Pico W's radio. After 10–15
+        minutes of running, check whether it is too hot to keep a finger on. If so, fit a
+        12 V → 5 V buck module (≥ 1 A) on TP5/TP6/GND (see the power notes below).
+     3. **Cold-start reading** (at the start of a session, robot cold): stand it up
+        straight away (cable up) and read z. If it starts near −13 and drifts to 0 as it
+        warms, the drift is thermal (the LM7805 drops ~7 V): move the heat or fit the
+        buck module, not a trim. If it starts near 0, it was the wheel bedding in.
+     4. **Wheels by hand:** power off, robot on its back, turn each wheel through its
         gearbox both ways and compare stiffness, rough spots and play. A difference would
-        explain the weak backward and the turn shift. Check both wheel screws again.
-     3. **Bluetooth remote:** bench test and two floor drives passed (2026-12-25/26,
-        §8.2): it drives by joystick and holds heading and position with the stick
-        centred. Next: drive it untethered (no ST-Link cable) and check the standing
-        drift, since the cable shifted the balance point.
-     4. Push test while driving. Raise `DRIVE_V_MAX` / `DRIVE_TURN_MAX` only after it.
+        explain the weak backward and the turn shift (§8.9 item 3, joystick tests).
+        Check both wheel screws again.
+     5. **Push test while driving.** Raise `DRIVE_V_MAX` / `DRIVE_TURN_MAX` (and the
+        remote's `V_CMD` / `TURN_CMD`) only after it.
+     6. **Pico link, optional:** the PIO receiver drops a byte in ~3% of `status` lines
+        (handled: bad lines are dropped). A lower `PICO_BAUD` (both ends) or a shorter
+        status line would cut that. Status notifications over BLE did not arrive in the
+        first test, but the robot program had died then; the remote reads instead, which
+        works, so retrying notifications is optional.
 
    **Pico power rework and the 5 V regulator failure (2026-12-24).** As designed, the
    Pico's 3V3 pin (36) is tied to the Nucleo's 3.3 V and VSYS (39) is not connected, so
@@ -896,12 +909,14 @@ protocol in §8.6.
      battery sense), the IMU (gyro bias −0.0089 rad/s at boot), the H-bridge and both
      motors (`HOLD_V_TEST` 4 V: both wheels 2.5 rad/s, encoders within 2%). The current
      sensors are not checked yet.
-   - **Still to do before the Pico runs:** the replacement U2 is still a linear regulator
-     dropping ~7 V, and runs hot. With the Pico W's extra load it will be near its limit
-     (the earlier LED dropout may have been thermal). A 12 V → 5 V buck module (≥ 1 A) on
-     TP5/TP6/GND is the better fix. Add a Schottky in the VSYS wire, or never plug the
-     Pico's USB in while the robot is powered. Confirm the 3V3 cut. With the Pico fitted,
-     check TP6 ≈ 5 V and that the regulator stays cool. Keep GP6 an input: it is wired to
+   - **Still to do (the Pico is fitted and running since 2026-12-25):** the regulator
+     (now an LM7805) is still linear, dropping ~7 V, and runs hot. With the Pico W's extra
+     load it may be near its limit (the earlier LED dropout may have been thermal): heat
+     check in item 3's list above. A 12 V → 5 V buck module (≥ 1 A) on
+     TP5/TP6/GND is the better fix. Add a Schottky in the VSYS wire; until then, keep the
+     robot battery on whenever the robot Pico's USB is plugged in (unplug the USB before
+     switching the battery off). Confirm the 3V3 cut. TP6 read 5.0 V with the Pico
+     fitted (2026-12-25). Keep GP6 an input: it is wired to
      PA5, which drives the Nucleo's green LED (the heartbeat).
 4. **Robustness checks.**
    - **Surfaces:** every run so far was on one floor. Try a hard floor, carpet and a
