@@ -532,7 +532,13 @@ on USART1. The last command wins. The protocol is the same text on both links:
 - **Pico link:** USART1 at 38400 8N1. STM32 PA9 (TX, Nucleo CN10-21) goes to Pico GP10,
   and PA10 (RX, CN10-33) to Pico GP11 (PCB nets GPIO10/GPIO11). GP10/11 are not RP2040
   UART TX/RX pins, so the Pico runs a PIO UART: [`pico/robot_link.py`](pico/robot_link.py).
-  An example drive script is in [`pico/main.py`](pico/main.py). The Pico link ignores
+  An example drive script is in [`pico/main.py`](pico/main.py).
+  **Bluetooth remote (drafted 2026-12-25, not yet run):** two Pico Ws over BLE.
+  [`pico/robot_ble.py`](pico/robot_ble.py) on the robot (BLE peripheral → `RobotLink`,
+  stops after 0.3 s without a command or on disconnect) and [`pico/remote.py`](pico/remote.py)
+  in the hand-held one (four buttons or an analog stick → a command at 20 Hz), sharing
+  [`pico/ble_proto.py`](pico/ble_proto.py). Each file's header lists what to copy where;
+  both need `aioble` (`mpremote mip install aioble`). The Pico link ignores
   unknown lines without replying, so a loopback or a floating line cannot start an echo
   loop.
 
