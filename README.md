@@ -496,8 +496,9 @@ target: `heading_ref` += T·clamp(−K·(W/r)·ψ, ±`HEAD_GYRO_RMAX`), with r =
 W = 230 mm. So ψ decays back to 0 with a time constant of about 1/K = 1 s. Run 4-8: a
 34° twist was undone in about 2 s.
 
-**Drive layer (2026-12-24, `drive.c`, `pico_link.c`; floor tests 5-1 to 5-3: turning works,
-straight driving does not yet, see §8.9 item 3).** Speed
+**Drive layer (2026-12-24, `drive.c`, `pico_link.c`; floor tests 5-1 to 5-12 and two
+joystick-style tests: it drives, with a lean feed-forward, since a loose wheel screw was
+found on 2026-12-25; see §8.9 item 3).** Speed
 and turn-rate commands, from either the ST-Link serial console or a Raspberry Pi Pico W
 on USART1. The last command wins. The protocol is the same text on both links:
 
@@ -507,6 +508,7 @@ on USART1. The last command wins. The protocol is the same text on both links:
 | `stop` | `ok` | same as `drive 0 0` |
 | `status` | `status bal= drv= v= turn= src= x= psi= batt= phi= pref= wref= z= busy= wc=` | x = wheel travel since arming (m), psi = gyro heading (rad); then the controller's φ, target φref/wref, integrator z, busy hold (s) and wheel-speed command wc |
 | `ping` (Pico link only) | `pong` | link check |
+| `leanff [deg]` (serial only) | `leanff <deg> deg` | get or set the drive lean feed-forward (default 0.8, 0 = off, ≤ 3.4°); not kept across a reset |
 
 - **When commands apply:** drive commands are ignored unless the robot is balancing, and
   for 1 s after it arms, so a command stream already running cannot drive it off the
@@ -515,6 +517,11 @@ on USART1. The last command wins. The protocol is the same text on both links:
   `controller.c`). Acceleration is still limited to `MT_A_REF`, and the target is held at 0
   while the robot recovers from a push. When the command ends, `ctrl_goal` is set to where
   the target can stop, so the robot does not roll back to its start.
+- **Lean feed-forward (2026-12-25):** the tilt reference gets `ctrl_th_ff` (default 0.8°)
+  in the direction the target moves, ramped in over |wref| < 0.5 rad/s. Without it the
+  drive command could ask for only ~0.85° of lean (5.45 from the capped position error
+  plus ~4.7 from the speed error, / 674 per rad), less than it takes to break the robot
+  free, so it sat 2 rad behind the target until z wound up over seconds.
 - **Turning:** the heading target ψref moves at the commanded rate (ramped at 2 rad/s²).
   `heading_ref` and the wheel-speed split get a feed-forward using the effective track,
   0.207 m (0.9 × 230 mm, from the roll test). The gyro loop then corrects ψ to ψref.
@@ -625,10 +632,16 @@ Send `\r\n` before a serial command. A garbage prefix once produced
    dumps the last 1000 samples (5 s):
 
    ```
-   LOG_BEGIN rate=200 n=1000 total=<samples since arming> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid gbias=<rad/s>
-   <i> <θ> <θ̇> <u=wc+backlash extra> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf> <ψ gyro> <ψ encoders> <backlash travel>
+   LOG_BEGIN rate=200 n=1000 total=<samples logged> balanced_s=<s> diag=0 cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid,pref,wref,z gbias=<rad/s> batt=<V> frozen=<0|1> end_s=<s>
+   <i> <θ> <θ̇> <u=wc+backlash extra> <φ> <ωA> <ωB> <θ_acc> <gyro> <θ_kf> <ψ gyro> <ψ encoders> <backlash travel> <φref> <wref> <z>
    LOG_END
    ```
+
+   **Drive freeze (2026-12-25):** once a drive command has ended, the log records 1 s
+   more (`LOG_FREEZE_N`) and then stops writing, so the dump holds the drive however
+   late the tip; `frozen=1`, and `end_s` is the real time of the tip. One freeze per
+   arming. The dump of 1000 lines takes ~10 s: wait for `LOG_END` before stopping the
+   capture.
 
    `i` is the absolute sample index, so time is i/200 s. ωB is sign-corrected (same sign
    as ωA) from the 2026-12-23 build on; in older logs it is mirror-signed.
@@ -661,6 +674,8 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `controller.c` | `MT_E_MAX, MT_V_REF, MT_A_REF, MT_THD_BUSY, MT_W_BUSY, MT_HOLD` | moving target: 2 rad / 1.5 rad/s / 1.5 rad/s² / 0.5 rad/s / 4 rad/s / 0.5 s |
 | `drive.c` | `DRIVE_V_MAX, DRIVE_TURN_MAX, DRIVE_TURN_ACC, DRIVE_TIMEOUT_N, DRIVE_ARM_HOLD_N` | drive limits: 0.10 m/s / 0.8 rad/s / 2 rad/s² / 0.5 s / 1 s |
 | `controller.c` | `MT_V_DRIVE` | speed-mode safety clamp: 3 rad/s of wheel |
+| `controller.c` | `TH_FF_DEFAULT, FF_W_FULL` | drive lean feed-forward: **0.8°** (live: `leanff`) / full at \|wref\| ≥ 0.5 rad/s |
+| `observer_task.c` | `LOG_FREEZE_N` | ticks the ring log keeps recording after a drive command ends (200 = 1 s) |
 | `pico_link.c` | `PICO_BAUD` | 38400 (USART1, PA9/PA10) |
 | `controller.c` | `BL_B, BL_RATE, BL_HYS` | backlash inversion: **0 = off** (0.015 doubled the sway, run 4-9) / 3 rad/s / 0.05 rad/s |
 | `motor.c` | `HEAD_KP, HEAD_DMAX` | heading hold: 2 (rad/s per rad of A−B) / ±1 rad/s split |
@@ -671,7 +686,7 @@ Send `\r\n` before a serial command. A garbage prefix once produced
 | `motor.c` | `BATT_ARM_MIN, BATT_CUTOFF, BATT_V_D2` | 10.5 V (3.5 V/cell) arm block, 9.9 V (3.3 V/cell, 2 s filter) latched cutoff, D2 drop 0.4 V (unmeasured) |
 | `observer_task.c` | `LOG_START_TH, ARM_RATE_TH, ARM_HOLD_N, LOG_N, LOG_RING` | arming gate / log length / ring mode |
 
-### 8.9 What's left (to-do list, as of 2026-12-24)
+### 8.9 What's left (to-do list, as of 2026-12-25)
 
 The robot balances, holds its position and heading, and recovers from pushes. What remains
 is refinement. Open items come first, in priority order; finished items are listed after
@@ -719,7 +734,11 @@ protocol in §8.6.
    stand still up to 26 and wandering). After it was secured, a 120 s standing run
    (run 5-4) needed z of only 0–10.5, and the dump's mean θ was −0.0016 rad. No re-trim
    of `IMU_THETA_OFFSET` (−0.1301) is needed yet (see item 3).
-3. **Driving: where it is up to (2026-12-24 evening, paused here).** Four floor tests
+3. **Driving.** Requirement (from the operator, 2026-12-25): remote control with a
+   joystick or arrow buttons, and no noticeable drift while standing. Exact positioning
+   is not needed.
+
+   **2026-12-24: tests 5-1 to 5-4.** Four floor tests
    over the ST-Link serial link, each with the same script: forward `drive 0.05 0` for
    4 s, hold 4 s, `drive 0 0.5` for 3 s, hold 3 s, `drive -0.05 0` for 4 s, hold 4 s, then
    one command to check the watchdog. Logs: `logs/2026-12-24_*_drivetest*`.
@@ -744,17 +763,60 @@ protocol in §8.6.
        it is at most ~0.4° and its sign is unconfirmed. **No trim for now.**
      - So the robot starts backward easily, but forward only once the wheels are already
        turning. Cause unknown: the 10 Hz status lines are too coarse.
+
+   **2026-12-25: tests 5-5 to 5-12, standing readings, joystick tests (where it is up to).**
+   All with the Pico fitted (not running a script), commands over the ST-Link. The RAM
+   log gained φref, wref and z, and now freezes 1 s after a drive command (§8.6), so each
+   dump holds the drive. Logs: `logs/2026-12-25_*`.
+   - **Forward and back both lagged (5-5 to 5-9).** `drive 0.05 0` for 4 s moved the robot
+     4–6 cm of 20, pinned 2 rad behind the target; backward (5-9) did not move at all.
+     While crawling at 0.1–0.3 rad/s, or rocking in place (wheels ±1 rad/s every 0.6 s),
+     it leaned 1–1.6° more than it did standing, and the raw accelerometer angle agreed,
+     so the lean was real. The controller's terms summed to ~0: it was asking for that
+     lean, and getting it, but not moving. Steady motion on flat ground needs no extra
+     lean unless an outside force resists, and friction inside the motor, gearbox or
+     axle cannot do it.
+   - **The USB cable shifts the balance point, but was not the lag.** Facing the PC (5-7)
+     it lagged the same. Standing with the cable on the floor needed z ≈ −10 (≈ 0.85° of
+     lean); with the cable held up, z ≈ −1. Hold the cable up for every logged run.
+   - **Lean feed-forward (5-10, 5-11).** 1.2°: 17 cm. 1.8°: it ran ahead for 1 s, then
+     stuck at φ ≈ 1.7 rad for 2 s while leaning 2–2.5°: the resistance depended on
+     position, which pointed at the wheels.
+   - **Cause: a loose screw on one wheel**, found by the operator, letting the wheel rock
+     on its hub (runout, and scrub under load). Tightened.
+   - **After the fix, `leanff 0` (5-12):** 22 cm of 20. It stuck for ~1.2 s and broke free
+     at +0.75° over its standing lean, then rolled at 2.2 rad/s with only +0.35°. No
+     rocking. Overshot the stop by ~2.5 cm.
+   - **Standing readings (cable up, no driving):** settled z −13.6 (5-12), −9.3, −4.5,
+     then ~0, over ~10 minutes: a steady trend, not scatter, so **no fixed trim**. Once
+     settled it held within ±7–8 mm. The roll-back on release (0 to 4.5 cm, 16–25 s to
+     recover) grows with the z it has to find.
+   - **Joystick-style tests** ([`tools/joystick_test.py`](tools/joystick_test.py): 1.5 s forward, 1.5 s back, 57° left and
+     right at 0.5 rad/s, 1 s forward + 1 s back, 3 s stops; cable up):
+
+     | | `leanff 0` | `leanff 0.8` |
+     |---|---|---|
+     | Forward 1.5 s (7.5 cm commanded) | ~1.6 cm, mostly after release | **~6 cm**, while held |
+     | Back 1.5 s | ~0.5 cm | 2.5–3 cm |
+     | Left / right 57° turn: travel | +8 / −12 cm | +4.5 / −5 cm |
+     | Offset left after each stop | 5–7 cm, creeping | 2–3 cm, creeping |
+
+     **`TH_FF_DEFAULT` is now 0.8°.** Backward being weaker, and the turns moving it
+     forward on a left turn and back on a right one, both point at the two wheels or
+     gearboxes having different friction.
    - **Next, in order:**
-     1. Add z, the target φref/wref and wc to the RAM log (logging only).
-     2. Forward-only run: stand it up, `drive 0.05 0` for 4 s, tip it ~1 s after, so the
-        5 s dump covers the forward phase at 200 Hz.
-     3. From that dump: if the controller is not asking the wheels to move, feed the
-        commanded speed straight into wc (feed-forward). If it asks but they do not
-        move, it is breakaway friction or gearbox play (the stiction / backlash
-        candidates in item 1).
-     4. Rerun the full drive script. Then a push test while driving.
-     5. Fit the Pico W, check the link with `ping`, then run `pico/main.py`.
-     6. Raise `DRIVE_V_MAX` and `DRIVE_TURN_MAX` only after the push test.
+     1. **Cold-start reading:** power up cold, stand it up straight away (cable up) and
+        read z. If it starts near −13 and drifts to 0 as it warms, the drift is thermal
+        (the LM7805, which replaced U2 on 2026-12-25, drops ~7 V): move the heat or fit
+        the buck module (item 3 power notes), not a trim. If it starts near 0, it was the
+        wheel bedding in.
+     2. **Wheels by hand:** power off, robot on its back, turn each wheel through its
+        gearbox both ways and compare stiffness, rough spots and play. A difference would
+        explain the weak backward and the turn shift. Check both wheel screws again.
+     3. **Bluetooth remote:** two Pico Ws, `pico/robot_ble.py` on the robot (BLE
+        peripheral → `RobotLink`) and `pico/remote.py` in the hand-held one (joystick or
+        buttons → BLE). Bench test with the wheels off the floor first.
+     4. Push test while driving. Raise `DRIVE_V_MAX` / `DRIVE_TURN_MAX` only after it.
 
    **Pico power rework and the 5 V regulator failure (2026-12-24).** As designed, the
    Pico's 3V3 pin (36) is tied to the Nucleo's 3.3 V and VSYS (39) is not connected, so
@@ -770,7 +832,8 @@ protocol in §8.6.
      and U2 was too hot to touch. On the bare PCB, TP5–TP6 read 36 Ω with neither open to
      GND: U2 had failed with ~36 Ω from input to output. The L298's ENA/ENB inputs
      (7 V absolute max) were over-voltage, which stopped both motors.
-   - **Fixed:** U2 replaced, TP6 5.0 V. Then checked: the Nucleo (3.26 V, boots, serial,
+   - **Fixed:** U2 replaced (2026-12-24; replaced again with an **LM7805** on 2026-12-25,
+     TP6 5.0 V with the Pico fitted), TP6 5.0 V. Then checked: the Nucleo (3.26 V, boots, serial,
      battery sense), the IMU (gyro bias −0.0089 rad/s at boot), the H-bridge and both
      motors (`HOLD_V_TEST` 4 V: both wheels 2.5 rad/s, encoders within 2%). The current
      sensors are not checked yet.

@@ -36,6 +36,7 @@ static void _reset(int argc, char *argv[]);
 static void drive_cmd(int argc, char *argv[]);
 static void drive_stop_cmd(int argc, char *argv[]);
 static void drive_status_cmd(int argc, char *argv[]);
+static void leanff_cmd(int argc, char *argv[]);
 static void motor_set_voltage(int argc, char *argv[]);
 static void motor_set_velocity(int argc, char *argv[]);
 static void motor_get_velocity(int argc, char *argv[]);
@@ -73,6 +74,7 @@ static CMD_T cmd_table[] =
     {drive_cmd                      , "drive"       , "[v m/s] [turn rad/s]"      , "Drive while balancing (repeat < 0.5 s)"   } ,
     {drive_stop_cmd                 , "stop"        , ""                          , "Stop driving"                             } ,
     {drive_status_cmd               , "status"      , ""                          , "Drive / balance status"                   } ,
+    {leanff_cmd                     , "leanff"      , "[deg]"                     , "Get/set drive lean feed-forward (0 = off)" } ,
 };
 
 enum {CMD_TABLE_SIZE = sizeof(cmd_table)/sizeof(CMD_T)};
@@ -95,6 +97,12 @@ void drive_stop_cmd(int argc, char *argv[])
     UNUSED(argv);
     drive_stop(DRIVE_SRC_SERIAL);
     printf("ok\n");
+}
+
+void leanff_cmd(int argc, char *argv[])
+{
+    if (argc > 1) ctrl_set_th_ff(strtof(argv[1], NULL) * 0.01745329f);
+    printf("leanff %.2f deg\n", (double)(ctrl_get_th_ff() * 57.29578f));
 }
 
 void drive_status_cmd(int argc, char *argv[])

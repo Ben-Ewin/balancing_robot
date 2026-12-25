@@ -13,5 +13,6 @@ void  drive_command(float v_mps, float turn_rps, uint8_t src);  /* any thread */
 void  drive_stop(uint8_t src);                                  /* any thread */
 void  drive_update(uint8_t balancing);       /* every 200 Hz tick, before ctrl_update() */
 int   drive_status(char *buf, int n);        /* one-line status, returns length */
+uint8_t drive_is_driving(void);             /* 1 while a non-zero command is live */
 
 #endif

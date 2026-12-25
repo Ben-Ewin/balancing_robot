@@ -472,6 +472,13 @@ No hardware runs. Started on the README §8.9 to-do list.
 | 5-3 | 12-24 01:14 | + z integrates while sliding | no straight travel either way; spin fine | the balance point is off ~2° and moves; the drive command is worth < 1° (paused: secure the battery) |
 | — | 12-24 11:40–21:55 | battery secured; Pico VSYS wired to TP6 | motors dead, TP6 7.85 V | U2 (AMS1117-5.0) failed, ~36 Ω in to out; replaced, all checked |
 | 5-4 | 12-24 22:02 | battery secured, new U2; standing 120 s then the drive script | stood within ±1.3 cm; forward lagged until the spin, back 15 cm worked; 305 s, tipped by hand | balance point fixed; forward breakaway is next |
+| 5-5/5-6 | 12-25 | U2 → LM7805, Pico fitted; log + φref/wref/z, then the drive freeze; `drive 0.05 0` 4 s | 4–6 cm of 20, pinned 2 rad behind; extra lean 1–1.3° while crawling | the drive command cannot ask for the lean it needs |
+| 5-7 | 12-25 | facing the PC | same lag; standing z −10 | the cable is not the lag |
+| 5-8/5-9 | 12-25 | cable held up; forward, then back | forward lag; back did not move, rocking ±1 rad/s; standing z −1 | cable shifts the balance point; resistance both ways |
+| 5-10/5-11 | 12-25 | lean feed-forward 1.2°, 1.8° | 17 cm; 1.8° ran ahead then stuck at φ ≈ 1.7 for 2 s | position-dependent: the wheels |
+| — | 12-25 | **loose wheel screw found, tightened** | | |
+| 5-12 | 12-25 | `leanff 0` | 22 cm of 20; broke free after 1.2 s, then rolled at 2.2 rad/s; no rocking | the loose wheel was the main cause |
+| — | 12-25 | standing ×3, then joystick-style bursts at `leanff` 0 and 0.8 | standing z −9.3, −4.5, ~0 (trend); held ±7–8 mm. 0.8°: forward 6 of 7.5 cm, back 2.5–3, turns shift ±5 cm | default 0.8°; check cold-start z and wheel friction next |
 
 ## Working method that emerged
 

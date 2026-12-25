@@ -24,6 +24,8 @@ float getTargetPhi(void);   /* moving target position (rad) */
 float getBacklashPaid(void); /* backlash-inversion travel delivered (rad) */
 void  ctrl_set_drive(uint8_t on, float w);  /* speed mode: target wheel speed (rad/s) */
 void  ctrl_get_target(float out[5]);        /* pref, wref, z, busy_t, wc (diagnostics) */
+void  ctrl_set_th_ff(float rad);            /* lean feed-forward while moving (|rad| <= 0.06) */
+float ctrl_get_th_ff(void);
 
 void ctrl_update(void);
 

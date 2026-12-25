@@ -107,6 +107,8 @@ void drive_update(uint8_t balancing)
     motor_set_turn_rate(turn_now);
 }
 
+uint8_t drive_is_driving(void) { return st_driving; }
+
 int drive_status(char *buf, int n)
 {
     float mt[5];

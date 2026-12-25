@@ -130,6 +130,7 @@ static uint32_t _arm_count = 0;  /* consecutive upright+still ticks while idle *
 #define LS_U     3.0e-4f
 #define LS_PHI   (6.28318531f / 1974.0f)
 #define LS_W     (6.28318531f / 1974.0f / 0.005f)
+#define LS_Z     2.0e-3f   /* z: +/-65.5, covers Z_MAX 40 */
 static int16_t log_pack(float v, float scale)
 {
     float q = v / scale;
@@ -150,8 +151,19 @@ static int16_t _log_thkf[LOG_N];     /* old KF tilt estimate (comparison only)  
 static int16_t _log_psi[LOG_N];      /* gyro yaw since arming (rad, 2e-4 scale)      */
 static int16_t _log_psienc[LOG_N];   /* encoder-implied yaw (rad, 2e-4 scale)        */
 static int16_t _log_blpaid[LOG_N];   /* backlash-inversion travel (rad, 1e-4 scale)  */
+static int16_t _log_pref[LOG_N];     /* moving-target position phi_ref (rad, LS_PHI) */
+static int16_t _log_wref[LOG_N];     /* moving-target speed w_ref (rad/s, LS_U)      */
+static int16_t _log_z[LOG_N];        /* position integrator z (rad*s, LS_Z)          */
 static uint32_t _log_tick = 0;     /* ticks since recording started (200 Hz)       */
 static uint8_t  _log_rate = 200;   /* samples/s actually recorded (for the header) */
+/* Drive-log freeze (2026-12-25, drive test 5-5): the ring holds only the last
+   5 s, and a hand tip a minute after a drive command dumped none of it. So
+   once a drive command has ended, keep recording LOG_FREEZE_N more ticks and
+   then stop writing: the next dump holds the drive, however late the tip. The
+   robot keeps balancing as normal. Cleared on arming; one freeze per attempt. */
+#define LOG_FREEZE_N   200U      /* ticks (1 s) recorded after the drive ends */
+static uint32_t _log_freeze_in = 0;   /* countdown, armed while driving   */
+static uint8_t  _log_frozen    = 0;
 #if DIAG_TEST
 static uint8_t  _diag_done = 0;    /* one-shot per boot */
 #endif
@@ -243,21 +255,24 @@ void observer_task_update(void *arg)
         {
             uint32_t cnt   = (_log_n < LOG_N) ? _log_n : LOG_N;   /* samples held  */
             uint32_t first = _log_n - cnt;                        /* oldest sample */
-            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid gbias=%.5f batt=%.2f\n",
+            printf("LOG_BEGIN rate=%u n=%lu total=%lu balanced_s=%.2f diag=%d cols=i,theta,thetadot,ucmd,phi,wmeasA,wmeasB,acc,gyro,theta_kf,psi,psienc,blpaid,pref,wref,z gbias=%.5f batt=%.2f frozen=%d end_s=%.2f\n",
                    (unsigned)_log_rate, (unsigned long)cnt, (unsigned long)_log_n,
                    (double)_log_n / (double)_log_rate, (int)DIAG_TEST, (double)gyro_bias,
-                   (double)motor_battery_voltage());
+                   (double)motor_battery_voltage(), (int)_log_frozen,
+                   (double)_log_tick / 200.0);
             for (uint32_t k = first; k < _log_n; k++)
             {
                 uint32_t i = k % LOG_N;
-                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n", (unsigned long)k,
+                printf("%lu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.3f\n", (unsigned long)k,
                        LOG_UNPACK(_log_theta, i, LS_ANG), LOG_UNPACK(_log_thetadot, i, LS_RATE),
                        LOG_UNPACK(_log_u, i, LS_U), LOG_UNPACK(_log_phi, i, LS_PHI),
                        LOG_UNPACK(_log_wmeasA, i, LS_W), LOG_UNPACK(_log_wmeasB, i, LS_W),
                        LOG_UNPACK(_log_acc, i, LS_ANG), LOG_UNPACK(_log_gyro, i, LS_RATE),
                        LOG_UNPACK(_log_thkf, i, LS_RATE),
                        LOG_UNPACK(_log_psi, i, LS_RATE), LOG_UNPACK(_log_psienc, i, LS_RATE),
-                       LOG_UNPACK(_log_blpaid, i, LS_ANG));
+                       LOG_UNPACK(_log_blpaid, i, LS_ANG),
+                       LOG_UNPACK(_log_pref, i, LS_PHI), LOG_UNPACK(_log_wref, i, LS_U),
+                       LOG_UNPACK(_log_z, i, LS_Z));
             }
             printf("LOG_END\n");
             _log_state = LOG_IDLE;   /* ready to capture the next attempt */
@@ -498,6 +513,8 @@ void observer_timer_callback(void *arg)
             _log_n = 0;
             _log_tick = 0;
             _log_rate = (DIAG_TEST == 1) ? 100 : 200;
+            _log_freeze_in = 0;
+            _log_frozen = 0;
 #if DIAG_TEST
             _diag_done = 1;
 #endif
@@ -508,7 +525,13 @@ void observer_timer_callback(void *arg)
 #if DIAG_TEST == 2
         u = diag_reaction_profile(_log_tick);  /* log the profile as ucmd */
 #endif
-        if ((LOG_RING || _log_n < LOG_N) && (DIAG_TEST != 1 || (_log_tick & 1U) == 0U))
+        if (LOG_RING && !_log_frozen)
+        {
+            if (drive_is_driving())                     _log_freeze_in = LOG_FREEZE_N;
+            else if (_log_freeze_in > 0U && --_log_freeze_in == 0U) _log_frozen = 1;
+        }
+        if ((LOG_RING || _log_n < LOG_N) && !_log_frozen &&
+            (DIAG_TEST != 1 || (_log_tick & 1U) == 0U))
         {
             uint32_t j = _log_n % LOG_N;   /* == _log_n in the linear modes */
             _log_acc[j]      = log_pack(yi[0], LS_ANG);
@@ -523,6 +546,10 @@ void observer_timer_callback(void *arg)
             _log_psi[j]      = log_pack(motor_heading_psi(), LS_RATE);
             _log_psienc[j]   = log_pack(motor_heading_enc_yaw(), LS_RATE);
             _log_blpaid[j]   = log_pack(getBacklashPaid(), LS_ANG);
+            { float tg[5]; ctrl_get_target(tg);   /* pref, wref, z, busy_t, wc */
+              _log_pref[j] = log_pack(tg[0], LS_PHI);
+              _log_wref[j] = log_pack(tg[1], LS_U);
+              _log_z[j]    = log_pack(tg[2], LS_Z); }
             _log_n++;
         }
         _log_tick++;

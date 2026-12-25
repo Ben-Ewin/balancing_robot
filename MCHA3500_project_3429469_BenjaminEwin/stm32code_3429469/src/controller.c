@@ -181,6 +181,24 @@
  * MT_V_DRIVE) instead of the trapezoid to ctrl_goal. When it turns off, ctrl_goal
  * is set to where the target can stop at MT_A_REF, so it does not snap back. */
 #define MT_V_DRIVE   (3.0f)     /* rad/s, safety clamp (drive.c limits to 0.10 m/s) */
+/* --- Lean feed-forward while moving (2026-12-25, drive tests 5-5 to 5-9) ---
+ * Driving either way, the robot held 1-1.5 deg of extra lean (accelerometer
+ * agrees) while barely moving, and rocked in place backwards. Steady motion on
+ * flat ground needs no extra lean unless an outside force resists it, so there
+ * is a resistance at the ground (rolling resistance or tyre scrub) in both
+ * directions. The drive command alone can ask for ~0.85 deg (K_PHI*MT_E_MAX
+ * 5.45 + K_W*1.46 4.7 = 10 rad/s^2, / K_TH 674), so the robot pinned 2 rad
+ * behind the target and z had to wind up over seconds. So the lean reference
+ * gets ctrl_th_ff in the direction the target moves, ramped in over
+ * |w_ref| < FF_W_FULL. What z still adds during a drive is the resistance
+ * this misses. Set at run time with `leanff <deg>` (0 = off).
+ * RESULT: with a loose wheel screw (found 2026-12-25) 1.2-1.8 deg only partly
+ * helped; with it tightened, 0.8 deg made 1.5 s forward stick presses work
+ * (6 of 7.5 cm, was 1.6) and halved the spin-induced shift; backward is still
+ * weaker (2.5-3 of 7.5 cm). Joystick tests, logs/2026-12-25_standz_repeat. */
+#define TH_FF_DEFAULT (0.8f * 0.01745329f)   /* rad (0.8 deg)              */
+#define FF_W_FULL     (0.5f)                  /* rad/s of w_ref for full ff */
+static volatile float ctrl_th_ff = TH_FF_DEFAULT;
 static volatile uint8_t ctrl_drive_on = 0;
 static volatile float   ctrl_drive_w  = 0.0f;
 static uint8_t ctrl_drive_was_on = 0;
@@ -232,6 +250,8 @@ void ctrl_reset(void)
 
 float getTargetPhi(void) { return ctrl_pref; }
 float getBacklashPaid(void) { return bl_paid; }
+void  ctrl_set_th_ff(float rad) { if (isfinite(rad) && fabsf(rad) <= 0.06f) ctrl_th_ff = rad; }
+float ctrl_get_th_ff(void) { return ctrl_th_ff; }
 void  ctrl_set_drive(uint8_t on, float w) { ctrl_drive_w = w; ctrl_drive_on = on; }
 void  ctrl_get_target(float out[5])
 {
@@ -308,7 +328,11 @@ void ctrl_update(void)
         if (ctrl_z >  Z_MAX) ctrl_z =  Z_MAX;
         if (ctrl_z < -Z_MAX) ctrl_z = -Z_MAX;
     }
-    float th_ref = MT_C_LAM2 * a_ref;           /* lean needed for a_ref */
+    float ff = ctrl_wref / FF_W_FULL;           /* lean feed-forward, see TH_FF */
+    if (ff >  1.0f) ff =  1.0f;
+    if (ff < -1.0f) ff = -1.0f;
+    float th_ref = MT_C_LAM2 * a_ref            /* lean needed for a_ref */
+                 + ctrl_th_ff * ff;             /* + lean to beat the resistance */
     float a = a_ref
             - ( KA_PHI * e
               + KA_W   * (ctrl_wc - ctrl_wref)
