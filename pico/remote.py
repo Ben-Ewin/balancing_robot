@@ -16,7 +16,8 @@
 #       (SW) to GP22 (pin 29). Keep the stick centred at power-up: that sets
 #       the zero. See README section 8.2 for the full table.
 #   Either way, a push button from GP15 (pin 20) to GND is STOP; in joystick
-#   mode pressing the stick in (SW) is STOP too. A stop is sent as a stop flag;
+#   mode pressing the stick in (SW) is STOP too; holding it in for 2 s also
+#   re-zeroes the stick (let it centre first). A stop is sent as a stop flag;
 #   hold it to keep the robot stopped.
 # Onboard LED: fast blink = scanning, slow blink = connected but the robot is
 # not balancing, on = connected and balancing.
@@ -24,6 +25,7 @@
 # NOT YET RUN ON HARDWARE (drafted 2026-12-25).
 
 import asyncio
+import time
 
 import aioble
 from machine import ADC, Pin
@@ -40,6 +42,12 @@ DEADZONE = 0.08            # joystick: fraction of full travel ignored at centre
 SWAP_XY = True             # joystick: this module's VRx is forward/back (tested 2026-12-25)
 INVERT_X = False           # joystick: flip if left/right come out reversed
 INVERT_Y = False           # joystick: flip if forward/back come out reversed
+# Resting readings of this stick (2026-12-25: GP26 30480-30850, GP27 29720-30090).
+# A power-up zero further than CENTRE_TOL from these is refused (the stick was
+# being touched: floor drive 1 got a zero ~6000 counts off -> a steady right turn).
+CENTRE_DEFAULT = (30700, 29900)   # (GP26, GP27)
+CENTRE_TOL = 3000
+REZERO_HOLD_MS = 2000      # hold the stick pressed in (centred) this long to re-zero
 
 led = Pin("LED", Pin.OUT)
 stop_btn = Pin(15, Pin.IN, Pin.PULL_UP)
@@ -53,8 +61,21 @@ if INPUT == "buttons":
 else:
     ax = ADC(26)
     ay = ADC(27)
-    x0 = sum(ax.read_u16() for _ in range(32)) / 32
-    y0 = sum(ay.read_u16() for _ in range(32)) / 32
+
+
+def measure_centre():
+    """Average the stick at rest; refuse a zero that is far from CENTRE_DEFAULT."""
+    cx = sum(ax.read_u16() for _ in range(32)) / 32
+    cy = sum(ay.read_u16() for _ in range(32)) / 32
+    if abs(cx - CENTRE_DEFAULT[0]) > CENTRE_TOL or abs(cy - CENTRE_DEFAULT[1]) > CENTRE_TOL:
+        print("stick not centred (%d, %d): using the default zero" % (cx, cy))
+        return CENTRE_DEFAULT
+    print("stick zero (%d, %d)" % (cx, cy))
+    return cx, cy
+
+
+if INPUT == "joystick":
+    x0, y0 = measure_centre()
 
 
 def _axis(raw, centre):
@@ -67,9 +88,27 @@ def _axis(raw, centre):
     return max(-1.0, min(1.0, a))
 
 
+_press_ms = None
+_rezeroed = False
+
+
 def read_input():
     """(v m/s, turn rad/s, stop)"""
+    global x0, y0, _press_ms, _rezeroed
     stop = stop_btn.value() == 0 or (INPUT == "joystick" and stick_sw.value() == 0)
+    if INPUT == "joystick":
+        # press and hold the stick (let it centre first) for REZERO_HOLD_MS: re-zero.
+        # Pressing is a stop anyway, so this never moves the robot.
+        if stick_sw.value() == 0:
+            now = time.ticks_ms()
+            if _press_ms is None:
+                _press_ms = now
+            elif not _rezeroed and time.ticks_diff(now, _press_ms) > REZERO_HOLD_MS:
+                x0, y0 = measure_centre()
+                _rezeroed = True               # once per press
+        else:
+            _press_ms = None
+            _rezeroed = False
     if INPUT == "buttons":
         fwd = (b_fwd.value() == 0) - (b_back.value() == 0)
         left = (b_left.value() == 0) - (b_right.value() == 0)

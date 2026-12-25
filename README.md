@@ -533,7 +533,7 @@ on USART1. The last command wins. The protocol is the same text on both links:
   and PA10 (RX, CN10-33) to Pico GP11 (PCB nets GPIO10/GPIO11). GP10/11 are not RP2040
   UART TX/RX pins, so the Pico runs a PIO UART: [`pico/robot_link.py`](pico/robot_link.py).
   An example drive script is in [`pico/main.py`](pico/main.py).
-  **Bluetooth remote (2026-12-25: works on the bench, robot lying flat; not yet driven):** two Pico Ws over BLE.
+  **Bluetooth remote (2026-12-25/26: bench test passed; two floor drives):** two Pico Ws over BLE.
   [`pico/robot_ble.py`](pico/robot_ble.py) on the robot (BLE peripheral → `RobotLink`,
   stops after 0.3 s without a command or on disconnect) and [`pico/remote.py`](pico/remote.py)
   in the hand-held one (four buttons or an analog stick → a command at 20 Hz), sharing
@@ -577,6 +577,18 @@ on USART1. The last command wins. The protocol is the same text on both links:
   - Status notifications never arrived (the same dead program); the remote reads the
     status value every 0.5 s instead.
   - Both Picos had an existing `main.py`; each is kept on its Pico as `main_old.py`.
+  - **Floor drive 1 (90 s):** handled and responded well, but turned right whenever the
+    stick was centred: the remote sent turn −0.07 rad/s. The remote had taken its zero
+    at power-up while the stick was being touched (~6000 counts off on GP27). Now a
+    power-up zero more than `CENTRE_TOL` (3000) from `CENTRE_DEFAULT` (this stick's
+    resting reading) is refused, and holding the stick pressed in for 2 s re-zeroes it.
+  - **Floor drive 2 (76 s):** centred stick sent exactly 0 / 0; standing 31 s the heading
+    held within 0.004 rad and the position within 1 cm; drove −26…+20 cm and turned up to
+    85° both ways at ±0.6 rad/s. After a turn the heading settles ~4–5° back over ~2 s
+    (the gyro loop reaching ψref), then holds.
+  - Captures for these runs: [`tools/capture_poll.py`](tools/capture_poll.py) (keeps the
+    port open and polls `status` at 2 Hz; a `cat` plus separate `printf` writes ended
+    when a writer closed the port).
   - **USB power:** the VSYS–TP6 wire has no diode. With the robot Pico's USB plugged in,
     keep the robot battery on; unplug the USB before switching the battery off. The Pico link ignores
   unknown lines without replying, so a loopback or a floating line cannot start an echo
@@ -859,9 +871,10 @@ protocol in §8.6.
      2. **Wheels by hand:** power off, robot on its back, turn each wheel through its
         gearbox both ways and compare stiffness, rough spots and play. A difference would
         explain the weak backward and the turn shift. Check both wheel screws again.
-     3. **Bluetooth remote:** bench test passed (2026-12-25, §8.2). Next: drive on the
-        floor with the remote (robot Pico off USB, small stick movements first), with a
-        capture on the ST-Link and the cable held up so a tip still dumps the log.
+     3. **Bluetooth remote:** bench test and two floor drives passed (2026-12-25/26,
+        §8.2): it drives by joystick and holds heading and position with the stick
+        centred. Next: drive it untethered (no ST-Link cable) and check the standing
+        drift, since the cable shifted the balance point.
      4. Push test while driving. Raise `DRIVE_V_MAX` / `DRIVE_TURN_MAX` only after it.
 
    **Pico power rework and the 5 V regulator failure (2026-12-24).** As designed, the
